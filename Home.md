@@ -1,1 +1,3 @@
-Welcome to the duetto-wiki wiki!
+Welcome to the duetto wiki! Please contribute!
+
+[[Build instructions]]
