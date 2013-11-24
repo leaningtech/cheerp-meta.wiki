@@ -70,6 +70,7 @@ make install
 # Build Duetto C++ ABI library
 
 ```bash
+cd $DUETTO_SRC/duetto-libcxxabi
 cd lib
 export CXX="/opt/duetto/bin/clang -target duetto"
 ./buildit
