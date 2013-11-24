@@ -45,10 +45,6 @@ make -C tools install INSTALL_PREFIX=/opt/duetto
 ```bash
 make -C tests install INSTALL_PREFIX=/opt/duetto
 ```
-## Duetto GLES implementation installlation
-```bash
-make -C webgles install INSTALL_PREFIX=/opt/duetto DUETTO_PREFIX=/opt/duetto
-```
 # Build Duetto C library (newlib)
 
 ```bash
@@ -79,5 +75,12 @@ export CXX="/opt/duetto/bin/clang -target duetto"
 ./buildit
 cp libcxxabi.bc /opt/duetto/lib/
 ```
+
+# Duetto GLES implementation installation
+```bash
+cd $DUETTO_SRC/duetto-utils
+make -C webgles install INSTALL_PREFIX=/opt/duetto DUETTO_PREFIX=/opt/duetto
+```
+
 
 # You're done!
