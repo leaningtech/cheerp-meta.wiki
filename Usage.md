@@ -75,6 +75,7 @@ void webMain() [[client]]
         int serverVal = serverTest(10, 0.2f); //This will be compiled as an RPC call
         console.log(serverVal);
 }
+```
 
 ## Accessing Web/HTML5/DOM/Browser APIs
 
