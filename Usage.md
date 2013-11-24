@@ -17,7 +17,7 @@ Duetto is integrated in the LLVM/clang infrastructure.
 
 Libraries are stored using LLVM binary representation
 
-```
+```bash
 /opt/duetto/bin/clang++ -O3 -std=c++11 -c -target duetto <file1.cpp> -o <file1.bc>
 /opt/duetto/bin/clang++ -O3 -std=c++11 -c -target duetto <file2.cpp> -o <file2.bc>
 /opt/duetto/bin/llvm-link <file1.bc> <file2.bc> ... -o <library.bc>
