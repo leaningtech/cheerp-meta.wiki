@@ -4,7 +4,7 @@ Duetto is composed of multiple components, they are somewhat interdependent and 
 
 You need to get all the source at the start. Please define the `DUETTO_SRC` environment variable for use in various commands.
 
-```
+```bash
 mkdir duetto
 cd duetto
 export DUETTO_SRC=$PWD
@@ -19,7 +19,7 @@ git clone https://github.com/leaningtech/duetto-libcxxabi
 ```
 # Build Duetto LLVM/clang based compiler
 
-```
+```bash
 cd $DUETTO_SRC/duetto-llvm
 mkdir build
 cd build
@@ -29,29 +29,29 @@ make install
 ```
 # Build Duetto Utilities
 
-```
+```bash
 cd $DUETTO_SRC/duetto-utils
 ```
 
 ## Duetto headers installation
-```
+```bash
 make -C include install INSTALL_PREFIX=/opt/duetto
 ```
 ## Duetto cmake helpers installation
-```
+```bash
 make -C tools install INSTALL_PREFIX=/opt/duetto
 ```
 ## Duetto examples installation
-```
+```bash
 make -C tests install INSTALL_PREFIX=/opt/duetto
 ```
 ## Duetto GLES implementation installlation
-```
+```bash
 make -C webgles install INSTALL_PREFIX=/opt/duetto DUETTO_PREFIX=/opt/duetto
 ```
 # Build Duetto C library (newlib)
 
-```
+```bash
 cd $DUETTO_SRC/duetto-newlib/newlib
 mkdir build
 cd build
@@ -63,7 +63,7 @@ make install
 
 # Build Duetto C++ library
 
-```
+```bash
 cd $DUETTO_SRC/duetto-libcxx
 mkdir build
 cd build
@@ -73,7 +73,7 @@ make install
 ```
 # Build Duetto C++ ABI library
 
-```
+```bash
 cd lib
 export CXX="/opt/duetto/bin/clang -target duetto"
 ./buildit
