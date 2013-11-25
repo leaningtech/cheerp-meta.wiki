@@ -27,31 +27,13 @@ cmake -DCMAKE_INSTALL_PREFIX=/opt/duetto -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGE
 make
 make install
 ```
-# Build Duetto Utilities
-
-```bash
-cd $DUETTO_SRC/duetto-utils
-```
-
-## Duetto headers installation
-```bash
-make -C include install INSTALL_PREFIX=/opt/duetto
-```
-## Duetto cmake helpers installation
-```bash
-make -C tools install INSTALL_PREFIX=/opt/duetto
-```
-## Duetto examples installation
-```bash
-make -C tests install INSTALL_PREFIX=/opt/duetto
-```
 # Build Duetto C library (newlib)
 
 ```bash
 cd $DUETTO_SRC/duetto-newlib/newlib
 mkdir build
 cd build
-../configure --host=duetto --with-cxx-headers=$DUETTO_SRC/duetto-libcxx/include --prefix=/opt/duetto
+../configure --host=duetto --with-cxx-headers=$DUETTO_SRC/duetto-libcxx/include:$DUETTO_SRC/duetto-utils/include --prefix=/opt/duetto
 make
 make install
 ../build-bc-libs.sh
@@ -76,12 +58,28 @@ export CXX="/opt/duetto/bin/clang -target duetto"
 ./buildit
 cp libcxxabi.bc /opt/duetto/lib/
 ```
+# Build Duetto Utilities
 
-# Duetto GLES implementation installation
+```bash
+cd $DUETTO_SRC/duetto-utils
+```
+
+## Duetto headers installation
+```bash
+make -C include install INSTALL_PREFIX=/opt/duetto
+```
+## Duetto cmake helpers installation
+```bash
+make -C tools install INSTALL_PREFIX=/opt/duetto
+```
+## Duetto examples installation
+```bash
+make -C tests install INSTALL_PREFIX=/opt/duetto
+```
+## Duetto GLES implementation installation
 ```bash
 cd $DUETTO_SRC/duetto-utils
 make -C webgles install INSTALL_PREFIX=/opt/duetto DUETTO_PREFIX=/opt/duetto
 ```
-
 
 # You're done!
