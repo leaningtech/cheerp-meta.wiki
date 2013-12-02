@@ -137,6 +137,8 @@ Properties of DOM objects are always accessed through setters/getters
 
 Small examples are included in `/opt/duetto/share/duetto/examples/`
 
+Currently code compiled using duetto depends on a small JS file that provide a few utilities. The file is called `duetto.js` and is shipped in duetto releases. We plan to eliminate this dependency as soon as possible.
+
 ## Platform limitations
 
 On the client side (JavaScript) the only actually supported numerical types
