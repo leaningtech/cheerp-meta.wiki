@@ -1,1 +1,0 @@
-Simply get the latest binary zip from [launchpad](https://launchpad.net/duetto/+download) and unzip it directly in the `c:` drive. The duetto compiler will be accessible as `c:\duetto\bin\clang++.exe`
