@@ -8,7 +8,7 @@ Welcome to the duetto wiki! Please contribute!
 
 # Build/Installation
 
-[[Windows / Mac OS X installation]]
+[[Windows and Mac OS X installation]]
 
 [[Ubuntu/Debian installation using PPA]]
 
