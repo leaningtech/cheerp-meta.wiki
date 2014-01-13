@@ -3,7 +3,7 @@ Duetto is integrated in the LLVM/clang infrastructure.
 # Single step JS generation
 
 ```bash
-/opt/duetto/bin/clang -O3 -target duetto <file1.cpp> <file2.cpp> -o <file.js>
+/opt/duetto/bin/clang++ -O3 -target duetto <file1.cpp> <file2.cpp> -o <file.js>
 ```
 # Separate objects compilation and linking
 
