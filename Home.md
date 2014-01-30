@@ -1,5 +1,7 @@
 Welcome to the duetto wiki! Please contribute!
 
+If you don't know where to start take a look at the build/installation instructions first, then visit the [[Getting Started]] page.
+
 # Using duetto
 
 [[Getting started]]
