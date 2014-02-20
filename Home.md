@@ -6,6 +6,8 @@ If you don't know where to start take a look at the build/installation instructi
 
 [[Getting started]]
 
+[[Browser side programming guide]]
+
 [[GLES support (webGLES)]]
 
 # Build/Installation
