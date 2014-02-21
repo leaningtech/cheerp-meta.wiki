@@ -1,6 +1,16 @@
 Welcome to the duetto wiki! Please contribute!
 
-If you don't know where to start take a look at the build/installation instructions first, then visit the [[Getting Started]] page.
+# What is Duetto?
+
+Duetto is a C++ compiler for the Web, based and integrated into the LLVM/clang infrastructure.
+
+With Duetto you can write Web applications in pure C++ code, or port existing C++ code to the Web. Your C++ code is fully optimized by the LLVM system and it's compiled into:
+
+* JavaScript code that runs on the browser
+* Native code that can be used on the server side
+* Support code to provide transparent client/server RPC
+
+If you don't know where to start take a look at the build/installation instructions first, then visit the [[Getting Started]] page. Duetto provide fully transparent and complete access to all HTML/DOM APIs and browser capabilities. See [[Browser side programming guide]] for more information.
 
 # Using duetto
 
