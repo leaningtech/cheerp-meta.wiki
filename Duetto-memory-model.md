@@ -76,7 +76,7 @@ It's possible to remove this overhead in most cases by analyzing code at compile
 
 # Objects kinds
 
-At object creation time we know if we are creating an isolated object or an array. C++ only allows pointer arithmetic on arrays, so if we are creating just an object we know that doing pointer arithmetic on it would be undefined behavior. We can exploit this to avoid creating the wrapper arrays in such cases. The idea is that we only add a 'self' link inside the object which references itself. Now it's possible to create a pointer by re-using the object itself as a container. This style of handling pointers are marked as COMPLETE_OBJECT is the Duetto compiler.
+At object creation time we know if we are creating an isolated object or an array. C++ only allows pointer arithmetic on arrays, so if we are creating just an object we know that doing pointer arithmetic on it would be undefined behavior. We can exploit this to avoid creating the wrapper arrays in such cases. The idea is that we only add a 'self' link inside the object which references itself. Now it's possible to create a pointer by re-using the object itself as a container. This style of handling pointers are marked as ```COMPLETE_OBJECT``` is the Duetto compiler.
 
 ```js
 var obj={x: 0, y: 1}
@@ -84,7 +84,7 @@ obj.s = obj
 //func2 wants a pointer or a C++ reference to the object
 func2({d:obj, o:'s'});
 ```
-Arrays can be similarly optimized to avoid creating a pointer when all the uses are local to the function. A pointer can be created on the fly as required.  This style of handling pointers are marked as COMPLETE_ARRAY is the Duetto compiler.
+Arrays can be similarly optimized to avoid creating a pointer when all the uses are local to the function. A pointer can be created on the fly as required.  This style of handling pointers are marked as ```COMPLETE_ARRAY``` is the Duetto compiler.
 
 ```js
 var a = [{x: 0, y: 1},{x: 2, y: 3}];
@@ -92,5 +92,14 @@ a[1].x = 5;
 //func3 wants a pointer to an object of the type contained in the array
 func3({d:a, o:0});
 ```
+If a pointer does not fall in one the two categories above it's represented directly as a pair of an object and an offset. Those pointers are called ```REGULAR```.
 
 # Optimizations
+
+What we want to do is to inspect code at compile time to be able to avoid using ```REGULAR``` pointers as much as possible. The idea is that We can avoid creating a pointer temporary object if a pointer is:
+
+* Not used for arithmetic
+* Only directly loaded
+* Only used to access members
+
+This property needs to be computed for pointers being passed to every method to to be able to propagate it correctly through the call graph. It is also necessary to take special care for virtual methods and indirect method calls. Still, since Duetto works as an whole program optimizer and it has full knowledge about the call graph it should be possible to use this optimizations in most contexts.
