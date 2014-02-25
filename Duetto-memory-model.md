@@ -55,7 +55,7 @@ C++ pointers need to support the following operations:
 * Comparing for equality
 * Ordering, which is fully defined for C++ arrays and left unspecified for unrelated objects
 
-JavaScript references support equality comparison, but they have no ordering and does not support any arithmetic. Moreover, although Numbers are passed by reference as well, they are immutable and behave like being passed by copy.
+JavaScript references support equality comparison, but they have no ordering and do not support any arithmetic. Moreover, although Numbers are passed by reference as well, they are immutable and behave like being passed by copy.
 
 ```js
 var a = [{x: 0, y: 1},{x: 2, y: 3}];
