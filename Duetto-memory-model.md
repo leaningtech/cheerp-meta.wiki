@@ -34,7 +34,7 @@ JavaScript Strings are not used directly by Duetto, but they are accessible to t
 var a = [{x: 0, y: 1},{x: 2, y: 3}]
 var typedA = new Int32Array(10);
 ```
-JavaScript arrays are used for various purposes by Duetto, mostly to represent C++ arrays. They are mutable, as it possible to change the contained values. They are also dynamic since it's possible to add and remove any element and even create holes. This behavior is not internally used by Duetto. Users have access to the ```Array``` type and are free to use it.
+JavaScript arrays are used for various purposes by Duetto, mostly to represent C++ arrays. They are mutable, as it is possible to change the contained values. They are also dynamic since it's possible to add and remove any element and even create holes. This behaviour is not internally used by Duetto. Users have access to the ```Array``` type and are free to use it.
 
 ## Passing by reference
 
