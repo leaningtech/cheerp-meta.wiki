@@ -27,3 +27,7 @@ If you don't know where to start take a look at the build/installation instructi
 [[Ubuntu/Debian installation using PPA]]
 
 [[Build instructions]]
+
+# Duetto internals
+
+[[Duetto memory model]]
