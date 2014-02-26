@@ -76,7 +76,7 @@ It's possible to remove this overhead in most cases by analyzing code at compile
 
 # Objects kinds
 
-At object creation time we know if we are creating an isolated object or an array. C++ only allows pointer arithmetic on arrays, so if we are creating just an object we know that doing pointer arithmetic on it would be undefined behavior. We can exploit this to avoid creating the wrapper arrays in such cases. The idea is that we only add a 'self' link inside the object which references itself. Now it's possible to create a pointer by re-using the object itself as a container. This style of handling pointers are marked as ```COMPLETE_OBJECT``` is the Duetto compiler.
+At object creation time we know if we are creating an isolated object or an array. C++ only allows pointer arithmetic on arrays, so if we are creating just an object we know that doing pointer arithmetic on it would be undefined behavior. We can exploit this to avoid creating the wrapper arrays in such cases. The idea is that we only add a 'self' link inside the object which references itself. Now it's possible to create a pointer by re-using the object itself as a container. This style of handling pointers is marked as ```COMPLETE_OBJECT``` in the Duetto compiler.
 
 ```js
 var obj={x: 0, y: 1}
