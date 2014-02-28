@@ -76,7 +76,9 @@ It's possible to remove this overhead in most cases by analyzing code at compile
 
 # Objects kinds
 
-At object creation time we know if we are creating an isolated object or an array. C++ only allows pointer arithmetic on arrays, so if we are creating just an object we know that doing pointer arithmetic on it would be undefined behavior. We can exploit this to avoid creating the wrapper arrays in such cases. The idea is that we only add a 'self' link inside the object which references itself. Now it's possible to create a pointer by re-using the object itself as a container. This style of handling pointers is marked as ```COMPLETE_OBJECT``` in the Duetto compiler.
+At object creation time we know if we are creating an isolated object or an array. C++ only allows pointer arithmetic on arrays, so if we are creating just an object we know that doing pointer arithmetic on it would be undefined behavior. We can exploit this to avoid creating the wrapper arrays in such cases. 
+
+Such objects are represented as pure JavaScript references and are as cheap as regular JavaScript objects. We only need to add a 'self' link inside the object which references itself. Now it's possible to create a pointer by re-using the object itself as a container. This style of handling pointers is marked as ```COMPLETE_OBJECT``` in the Duetto compiler.
 
 ```js
 var obj={x: 0, y: 1}
@@ -84,7 +86,7 @@ obj.s = obj
 //func2 wants a pointer or a C++ reference to the object
 func2({d:obj, o:'s'});
 ```
-Arrays can be similarly optimized to avoid creating a pointer when all the uses are local to the function. A pointer can be created on the fly as required.  This style of handling pointers are marked as ```COMPLETE_ARRAY``` is the Duetto compiler.
+Arrays can be similarly optimized to avoid creating a pointer when all the uses are local to the function. A pointer can be created on the fly as required. This style of handling pointers are marked as ```COMPLETE_ARRAY``` is the Duetto compiler. A ```COMPLETE_ARRAY``` is a pointer which is known to be point at the first element (the 0-th element) of an array. This optimization makes it possible to simplify pointer arithmetics, since we know that the offset to start from is 0.
 
 ```js
 var a = [{x: 0, y: 1},{x: 2, y: 3}];
