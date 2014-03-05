@@ -95,7 +95,25 @@ void setupInputAndDisplay()
 
 ## Using DOM Strings
 
+DOM/JS String are usable from duetto as the ```client::String``` object. DOM Strings are immutable data types which are used to pass text to DOM APIs. Since it's natively implemented in the browser it may be actually more efficient to manipulate text data using ```client::String``` than equivalent ```std::string``` or plain buffers of ```char```s.
+
+```client::String``` has a constructor which accepts C-style ```const char*``` and can be used to create DOM Strings from C++ string literals or arrays of characters. Since it is a constructor it will be also invoked implicitly if you pass a ```const char*``` where a DOM String is expected
+
+```c++
+//The next four lines are fully equivalent
+document.getElementById("testId");
+document.getElementById(client::String("testId"));
+document.getElementById(new client::String("testId"));
+document.getElementById(std::string("testId").c_str());
+```
+
+Converting the other way around (i.e. from ```client::String``` to std::string) it's currently not implicitly supported, although it's possible to implement it using ```client::String::get_length()``` and ```client::String::charCodeAt```.
+
+Conversion is a pretty heavy operation and should be avoided as much as possible. We suggest manipulating Strings coming from DOM or XMLHttpRequest directly (i.e. without conversion) as much possible. Since ```client::String``` is implemented natively you may consider converting C strings eagerly to DOM String to benefit from the efficient implementations provided by the browser.
+
 ## Loading data (XMLHttpRequest)
+
+## Managing DOM types
 
 # Accessing the DOM, under the hood
 
