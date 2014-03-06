@@ -107,9 +107,21 @@ document.getElementById(new client::String("testId"));
 document.getElementById(std::string("testId").c_str());
 ```
 
-Converting the other way around (i.e. from ```client::String``` to std::string) it's currently not implicitly supported, although it's possible to implement it using ```client::String::get_length()``` and ```client::String::charCodeAt```.
-
 Conversion is a pretty heavy operation and should be avoided as much as possible. We suggest manipulating Strings coming from DOM or XMLHttpRequest directly (i.e. without conversion) as much possible. Since ```client::String``` is implemented natively you may consider converting C strings eagerly to DOM String to benefit from the efficient implementations provided by the browser.
+
+Converting from ```client::String``` to std::string it's also supported through an explicit conversion operator. This means that you need to explicitly tell the compiler you want a conversion to happen.
+
+```c++
+void StdStringUser(const std::string& str);
+
+void DOMStringUser(const String* str)
+{
+    //The next line is valid
+    doSomethingWithString((std::string)*str);
+    //The next line will raise an error, since the conversion is implicit
+    doSomethingWithString(*str);
+}
+```
 
 ## Loading data (XMLHttpRequest)
 
