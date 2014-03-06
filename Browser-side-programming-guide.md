@@ -113,6 +113,21 @@ Conversion is a pretty heavy operation and should be avoided as much as possible
 
 ## Loading data (XMLHttpRequest)
 
+You can use ```client::XMLHttpRequest``` to load data using HTTP, both in synchronous and asynchronous mode.
+
+```c++
+//Synchronous mode
+client::XMLHttpRequest* xhr=new client::XMLHttpRequest();
+xhr->open("GET","/someurl",false);
+xhr->send();
+String* response=xhr->get_responseText();
+//Asynchronous mode
+client::XMLHttpRequest* xhrA=new client::XMLHttpRequest();
+xhrA->open("GET","/someurl"/*,true*/);
+xhrA->addEventListener("load",Callback(asyncXHRLoaded));
+xhrA->send();
+```
+
 ## Managing DOM types
 
 # Accessing the DOM, under the hood
