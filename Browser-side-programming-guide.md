@@ -142,6 +142,8 @@ xhrA->send();
 
 ## Managing DOM types
 
+DOM objects which are created using ```new``` such as the ```client::XMLHttpRequest``` objects in the example above or ```client::String``` objects do not need to be freed using the C++ ```delete``` operator. Generally speaking you should consider all types which are provided by the browser as being managed by the browser itself through the garbage collection mechanism.
+
 # Accessing the DOM, under the hood
 
 ## Supporting new APIs
