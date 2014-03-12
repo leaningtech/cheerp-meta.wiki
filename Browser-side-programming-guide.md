@@ -146,6 +146,44 @@ DOM objects which are created using ```new``` such as the ```client::XMLHttpRequ
 
 # Accessing the DOM, under the hood
 
+Duetto provide access to the DOM using a simple convention on the way the APIs are declared. There is no implementation inside duetto for Web APIs. All the APIs are compiled to the corresponding function call inside the generated JavaScript code.
+
+The convention used by duetto is to declare all functionalities provided by the browser inside the ```client``` namespace.
+
+```c++
+namespace client
+{
+    ...
+    // NOTE: This is an excerpt for documentation purpose
+    class XMLHttpRequest: public EventTarget {
+    public:
+        double get_readyState();
+        String* get_responseText();
+        Document* get_responseXML();
+        String* get_statusText();
+        void open(const String& method, const String& url);
+        void open(const String& method, const String& url, Boolean async);
+        void open(const String& method, const String& url, Boolean async, const String& user);
+        void open(const String& method, const String& url, Boolean async, const String& user, const String& password);
+        void send();
+        void send(Object* data);
+        void abort();
+        String* getAllResponseHeaders();
+        void setRequestHeader(const String& header, const String& value);
+        String* getResponseHeader(const String& header);
+        int get_LOADING();
+        int get_DONE();
+        int get_UNSENT();
+        int get_OPENED();
+        int get_HEADERS_RECEIVED();
+        XMLHttpRequest();
+    };
+    ...
+}
+```
+
+In the example above ```XMLHttpRequest``` is a class (or an interface) implemented by the browser. All the methods offered by the class are exposed using C++ member functions, all the variables are exposed as getters and setters, recognizable by the ```get_``` or ```set_``` prefix. Currently most of the Web APIs which are exposed in the ```clientlib.h``` header are automatically generated from TypeScript headers.
+
 ## Supporting new APIs
 
 ## Accessing external JavaScript libraries
