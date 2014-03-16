@@ -186,4 +186,6 @@ In the example above ```XMLHttpRequest``` is a class (or an interface) implement
 
 ## Supporting new APIs
 
+We strive to include declarations for all Web APIs as soon as their are available. Still, you don't need to wait for a new release of duetto to take advantage of the newest and greatest Web API when it's published. It's enough to make a new header file (or modify one included with the duetto distribution) that includes proper declaration for methods and interfaces provided by the new API following the guidelines above. There is no need for any special support from the compiler or recompilation of the compiler itself, a declaration in the header is all that is needed.
+
 ## Accessing external JavaScript libraries
