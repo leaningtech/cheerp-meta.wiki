@@ -20,6 +20,8 @@ If you don't know where to start take a look at the build/installation instructi
 
 [[GLES support (webGLES)]]
 
+[[JavaScript interoperability]]
+
 # Build/Installation
 
 [[Windows and Mac OS X installation]]
