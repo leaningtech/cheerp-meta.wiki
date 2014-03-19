@@ -1,3 +1,5 @@
+![Duetto](http://allievi.sssup.it/techblog/wp-content/uploads/2013/10/logo_duetto_quadrato_192.png)
+
 Welcome to the duetto wiki! Please contribute!
 
 # What is Duetto?
