@@ -1,7 +1,7 @@
 # Introduction
 Duetto is a C++ compiler for the Web. As so it provides full access to all the capabilities provided by modern browsers. Duetto is not a framework, so it does not provide any high level construct such as widgets or abstraction layers. You are free to build such capabilities on top of the browser APIs exposed by Duetto.
 
-When using any browser API with Duetto, you are directly accessing the implementation which provided by the browser. There is no implementation or abstraction layer inside Duetto.
+This introductory page will show how to use Duetto to code a client-side application to run on the browser. When using any browser API with Duetto, you are directly accessing the implementation which provided by the browser. There is no implementation or abstraction layer inside Duetto.
 
 # Hello World!
 
@@ -102,21 +102,21 @@ void setupInputAndDisplay()
 
 ## Using DOM Strings
 
-DOM/JS String are usable from duetto as the ```client::String``` object. DOM Strings are immutable data types which are used to pass text to DOM APIs. Since it's natively implemented in the browser it may be actually more efficient to manipulate text data using ```client::String``` than equivalent ```std::string``` or plain buffers of ```char```s.
+DOM/JS String can be used from Duetto through the ```client::String``` object. DOM Strings are immutable data types which are used to pass text to DOM APIs. Given that this is a browser-native implementation, it may be more efficient to manipulate text data using ```client::String``` than equivalent ```std::string``` or plain buffers of ```char```s.
 
-```client::String``` has a constructor which accepts C-style ```const char*``` and can be used to create DOM Strings from C++ string literals or arrays of characters. Since it is a constructor it will be also invoked implicitly if you pass a ```const char*``` where a DOM String is expected
+```client::String``` has a constructor which accepts C-style ```const char*``` and can be used to create DOM Strings from C++ string literals or arrays of characters. This constructor will also be invoked implicitly whenever passing a ```const char*``` where a DOM String is expected
 
 ```c++
-//The next four lines are fully equivalent
+//The following four lines or code are fully equivalent
 document.getElementById("testId");
 document.getElementById(client::String("testId"));
 document.getElementById(new client::String("testId"));
 document.getElementById(std::string("testId").c_str());
 ```
 
-Conversion is a pretty heavy operation and should be avoided as much as possible. We suggest manipulating Strings coming from DOM or XMLHttpRequest directly (i.e. without conversion) as much possible. Since ```client::String``` is implemented natively you may consider converting C strings eagerly to DOM String to benefit from the efficient implementations provided by the browser.
+Conversion between different string types are computationally intensive and should be avoided where possible. We suggest manipulating Strings from DOM or XMLHttpRequest directly (i.e. no conversion) where possible. Since ```client::String``` is a native implementation, you may consider converting C strings to DOM String to benefit from the efficient implementations provided by the browser.
 
-Converting from ```client::String``` to std::string it's also supported through an explicit conversion operator. This means that you need to explicitly tell the compiler you want a conversion to happen.
+Converting from ```client::String``` to std::string is supported through an explicit conversion operator. This means that you need to explicitly tell the compiler you want a conversion to happen.
 
 ```c++
 void StdStringUser(const std::string& str);
@@ -125,6 +125,7 @@ void DOMStringUser(const String* str)
 {
     //The next line is valid
     doSomethingWithString((std::string)*str);
+
     //The next line will raise an error, since the conversion is implicit
     doSomethingWithString(*str);
 }
