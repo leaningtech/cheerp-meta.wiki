@@ -1,7 +1,7 @@
 # Introduction
 Duetto is a C++ compiler for the Web. As so it provides full access to all the capabilities provided by modern browsers. Duetto is not a framework, so it does not provide any high level construct such as widgets or abstraction layers. You are free to build such capabilities on top of the browser APIs exposed by Duetto.
 
-Please note that when are using any browser API you are directly using the implementation which is provided by the browser. There is no implementation or abstraction layer inside Duetto.
+When using any browser API with Duetto, you are directly accessing the implementation which provided by the browser. There is no implementation or abstraction layer inside Duetto.
 
 # Hello World!
 
@@ -29,7 +29,7 @@ Browser APIs are declared inside headers which are provided with Duetto, namely
 #include <duetto/webgl.h> //WebGL interface
 ```
 
-All classes, global variables and methods which are exposed by the browser are declared into the ```client`` namespace. You can easily import all the functionalities into your program.
+All classes, global variables and methods exposed by the browser are declared into the ```client`` namespace. 
 
 ```c++
 using namespace client;
@@ -37,7 +37,7 @@ using namespace client;
 
 ## The document object
 
-You can access ```document``` global object directly from C++ code. In the next example we will add an event handler to run our code after the DOM is fully loaded.
+You can access the ```document``` global object directly from C++ code. In the next example we will add an event handler to run our code after the DOM is fully loaded.
 
 ```c++
 #include <duetto/client.h> //Misc client side stuff
@@ -48,7 +48,7 @@ using namespace client;
 void loadCallback()
 {
         HTMLElement* body=document.get_body();
-        //TODO: Do something with the document body
+        //Do something with the document body
 }
 
 void webMain()
@@ -59,7 +59,7 @@ void webMain()
 
 ## Manipulating the DOM
 
-Duetto works at the same level as JavaScript. It is designed to complement or replace JavaScript as the programming language for the Web. It does not attempt at replacing other Web technologies such as HTML and CSS. When using Duetto you still have to design your page using HTML, CSS and the tools you already know.
+Duetto works at the same level as JavaScript. It is designed to complement or replace JavaScript as a programming language for the Web. It does not attempt at replacing other Web technologies such as HTML and CSS. When using Duetto you still have to design your page using HTML, CSS and the tools you already know.
 
 If you want to manipulate the DOM at run-time you can use the same APIs you would use when writing JavaScript. In the following example we will create two DOM elements and set up event handling using the DOM APIs exposed by the browser.
 
@@ -68,8 +68,10 @@ void setupInputAndDisplay()
 {
     //Retrieve the <body> element
     client::HTMLElement * body = document.get_body();
+
     //Prepare a string
     std::string original_text = "hello, world!";
+
     //Create a new <h1> element, and set it's content to the string
     HTMLElement * textDisplay = document.createElement("h1");
     textDisplay->set_textContent(original_text.c_str());
@@ -77,16 +79,21 @@ void setupInputAndDisplay()
     //Create a text input element <input type="text">
     HTMLInputElement * inputBox = static_cast<HTMLInputElement*>(document.createElement("input") );
     inputBox->setAttribute("type", "text");
+
     //We can also style it here, but CSS would be better
     inputBox->setAttribute("style", "width:200px");
+
     //This sets the default value
     inputBox->setAttribute("value", original_text.c_str() );
+
     //Set up the handler for the input event. Use a C++11 lambda to capture the variables we need
     inputBox->addEventListener("input", Callback([textDisplay, inputBox]() -> void {
+
         //Update the <h1> element with whatever is written in the <input> element
         String * text = inputBox->get_value();
         textDisplay->set_textContent( text );
     }));
+
     //Add the new elements to the <body>
     body->appendChild( textDisplay );
     body->appendChild( inputBox );
