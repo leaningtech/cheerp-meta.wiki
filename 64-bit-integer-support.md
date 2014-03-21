@@ -1,6 +1,6 @@
 # Numerical types in the browser
 
-The only numeric type that is natively supported on the browser platform is Number, which is an IEEE 64-bit floating point value (a.k.a. ```double```). doubles can be used to implement 32-bit integers since their range is fully representable inside a double.
+The only numeric type that is natively supported on the browser platform is Number, which is an IEEE 64-bit floating point value (AKA ```double```). doubles can be used to implement 32-bit integers since their range is fully representable inside a double.
 
 # 64-bit integers support on Duetto
 
