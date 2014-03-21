@@ -141,6 +141,7 @@ client::XMLHttpRequest* xhr=new client::XMLHttpRequest();
 xhr->open("GET","/someurl",false);
 xhr->send();
 String* response=xhr->get_responseText();
+
 //Asynchronous mode
 client::XMLHttpRequest* xhrA=new client::XMLHttpRequest();
 xhrA->open("GET","/someurl"/*,true*/);
@@ -150,13 +151,13 @@ xhrA->send();
 
 ## Managing DOM types
 
-DOM objects which are created using ```new``` such as the ```client::XMLHttpRequest``` objects in the example above or ```client::String``` objects do not need to be freed using the C++ ```delete``` operator. Generally speaking you should consider all types which are provided by the browser as being managed by the browser itself through the garbage collection mechanism.
+DOM objects created using ```new```, such as the ```client::XMLHttpRequest``` objects in the example above or ```client::String``` objects, do not need to be freed using the C++ ```delete``` operator. Generally speaking you should consider all types which are provided by the browser as being managed by the browser itself through the garbage collection mechanism.
 
 # Accessing the DOM, under the hood
 
-Duetto provide access to the DOM using a simple convention on the way the APIs are declared. There is no implementation inside duetto for Web APIs. All the APIs are compiled to the corresponding function call inside the generated JavaScript code.
+Duetto provides access to the DOM using a simple convention on the way the APIs are declared. All the APIs are compiled to the corresponding function call inside the generated JavaScript code with no intermediate implementation.
 
-The convention used by duetto is to declare all functionalities provided by the browser inside the ```client``` namespace.
+The convention used by Duetto is to declare all the functionalities provided by the browser in the ```client``` namespace.
 
 ```c++
 namespace client
@@ -194,7 +195,7 @@ In the example above ```XMLHttpRequest``` is a class (or an interface) implement
 
 ## Supporting new APIs
 
-We strive to include declarations for all Web APIs as soon as their are available. Still, you don't need to wait for a new release of duetto to take advantage of the newest and greatest Web API when it's published. It's enough to make a new header file (or modify one included with the duetto distribution) that includes proper declaration for methods and interfaces provided by the new API following the guidelines above. There is no need for any special support from the compiler or recompilation of the compiler itself, a declaration in the header is all that is needed.
+We strive to include declarations for all Web APIs as soon as their are available. Still, you don't need to wait for a new release of duetto to take advantage of the newest and greatest Web API when it's published. It's sufficient to make a new header file (or modify one included with the duetto distribution) that includes proper declaration for methods and interfaces provided by the new API following the guidelines above. There is no need for any special support from the compiler or recompilation of the compiler itself, a declaration in the header is all that is needed.
 
 ## Accessing external JavaScript libraries
 
