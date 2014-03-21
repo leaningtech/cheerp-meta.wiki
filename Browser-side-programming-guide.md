@@ -17,6 +17,8 @@ void webMain()
 }
 ```
 
+You can find instructions on the compilation steps in the [[Getting started]] page.
+
 # Accessing the DOM
 
 ## The client namespace
