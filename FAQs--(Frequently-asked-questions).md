@@ -1,5 +1,3 @@
-# Frequently asked questions
-
 ## Does Duetto enforce C++ type safety during run-time? What happens if I change manipulate an object using the JavaScript debugger of my browser?
 
 No. Similarly to what happens when compiling native code from C++, type information is only used to enforce type safety during compilation. Generated code (both from Duetto or from traditional compilers) keep no type information at run-time. This also means that type safety has no overhead at run-time. If you change the internal representation of an object using a JavaScript debugger, the results will probably be bad, unless you know very well what you are doing.
