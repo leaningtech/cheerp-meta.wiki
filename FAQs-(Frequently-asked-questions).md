@@ -8,4 +8,4 @@ We try very hard to support all C++, and we currently support most of it.
 
 Currently not supported features are:
 * Virtual inheritance. Please do not confuse virtual inheritance (which means using virtual bases to resolve diamond shaped inheritance trees) with virtual methods. Virtual methods, even with multiple inheritance, work correctly in Duetto.
-* Global ordering of pointers. This means that pointers have a definite ordering (as required by the standard) only if they are part of the same array. Unrelated pointers at the moment have undefined ordering, which means that constructs like ```std::map<void*>``` will not work in Duetto at the moment.
+* Global ordering of pointers. This means that pointers have a definite ordering (as required by the standard) only if they are part of the same array. Unrelated pointers at the moment have undefined ordering, which means that constructs like ```std::map<void*>``` will not work in Duetto.
