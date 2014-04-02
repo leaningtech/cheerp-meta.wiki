@@ -4,15 +4,15 @@ No. Similarly to what happens when compiling native code from C++, type informat
 
 ## What features of C++ are currently not supported?
 
-duetto currently supports most of C++ features. While we try very hard to have a full C++11 support, some features are currently not supported:
+duetto currently supports most of C++ features. While we try very hard to have a full C++11 compatibility, some features are currently not supported:
 
 * Virtual inheritance. Not to be confused with virtual methods, which are supported even with multiple inheritance.  Virtual inheritance - using virtual bases to resolve diamond shaped inheritance trees - currently are not supported in duetto.
-* Global ordering of pointers. This means that pointers have a definite ordering (as required by the standard) only if they are part of the same array. Unrelated pointers at the moment have undefined ordering, which means that constructs like ```std::map<void*>``` will not work in Duetto.
+* Global ordering of pointers. This means that pointers have a definite ordering (as required by the standard) only if they are part of the same array. Unrelated pointers at the moment have undefined ordering, which means that constructs like ```std::map<void*>``` will not work in duetto.
 
 ## Is duetto free software? Or is it proprietary?
 
 Duetto is 100% free software. The duetto compiler itself is licensed under the University of Illinois/NCSA license, like the LLVM and clang projects the duetto compiler is based on. Duetto headers and libraries which provide access to browser and other functionalities both at low and high level are released under the GPLv2+ license.
 
-## If I use Duetto should I release my code as GPL?
+## Should I release my code as GPL if I use duetto?
 
-Yes you should, since you using GPL headers and linking with GPL libraries your code is considered derived work of Duetto. If you don't want to release the source code of your programs, Leaning Technologies Ltd (the company behind the development of Duetto) offers proprietary-friendly commercial licenses and support. Please visit http://leaningtech.com for more infomation.
+Yes, you should. You are using GPL headers and linking with GPL libraries so your code is considered derived work of duetto. If you don't want to release the source code of your programs, Leaning Technologies Ltd (the company behind the development of Duetto) offers proprietary-friendly commercial licenses and support. Please visit http://leaningtech.com for more infomation.
