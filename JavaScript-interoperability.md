@@ -1,14 +1,16 @@
-Duetto supports advanced JS interoperability through two different mechanisms:
+Duetto implements two advanced interoperability mechanisms to interface C++ code with pure JavaScript. A first mechanism allows to expose C++ classes and methods to JavaScript code, while a second allows to inline JavaScript code within a C++ codebase.
 
 # The jsexport attribute
 
-You can use the ```[[jsexport]]``` attribute on C++ class and struct definitions. The compiler will impose some limitations of the class, some of those limitations are temporary and may be removed as the implementations mature:
+The ```[[jsexport]]``` attribute can be applied to C++ class and struct definitions, to expose them to JavaScript. The compiler currently imposes some limitations on the class:
 
-* The class must not use virtual methods or inherit from any class that does
-* The class must have a trivial destructor, which means that all base classes and members must have a trivial destructor as well.
+* The class must not use virtual methods or inherit from any class that does;
+* The class must have a trivial destructor, which means that all base classes and members must have a trivial destructor as well;
 * Member fields can't be accessed from JavaScript, only methods can.
 
-Enforcing that the class has a trivial destructor means that no custom operation happens in the destructor. This make it possible to fully rely on the JavaScript garbage collector to clean up the object. See the example below:
+We are planning to waive these limitations in future releases of duetto. Requiring that the class has a trivial destructor means that no custom operation can happen within the destructor. This allows to fully rely on the JavaScript garbage collector to clean up the object. 
+
+See the example below:
 
 ```c++
 class [[jsexport]] JsStruct
@@ -26,7 +28,8 @@ public:
         }
 };
 ```
-It's now possible to create and use the JsStruct instances from JavaScript, for example
+
+This example exposes the JsStruct class, and allows to create and use the JsStruct instances from JavaScript, for example:
 
 ```js
 var testExport = new JsStruct(3.0, 42);
@@ -35,8 +38,9 @@ testExport.test();
 
 # The __asm__ keyword
 
-Similarly to traditional architecture you can use the ```__asm__``` keyword to write native code directly in the middle of C++ code. For Duetto native code is plain JavaScript. This functionality can be used to interface with external JS libraries which have no Duetto compatible headers yet. At the moment returning values and passing arguments are not supported.
+A different mechanisms allows to inline JavaScript code in the middle of a C++ application. Similarly to a traditional architecture, the ```__asm__``` keyword permits to write native (JavaScript) code. This functionality can be used to interface with external JS libraries which have no Duetto compatible headers yet. As of now, there is not support to returning values and passing arguments.
 
+The following is a simple example of JavaScript inlining in C++:
 ```c++
 __asm__("alert('Alert from __asm__')");
 ```
