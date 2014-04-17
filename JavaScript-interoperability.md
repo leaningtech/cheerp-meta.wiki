@@ -1,6 +1,6 @@
 Duetto supports advanced JS interoperability through two different mechanisms:
 
-# The [[jsexport]] attribute
+# The jsexport attribute
 
 You can use the ```[[jsexport]]``` attribute on C++ class and struct definitions. The compiler will impose some limitations of the class, some of those limitations are temporary and may be removed as the implementations mature:
 
