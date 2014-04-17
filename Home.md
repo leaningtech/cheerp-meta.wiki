@@ -39,3 +39,5 @@ If you don't know where to start take a look at the build/installation instructi
 # Duetto internals
 
 [[Duetto memory model]]
+
+[[Duetto intrinsics]]
