@@ -20,6 +20,8 @@ If you don't know where to start take a look at the build/installation instructi
 
 [[Browser side programming guide]]
 
+[[In browser debugging]
+
 [[FAQs (Frequently asked questions)]]
 
 [[GLES support (webGLES)]]
