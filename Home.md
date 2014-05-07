@@ -26,6 +26,8 @@ If you don't know where to start take a look at the build/installation instructi
 
 [[GLES support (webGLES)]]
 
+[[Typed Array/C++ data conversion]]
+
 [[64-bit integer support]]
 
 [[JavaScript interoperability]]
