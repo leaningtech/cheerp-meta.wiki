@@ -1,4 +1,6 @@
-In Duetto, C++ arrays of basic data types such as ```char```, ```unsigned char```, ```short```, ```unsigned short```, ```int```, ```unsigned int```, ```float``` and ```double``` are backed by JavaScript typed array of corresponding types. Duetto provide a few APIs to convert C++ arrays to the underlying Typed Array objects. This is especially useful to pass C++ data directly to browser APIs such as WebGL.
+In Duetto, C++ arrays of basic data types such as ```char```, ```unsigned char```, ```short```, ```unsigned short```, ```int```, ```unsigned int```, ```float``` and ```double``` are backed by JavaScript typed array of corresponding types. 
+
+Duetto provides a few APIs to convert C++ arrays to the underlying Typed Array objects. This is especially useful to pass C++ data directly to browser APIs such as WebGL.
 
 # TypedArrayForPointerType
 ```c++
@@ -21,7 +23,7 @@ The following mapping applies:
 
 # MakeTypedArray
 
-There are two forms of this function, detailed below. Both accept two arguments: a pointer which should point to an array of any of the aforementioned data types and an optional size argument. The default value is 0, which means "until the end of the underlying array". The returned value is a pointer to an typed array instance.
+There are two implementations of this function. Both accept two arguments: a pointer to an array of any of the aforementioned data types, and an optional size argument. The default value is 0, meaning "until the end of the underlying array". The returned value is a pointer to a typed array instance.
 
 **CAUTION:** The returned typed array references the same memory as the passed pointer, no copies are done to guarantee the efficiency of this operation. Please be careful when modifying the memory as the compiler may or may not understand that the typed array alias the same memory as the pointer. This function is designed to pass C++ data to browser APIs with low overhead.
 
@@ -32,7 +34,7 @@ template<typename P,typename T=typename TypedArrayForPointerType<P>::type>
 T* MakeTypedArray(const P* ptr, size_t size=0)
 ```
 
-This function returns a typed array for the underlying memory of the ```ptr``` pointer, the return type depends on the type of ```ptr``` and follows the mapping of the ```TypedArrayForPointerType``` template helper.
+This function returns a typed array for the underlying memory of the ```ptr``` pointer. The return type depends on the type of ```ptr``` and follows the mapping of the ```TypedArrayForPointerType``` template helper.
 
 ## Explicitly typed version
 
