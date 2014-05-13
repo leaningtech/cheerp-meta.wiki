@@ -30,6 +30,8 @@ If you don't know where to start take a look at the [build/installation instruct
 
 [[64-bit integer support]]
 
+[[Promises]]
+
 [[JavaScript interoperability]]
 
 # Build/Installation<a name="setup"></a>
