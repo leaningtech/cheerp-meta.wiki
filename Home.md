@@ -18,21 +18,25 @@ If you don't know where to start take a look at the [build/installation instruct
 
 [[Getting started]]
 
+[[FAQs (Frequently asked questions)]]
+
+# Interfacing with the browser
+
 [[Browser side programming guide]]
 
 [[In browser debugging]]
 
-[[FAQs (Frequently asked questions)]]
+[[C array to Typed Array conversion]]
+
+[[JavaScript interoperability]]
+
+# Advanced topics
 
 [[GLES support (webGLES)]]
-
-[[C array to Typed Array conversion]]
 
 [[64-bit integer support]]
 
 [[Promises]]
-
-[[JavaScript interoperability]]
 
 # Build/Installation<a name="setup"></a>
 
