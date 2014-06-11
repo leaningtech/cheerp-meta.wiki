@@ -1,87 +1,87 @@
-Duetto is composed of multiple components, they are somewhat interdependent and needs to be built togheter.
+Cheerp is composed of multiple components, they are somewhat interdependent and needs to be built togheter.
 
 # Get the sources
 
-You need to get all the source at the start. Please define the `DUETTO_SRC` environment variable for use in various commands.
+You need to get all the source at the start. Please define the `CHEERP_SRC` environment variable for use in various commands.
 
 ```bash
-mkdir duetto
-cd duetto
-export DUETTO_SRC=$PWD
-git clone https://github.com/leaningtech/duetto-llvm
-cd  duetto-llvm/tools/
-git clone https://github.com/leaningtech/duetto-clang clang
-cd $DUETTO_SRC
-git clone https://github.com/leaningtech/duetto-utils
-git clone https://github.com/leaningtech/duetto-newlib
-git clone https://github.com/leaningtech/duetto-libcxx
-git clone https://github.com/leaningtech/duetto-libcxxabi
-git clone https://github.com/leaningtech/duetto-libs
+mkdir cheerp
+cd cheerp
+export CHEERP_SRC=$PWD
+git clone https://github.com/leaningtech/cheerp-llvm
+cd  cheerp-llvm/tools/
+git clone https://github.com/leaningtech/cheerp-clang clang
+cd $CHEERP_SRC
+git clone https://github.com/leaningtech/cheerp-utils
+git clone https://github.com/leaningtech/cheerp-newlib
+git clone https://github.com/leaningtech/cheerp-libcxx
+git clone https://github.com/leaningtech/cheerp-libcxxabi
+git clone https://github.com/leaningtech/cheerp-libs
 ```
-# Build Duetto LLVM/clang based compiler
+# Build Cheerp LLVM/clang based compiler
 
 ```bash
-cd $DUETTO_SRC/duetto-llvm
+cd $CHEERP_SRC/cheerp-llvm
 mkdir build
 cd build
-cmake -DCMAKE_INSTALL_PREFIX=/opt/duetto -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="ARM;DuettoBackend;X86" ..
+cmake -DCMAKE_INSTALL_PREFIX=/opt/cheerp -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="ARM;CheerpBackend;X86" ..
 make
 make install
 ```
-# Build Duetto Utilities
+# Build Cheerp Utilities
 
 ```bash
-cd $DUETTO_SRC/duetto-utils
+cd $CHEERP_SRC/cheerp-utils
 ```
 
-## Duetto headers installation
+## Cheerp headers installation
 ```bash
-make -C include install INSTALL_PREFIX=/opt/duetto
+make -C include install INSTALL_PREFIX=/opt/cheerp
 ```
-## Duetto cmake helpers installation
+## Cheerp cmake helpers installation
 ```bash
-make -C tools install INSTALL_PREFIX=/opt/duetto
+make -C tools install INSTALL_PREFIX=/opt/cheerp
 ```
-## Duetto examples installation
+## Cheerp examples installation
 ```bash
-make -C tests install INSTALL_PREFIX=/opt/duetto
+make -C tests install INSTALL_PREFIX=/opt/cheerp
 ```
-# Build Duetto C library (newlib)
+# Build Cheerp C library (newlib)
 
 ```bash
-cd $DUETTO_SRC/duetto-newlib/newlib
+cd $CHEERP_SRC/cheerp-newlib/newlib
 mkdir build
 cd build
-../configure --host=duetto --with-cxx-headers=$DUETTO_SRC/duetto-libcxx/include --prefix=/opt/duetto
+../configure --host=cheerp --with-cxx-headers=$CHEERP_SRC/cheerp-libcxx/include --prefix=/opt/cheerp
 make
 make install
 ../build-bc-libs.sh
 ```
 
-# Build Duetto C++ library
+# Build Cheerp C++ library
 
 ```bash
-cd $DUETTO_SRC/duetto-libcxx
+cd $CHEERP_SRC/cheerp-libcxx
 mkdir build
 cd build
-cmake -DCMAKE_INSTALL_PREFIX=/opt/duetto -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=/opt/duetto/share/cmake/Modules/DuettoToolchain.cmake -DLIBCXX_ENABLE_SHARED=OFF  -DLIBCXX_LIBCXXABI_INCLUDE_PATHS=$DUETTO_SRC/duetto-libcxxabi/include -DLIBCXX_CXX_ABI=libcxxabi ..
+cmake -DCMAKE_INSTALL_PREFIX=/opt/cheerp -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=/opt/cheerp/share/cmake/Modules/CheerpToolchain.cmake -DLIBCXX_ENABLE_SHARED=OFF  -DLIBCXX_LIBCXXABI_INCLUDE_PATHS=$CHEERP_SRC/cheerp-libcxxabi/include -DLIBCXX_CXX_ABI=libcxxabi ..
 make
 make install
 ```
-# Build Duetto C++ ABI library
+# Build Cheerp C++ ABI library
 
 ```bash
-cd $DUETTO_SRC/duetto-libcxxabi
+cd $CHEERP_SRC/cheerp-libcxxabi
 cd lib
-export CXX="/opt/duetto/bin/clang -target duetto"
+export CXX="/opt/cheerp/bin/clang -target cheerp"
 ./buildit
-cp libcxxabi.bc /opt/duetto/lib/
+cp libcxxabi.bc /opt/cheerp/lib/
 ```
 
-# Build Duetto GLES implementation
+# Build Cheerp GLES implementation
 ```bash
-cd $DUETTO_SRC/duetto-libs
-make -C webgles install INSTALL_PREFIX=/opt/duetto DUETTO_PREFIX=/opt/duetto
+cd $CHEERP_SRC/cheerp-libs
+make -C webgles install INSTALL_PREFIX=/opt/cheerp CHEERP_PREFIX=/opt/cheerp
 ```
 
 # You're done!

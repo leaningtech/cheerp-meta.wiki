@@ -1,6 +1,6 @@
-In duetto, C++ arrays of basic data types such as ```char```, ```unsigned char```, ```short```, ```unsigned short```, ```int```, ```unsigned int```, ```float``` and ```double``` are backed by JavaScript typed array of corresponding types. 
+In cheerp, C++ arrays of basic data types such as ```char```, ```unsigned char```, ```short```, ```unsigned short```, ```int```, ```unsigned int```, ```float``` and ```double``` are backed by JavaScript typed array of corresponding types. 
 
-Duetto provides a few APIs to convert C++ arrays to the underlying Typed Array objects. This is especially useful to pass C++ data directly to browser APIs such as WebGL.
+Cheerp provides a few APIs to convert C++ arrays to the underlying Typed Array objects. This is especially useful to pass C++ data directly to browser APIs such as WebGL.
 
 # TypedArrayForPointerType
 ```c++

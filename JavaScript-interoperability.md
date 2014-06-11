@@ -1,4 +1,4 @@
-Duetto implements two advanced interoperability mechanisms to interface C++ code with pure JavaScript. A first mechanism allows to expose C++ classes and methods to JavaScript code, while a second allows to inline JavaScript code within a C++ codebase.
+Cheerp implements two advanced interoperability mechanisms to interface C++ code with pure JavaScript. A first mechanism allows to expose C++ classes and methods to JavaScript code, while a second allows to inline JavaScript code within a C++ codebase.
 
 # The jsexport attribute
 
@@ -8,7 +8,7 @@ The ```[[jsexport]]``` attribute can be applied to C++ class and struct definiti
 * The class must have a trivial destructor, which means that all base classes and members must have a trivial destructor as well;
 * Member fields can't be accessed from JavaScript, only methods can.
 
-We are planning to waive these limitations in future releases of duetto. Requiring that the class has a trivial destructor means that no custom operation can happen within the destructor. This allows to fully rely on the JavaScript garbage collector to clean up the object. 
+We are planning to waive these limitations in future releases of cheerp. Requiring that the class has a trivial destructor means that no custom operation can happen within the destructor. This allows to fully rely on the JavaScript garbage collector to clean up the object. 
 
 See the example below:
 
@@ -38,7 +38,7 @@ testExport.test();
 
 # The __asm__ keyword
 
-A different mechanisms allows to inline JavaScript code in the middle of a C++ application. Similarly to a traditional architecture, the ```__asm__``` keyword permits to write native (JavaScript) code. This functionality can be used to interface with external JS libraries which have no Duetto compatible headers yet. As of now, there is not support to returning values and passing arguments.
+A different mechanisms allows to inline JavaScript code in the middle of a C++ application. Similarly to a traditional architecture, the ```__asm__``` keyword permits to write native (JavaScript) code. This functionality can be used to interface with external JS libraries which have no Cheerp compatible headers yet. As of now, there is not support to returning values and passing arguments.
 
 The following is a simple example of JavaScript inlining in C++:
 ```c++

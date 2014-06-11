@@ -1,4 +1,4 @@
-The ```duetto::Promise<T>``` class provide functionalities useful to implement asynchronous behavior. They are designed to support duetto asynchronous client/server RPCs, but can be used for other purposes. A ```[[server]]``` method that returns a pointer to a Promise is implemented using asynchronous primitives.
+The ```cheerp::Promise<T>``` class provide functionalities useful to implement asynchronous behavior. They are designed to support cheerp asynchronous client/server RPCs, but can be used for other purposes. A ```[[server]]``` method that returns a pointer to a Promise is implemented using asynchronous primitives.
 
 ```c++
 class Promise<T>
