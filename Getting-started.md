@@ -1,5 +1,22 @@
 Cheerp is integrated in the LLVM/clang infrastructure.
 
+Cheerp generates JavaScript code, which should be integrated into an HTML page to be executed in a browser. The following trivial example should be ok to start.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cheerp test</title>
+    <script src="cheerp_output.js"></script>
+  </head>
+  <body>
+  </body>
+</html>
+```
+
+You can also run the generated JavaScript code directly using a command line JavaScript shell like node.js
+
 # Single step JS generation
 
 ```bash
