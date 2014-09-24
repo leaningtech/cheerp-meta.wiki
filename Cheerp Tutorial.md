@@ -46,7 +46,7 @@ You can compile this program using the following command line:
 You can now run the generated JavaScript directly using ```node.js```
 
 ```
-nodejs example1.js
+nodejs example.js
 ```
 
 Or you can include it inside an HTML file (e.g. ```example.html```)
