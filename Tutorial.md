@@ -89,7 +89,7 @@ To know the syntax of Web APIs in the client namespace you can check our [online
 
 ![](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/Dom1.png)
 
-## Using callbacks
+## Using callbacks <a id="callbackuse"></a>
 
 Let's extend the previous program to revert the original text after 3 seconds.
 
@@ -115,3 +115,66 @@ void webMain()
         }), 3000);
 }
 ```
+
+# Interoperability with JavaScript code
+
+Cheerp is designed to offer lightweight, bidirectional interoperability between C++ and JavaScript code. Let's see how you call JavaScript code from C++
+
+Modify ```example.html``` to include and use jQuery
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cheerp test</title>
+    <script defer src="example.js"></script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+    <script>
+        // Use jQuery to make a (trivial) change to the page
+        function changeTitle(str)
+        {
+                $("#pagetitle").text(str);
+        }
+    </script>
+  </head>
+  <body>
+  <h1 id="pagetitle">Boring static text</h1>
+  </body>
+</html>
+```
+
+Let's use the JavaScript ```changeTitle``` function from C++
+
+```c++
+#include <cheerp/client.h>
+#include <cheerp/clientlib.h>
+
+// We need to extend the client namespace to declare our
+// custom JavaScript function
+namespace client
+{
+    // The name should be the same as the JavaScript one
+    // The parameters needs to be a const client::String reference
+    // so that implicit conversion from const char* is supported
+    void changeTitle(const String& str);
+}
+
+using namespace client;
+
+void webMain()
+{
+        Element* titleElement=document.getElementById("pagetitle");
+        String* oldText=titleElement->get_textContent();
+        changeTitle("Literal C++ string");
+}
+```
+
+![](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/Dom2.png)
+
+When declaring JavsScript methods in C++ you can use the following data types:
+
+* **client::String** as const references or pointers when using them as parameters and as pointers when returning them (e.g. ```client::String* concatStrings(const String& a, cinst String& b)```)
+* **float**, **double** and **int**eger types
+* Pointers to C++ objects, to use them you still need to pass them back to C++ code.
+* C++ lambdas and functions as callback parameters. You need to use the ```client::EventListener*``` as the parameter type. (e.g. ```void addCallback(client::EventListener* callback)```). In this case you need to use the ```cheerp::Callback``` bridge function as shown in the [example above](#callbackuse).
