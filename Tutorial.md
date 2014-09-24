@@ -257,3 +257,31 @@ We also need to modify the HTML page to interact with the jsexport-ed class
 
 As you can see you are free to allocate a new JsBridge object in JavaScript and use it directly.
 
+# Using complex browser APIs
+
+We will show how to use ```XMLHttpRequest``` to retrieve a file. Please note that Chrome blocks XMLHttpRequests to local files so you need to run the example using Firefox or start a local web server.
+
+```c++
+#include <cheerp/client.h>
+#include <cheerp/clientlib.h>
+
+using namespace client;
+
+void webMain()
+{
+    XMLHttpRequest* xhr=new XMLHttpRequest();
+    // Let's load the C++ source code for this program
+    xhr->open("GET","example.cpp");
+    // Use a C++11 lambda to show the result on the page
+    xhr->set_onload(cheerp::Callback([](Event* e) {
+          XMLHttpRequest* target=(XMLHttpRequest*)e->get_target();
+          String* ret=target->get_responseText();
+          Element* newParagraph=document.createElement("p");
+          newParagraph->set_textContent(ret);
+          document.get_body()->appendChild(newParagraph);
+      }));
+  xhr->send();
+}
+```
+
+![](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/xhr.png)
