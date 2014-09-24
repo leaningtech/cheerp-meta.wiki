@@ -68,7 +68,7 @@ Returns the offset component of the passed pointer.
 
 ## Intrinsics for JavaScript integration
 
-### Function* llvm.cheerp.create.closure(Function* f, Obj* o) <a name="createclosure"></a>
+### Func2* llvm.cheerp.create.closure(Func1* f, Obj* o) <a name="createclosure"></a>
 
 Used to create a JavaScript closure using the following code
 
