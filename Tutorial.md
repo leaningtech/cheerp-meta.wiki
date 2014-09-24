@@ -164,9 +164,9 @@ using namespace client;
 
 void webMain()
 {
-        Element* titleElement=document.getElementById("pagetitle");
-        String* oldText=titleElement->get_textContent();
-        changeTitle("Literal C++ string");
+    Element* titleElement=document.getElementById("pagetitle");
+    String* oldText=titleElement->get_textContent();
+    changeTitle("Literal C++ string");
 }
 ```
 
@@ -178,3 +178,82 @@ When declaring JavsScript methods in C++ you can use the following data types:
 * **float**, **double** and integer types
 * Pointers to C++ objects, to use them you still need to pass them back to C++ code.
 * C++ lambdas and functions as callback parameters. You need to use the ```client::EventListener*``` as the parameter type. (e.g. ```void addCallback(client::EventListener* callback)```). In this case you need to use the ```cheerp::Callback``` bridge function as shown in the [example above](#callbackuse).
+
+## Directly invoking JavaScript code
+
+You can also use the ```__asm__``` keyword to inline JavaScript code in the middle of C++ code
+
+```c++
+void webMain()
+{
+    __asm__("console.log('Inline JS example')");
+}
+```
+
+# Invoking C++ code from JavaScript using the ```[[jsexport]]``` attribute
+
+Cheerp makes it possible to allocate and use whole C++ classes from JavaScript. This is done using the ```[[jsexport]]``` class attribute.
+
+```c++
+#include <cheerp/client.h>
+#include <cheerp/clientlib.h>
+
+using namespace client;
+
+// The class can of course have any name
+// The [[jsexport]] attribute tells Cheerp to make
+// the class available to JavaScript code
+class [[jsexport]] JsBridge
+{
+private:
+    // The class is allowed to have member variables
+    // but they should all be trivially destructible
+    int callCount;
+public:
+    JsBridge():callCount(0)
+    {
+    }
+    int addAndReturn(int a)
+    {
+        console.log("Called C++ code");
+        callCount+=a;
+        return callCount;
+    }
+};
+
+// An entry point, even if empty, is still required
+void webMain()
+{
+}
+```
+
+We also need to modify the HTML page to interact with the jsexport-ed class
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cheerp test</title>
+    <script defer src="example.js"></script>
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+    <script>
+        var jsBridge=null;
+        function callCPPCode()
+        {
+            if(!jsBridge)
+                jsBridge=new JsBridge();
+            var ret=jsBridge.addAndReturn(3);
+            $("#clickText").text("C++ code returned "+ret);
+            return false;
+        }
+    </script>
+  </head>
+  <body>
+  <a id="clickText" href="#" onclick="callCPPCode()">Click to call C++ code</a>
+  </body>
+</html>
+```
+
+As you can see you are free to allocate a new JsBridge object in JavaScript and use it directly.
+
