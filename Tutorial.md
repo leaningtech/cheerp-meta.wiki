@@ -47,7 +47,7 @@ You can now run the generated JavaScript directly using ```node.js```
 nodejs example1.js
 ```
 
-Or you can include it inside a sample HTML file
+Or you can include it inside an HTML file (e.g. ```example.html```)
 
 ```html
 <!DOCTYPE html>
@@ -58,13 +58,29 @@ Or you can include it inside a sample HTML file
     <script src="example1.js"></script>
   </head>
   <body>
+  <h1 id="pagetitle">Boring static text</h1>
   </body>
 </html>
 ```
 
 And open it in your favorite browser. The message will appear in the browser JavaScript console.
 
-Welcome to Web programming!
+![Cheerp Hello World in Firefox](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/HelloWorld.png)
+
 ## The ```webMain``` entry point
 
 The ```main``` function of a C++ program is the entry point on traditional architectures, and it also contains the whole program since the program will terminate after ```main``` returns. On the other hand ```webMain``` is supposed to initialize the program, setting up event handlers and return control to the browser as soon as possible. After returning you will be eventually notified of the events you registered handlers for.
+
+# Using DOM APIs
+
+```c++
+#include <cheerp/clientlib.h>
+
+void webMain()
+{
+    // ```client::document``` represent the Javascript ```document``` object
+    client::Element* titleElement=client::document.getElementById("pagetitle");
+    // Wide strings can also be implicitly converted to JavaScript Strings
+    titleElement->set_textContent(L"Exciting dynamic title, with non-Latin letters ΩЯÅ");
+}
+```
