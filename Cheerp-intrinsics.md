@@ -10,15 +10,15 @@ See [llvm.cheerp.pointer.base](#pointerbase)
 
 See [llvm.cheerp.pointer.offset](#pointeroffset)
 
-### template<class R,class T,class O> R* __builtin_cheerp_create_closure(T* func, O* obj);
+### template&lt;class R,class T,class O&gt; R* __builtin_cheerp_create_closure(T* func, O* obj);
 
 See [llvm.cheerp.create.closure](#createclosure)
 
-### template<class R,class T> R* __builtin_cheerp_make_complete_object(T*);
+### template&lt;class R,class T&gt; R* __builtin_cheerp_make_complete_object(T*);
 
 See [llvm.cheerp.make.complete.object](#makecomplete)
 
-### template<class R,class T> R* __builtin_cheerp_make_regular(T*, int);
+### template&lt;class R,class T&gt; R* __builtin_cheerp_make_regular(T*, int);
 
 See [llvm.cheerp.make.regular](#makeregular)
 
