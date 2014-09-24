@@ -89,7 +89,7 @@ To know the syntax of Web APIs in the client namespace you can check our [online
 
 ![](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/Dom1.png)
 
-## Using callbacks <a id="callbackuse"></a>
+## Using callbacks <a name="callbackuse"></a>
 
 Let's extend the previous program to revert the original text after 3 seconds.
 
