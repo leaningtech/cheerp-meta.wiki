@@ -8,10 +8,10 @@ All examples are run from command line.
 
 # Hello World Wide Web!
 
-Save the following C++ program as ```example1.cpp```
+Save the following C++ program as ```example.cpp```
 
 ```c++
-// The ```cheerp/clientlib.h``` header contains declarations
+// The cheerp/clientlib.h header contains declarations
 // for all the browser APIs. The functionalities are only
 // declared so that the Cheerp C++ compiler is able to use
 // them, but they are simply forwarded (with no additional
@@ -20,14 +20,14 @@ Save the following C++ program as ```example1.cpp```
 // semantics provided by the browser you are currently using.
 #include <cheerp/clientlib.h>
 
-// ```webMain``` is the entry point for web applications written in Cheerp.
+// webMain is the entry point for web applications written in Cheerp.
 void webMain()
 {
-    // ```client``` is a C++ namespace that contains all
-    // browser APIs declared in ```cheerp/clientlib.h```.
-    // ```console``` is an object in the ```client```
-    // namespace which represent the ```console``` object
-    // of the browser. We then invoke the ```log```
+    // client is a C++ namespace that contains all
+    // browser APIs declared in cheerp/clientlib.h.
+    // console is an object in the client
+    // namespace which represent the console object
+    // of the browser. We then invoke the log
     // function of the console object. Finally, the
     // C string literal will be implicitly converted to
     // a JavaScript String.
@@ -38,7 +38,7 @@ void webMain()
 You can compile this program using the following command line:
 
 ```
-/opt/cheerp/bin/clang++ -target cheerp example1.cpp -o example1.js
+/opt/cheerp/bin/clang++ -target cheerp example.cpp -o example.js
 ```
 
 You can now run the generated JavaScript directly using ```node.js```
@@ -55,7 +55,7 @@ Or you can include it inside an HTML file (e.g. ```example.html```)
   <head>
     <meta charset="utf-8">
     <title>Cheerp test</title>
-    <script src="example1.js"></script>
+    <script defer src="example.js"></script>
   </head>
   <body>
   <h1 id="pagetitle">Boring static text</h1>
@@ -78,9 +78,40 @@ The ```main``` function of a C++ program is the entry point on traditional archi
 
 void webMain()
 {
-    // ```client::document``` represent the Javascript ```document``` object
+    // client::document represent the Javascript document object
     client::Element* titleElement=client::document.getElementById("pagetitle");
     // Wide strings can also be implicitly converted to JavaScript Strings
     titleElement->set_textContent(L"Exciting dynamic title, with non-Latin letters ΩЯÅ");
+}
+```
+
+To know the syntax of Web APIs in the client namespace you can check our [online API reference](http://leaningtech.com/API)
+
+![](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/Dom1.png)
+
+## Using callbacks
+
+Let's extend the previous program to revert the original text after 3 seconds.
+
+```c++
+#include <cheerp/client.h>
+#include <cheerp/clientlib.h>
+
+// client is a regular C++ namespace, so we can reduce verbosity by using it
+using namespace client;
+
+void webMain()
+{
+    Element* titleElement=document.getElementById("pagetitle");
+    // Save the old text, it is a JavaScript String
+    String* oldText=titleElement->get_textContent();
+    titleElement->set_textContent(L"Exciting dynamic title, with non-Latin letters ΩЯÅ");
+    // setTimeout is included in the client namespace like other browser APIs
+    // cheerp::Callback is bridge function to invoke C++ lambdas and functions as
+    // JavaScript callbaks. We use C++11 lambda in this case.
+    setTimeout(cheerp::Callback([titleElement,oldText](client::Event* e)
+        {
+            titleElement->set_textContent(oldText);
+        }), 3000);
 }
 ```
