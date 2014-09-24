@@ -1,6 +1,6 @@
 This tutorial will walk you through all the steps required to compile your first Web application in C++ using Cheerp.
 
-Before starting, make sure to have Cheerp installed on your computer by following these [instructions](Home#setup). After completing the installation, you will find the Cheerp compiler under the following paths:
+Before starting, make sure to have Cheerp installed on your computer by following these [instructions](home#buildinstallation). After completing the installation, you will find the Cheerp compiler under the following paths:
 
 * **Windows**: C:\cheerp\bin\clang++.exe
 * **Mac OS X**: /opt/cheerp/bin/clang++
@@ -10,7 +10,7 @@ All the examples require running the Cheerp compiler from a command line. On Lin
 
 # Hello World Wide Web!
 
-Save the following C++ program as ```example.cpp```
+You are now ready to compile your first Web application using Cheerp. Save the following C++ program as ```example.cpp```.
 
 ```c++
 // The cheerp/clientlib.h header contains declarations
@@ -71,9 +71,11 @@ And open it in your favorite browser. The message will appear in the browser Jav
 
 ## The ```webMain``` entry point
 
-The ```main``` function of a C++ program is the entry point on traditional architectures, and it also contains the whole program since the program will terminate after ```main``` returns. On the other hand ```webMain``` is supposed to initialize the program, setting up event handlers and return control to the browser as soon as possible. After returning you will be eventually notified of the events you registered handlers for.
+The ```main``` function is the traditional entry point of a C++ program. It also contains the whole program, which terminates after the ```main``` function returns. On a Cheerp application, the ```webMain``` function plays the role of the entry point in a very different manner.  ```webMain``` initializes the program, sets up event handlers and returns control to the browser as soon as possible. After returning, it notifies the events you registered handlers for.
 
 # Using DOM APIs
+
+The following example shows how to write a simple Web application that uses the Browser's DOM functionalities. Check our [online API reference](http://leaningtech.com/API) for extensive documentation of Web APIs in the client namespace using Cheerp.
 
 ```c++
 #include <cheerp/clientlib.h>
@@ -87,7 +89,7 @@ void webMain()
 }
 ```
 
-To know the syntax of Web APIs in the client namespace you can check our [online API reference](http://leaningtech.com/API)
+After compiling this example and embedding it in a web page, the result will look like:
 
 ![](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/Dom1.png)
 
