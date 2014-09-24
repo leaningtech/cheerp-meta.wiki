@@ -175,6 +175,6 @@ void webMain()
 When declaring JavsScript methods in C++ you can use the following data types:
 
 * **client::String** as const references or pointers when using them as parameters and as pointers when returning them (e.g. ```client::String* concatStrings(const String& a, cinst String& b)```)
-* **float**, **double** and **int**eger types
+* **float**, **double** and integer types
 * Pointers to C++ objects, to use them you still need to pass them back to C++ code.
 * C++ lambdas and functions as callback parameters. You need to use the ```client::EventListener*``` as the parameter type. (e.g. ```void addCallback(client::EventListener* callback)```). In this case you need to use the ```cheerp::Callback``` bridge function as shown in the [example above](#callbackuse).
