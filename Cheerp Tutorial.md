@@ -1,10 +1,12 @@
-Before starting, please make sure to have Cheerp installed on your computer by following these [instructions](Home#setup). After the setup you can find the cheerp compiler under the following paths:
+This tutorial will walk you through all the steps required to compile your first Web application in C++ using Cheerp.
+
+Before starting, make sure to have Cheerp installed on your computer by following these [instructions](Home#setup). After completing the installation, you will find the Cheerp compiler under the following paths:
 
 * **Windows**: C:\cheerp\bin\clang++.exe
 * **Mac OS X**: /opt/cheerp/bin/clang++
 * **Linux**: /opt/cheerp/bin/clang++
 
-All examples are run from command line.
+All the examples require running the Cheerp compiler from a command line. On Linux or Mac OS X, open the Terminal of your choice. On Windows, you can use the command prompt (Start - type 'cmd') or PowerShell (Start - type 'powershell'). All the following examples will assume a Linux environment, but similar command lines can be used under Mac OS X and Windows.
 
 # Hello World Wide Web!
 
