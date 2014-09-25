@@ -71,7 +71,7 @@ And open it in your favorite browser. The message will appear in the browser Jav
 
 ## The ```webMain``` entry point
 
-The ```main``` function is the traditional entry point of a C++ program. It also contains the whole program, which terminates after the ```main``` function returns. On a Cheerp application, the ```webMain``` function plays the role of the entry point in a very different manner.  ```webMain``` initializes the program, sets up event handlers and returns control to the browser as soon as possible. After returning, it notifies the events you registered handlers for.
+The ```main``` function is the traditional entry point of a C++ program. It also contains the whole program, which terminates after the ```main``` function returns. On a Cheerp application, the ```webMain``` function plays the role of the entry point in a very different manner.  ```webMain``` initializes the program, sets up event handlers and returns control to the browser as soon as possible. After returning, the browser notifies the events you registered handlers for.
 
 # Using DOM APIs
 
