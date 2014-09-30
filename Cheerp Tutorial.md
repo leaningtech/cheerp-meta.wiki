@@ -14,25 +14,13 @@ You are now ready to compile your first Web application using Cheerp. Save the f
 
 ```c++
 // The cheerp/clientlib.h header contains declarations
-// for all the browser APIs. The functionalities are only
-// declared so that the Cheerp C++ compiler is able to use
-// them, but they are simply forwarded (with no additional
-// overhead) to the browser at runtime. We do not provide
-// any implementation of them so all browser APIs have the
-// semantics provided by the browser you are currently using.
+// for all the browser APIs. 
 #include <cheerp/clientlib.h>
 
 // webMain is the entry point for web applications written in Cheerp.
 void webMain()
 {
-    // client is a C++ namespace that contains all
-    // browser APIs declared in cheerp/clientlib.h.
-    // console is an object in the client
-    // namespace which represent the console object
-    // of the browser. We then invoke the log
-    // function of the console object. Finally, the
-    // C string literal will be implicitly converted to
-    // a JavaScript String.
+    // client is a C++ namespace that contains all browser APIs 
     client::console.log("Hello World Wide Web!");
 }
 ```
@@ -68,6 +56,10 @@ Or you can include it inside an HTML file (e.g. ```example.html```)
 And open it in your favorite browser. The message will appear in the browser JavaScript console.
 
 ![Cheerp Hello World in Firefox](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/HelloWorld.png)
+
+```cheerp/clientlib.h``` contains declarations for the browser APIs. All functions are only declared so that the Cheerp C++ compiler can use them, but they are simply forwarded (with no additional overhead) to the browser at runtime. No implementation of these functions is provided by Cheerp, so that all browser APIs have the semantics provided by the browser you are currently using.
+
+```client``` is a C++ namespace that contains all browser APIs declared in cheerp/clientlib.h. The ```console``` object represent the console object of the browser. In the example, the ```console.log()``` function is invoked with a C string literal argument that will be implicitly converted to a JavaScript String.
 
 ## The ```webMain``` entry point
 
