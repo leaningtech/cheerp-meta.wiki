@@ -36,7 +36,7 @@ The Cheerp specific ```-cheerp-sourcemap``` option instructs Cheerp to output th
 
 # Practical example
 
-Follow the instruction in the [Cheerp Tutorial#example1] and create the ```example.cpp``` and ```example.html``` files.
+Follow the instruction in the [Cheerp Tutorial](https://github.com/leaningtech/cheerp-wiki/wiki/Cheerp_Tutorial#example1) and create the ```example.cpp``` and ```example.html``` files.
 
 Build ```example.js``` and ```example.js.map``` using the following command line
 
@@ -49,13 +49,13 @@ To see Source Maps in action, please start a Web server in the current directory
 For example, you could use python to start a local Web server
 
 ```
-python -m SimpleHTTPServer
+python -m SimpleHTTPServer &
 firefox http://127.0.0.1:8000/example.html
 ```
 
 If Source Maps are enabled (as described above) you should see the C++ source code in the debugging tab of the developers tools.
 
-TODO: Screenshot
+![](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/debug4.png)
 
 # Command line options
 
