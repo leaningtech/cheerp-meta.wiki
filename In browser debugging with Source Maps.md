@@ -24,7 +24,7 @@ Cheerp takes advantage of the [SourceMaps web standard](http://www.html5rocks.co
 
 # How to generate Source Maps
 
-Cheerp is able to generate Source Maps together with the final compiled JavaScript file using a single command.
+Cheerp can generate Source Maps together with the final compiled JavaScript file using a single command.
 For example see the following command (valid for **Linux** and **Mac OS X**, on **Windows** the Cheerp executable is located in c:\cheerp\bin\clang++.exe)
 
 ```
@@ -44,7 +44,7 @@ Build ```example.js``` and ```example.js.map``` using the following command line
 /opt/cheerp/bin/clang++ -target cheerp example.cpp -o example.js -g -cheerp-sourcemap=example.js.map
 ```
 
-To see Source Maps in action, please start a Web server in the current directory and then access it using your favourite browser.
+To see Source Maps in action, please start a Web server in the current directory and then access it using your favorite browser.
 
 For example, you could use python to start a local Web server
 
@@ -67,8 +67,8 @@ If Source Maps are enabled (as described above) you should see the C++ source co
 
 When Source Maps are enabled you can:
 
-* Set break point in C++ code
-* Single step through C++ code
+* Set break points in C++ code
+* Single-step through C++ code
 * See C++ code when an exception is raised
 
 # Limitations
