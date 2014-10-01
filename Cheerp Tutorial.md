@@ -8,7 +8,7 @@ Before starting, make sure to have Cheerp installed on your computer by followin
 
 All the examples require running the Cheerp compiler from a command line. On Linux or Mac OS X, open the Terminal of your choice. On Windows, you can use the command prompt (Start - type 'cmd') or PowerShell (Start - type 'powershell'). All the following examples will assume a Linux environment, but similar command lines can be used under Mac OS X and Windows.
 
-# Hello World Wide Web!
+# Hello World Wide Web! <a name="example1"></a>
 
 You are now ready to compile your first Web application using Cheerp. Save the following C++ program as ```example.cpp```.
 

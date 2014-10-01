@@ -24,10 +24,54 @@ Cheerp take advantage of the [SourceMaps web standard](http://www.html5rocks.com
 
 # How to generate Source Maps
 
-Example + screenshot
+Cheerp is able to generate Source Maps together with the final compiled JavaScript file using a single command.
+For example see the following command (valid for **Linux** and **Mac OS X**, on **Windows** the Cheerp executable is located in c:\cheerp\bin\clang++.exe)
 
-# What you can do with Source Maps?
+```
+/opt/cheerp/bin/clang++ -target cheerp file.cpp -o file.js -g -cheerp-sourcemap=file.js.map
+```
+
+The standard ```-g``` option is used to generate debugging information in the frontend.
+The Cheerp specific ```-cheerp-sourcemap``` option instructs Cheerp to output the source map file in the given file. You can of course use any name for the source map file.
+
+# Practical example
+
+Follow the instruction in the [Cheerp Tutorial#example1] and create the ```example.cpp``` and ```example.html``` files.
+
+Build ```example.js``` and ```example.js.map``` using the following command line
+
+```
+/opt/cheerp/bin/clang++ -target cheerp example.cpp -o example.js -g -cheerp-sourcemap=example.js.map
+```
+
+To see Source Maps in action, please start a Web server in the current directory and then access it using your favourite browser.
+
+For example, you could use python to start a local Web server
+
+```
+python -m SimpleHTTPServer
+firefox http://127.0.0.1:8000/example.html
+```
+
+If Source Maps are enabled (as described above) you should see the C++ source code in the debugging tab of the developers tools.
+
+TODO: Screenshot
 
 # Command line options
 
+* ```-g``` Required to get the compiler to generate debugging metadata
+* ```-cheerp-sourcemap=filename``` Tells Cheerp what file should contain the generates Source Maps
+* ```-cheerp-sourcemap-prefix=path``` Tells Cheerp to remove the given prefix from all the source files paths that are stored inside the Source Maps file.
+
+# What you can do with Source Maps?
+
+When Source Maps are enabled you can:
+
+* Set break point in C++ code
+* Single step through C++ code
+* See C++ code when an exception is raised
+
 # Limitations
+
+The Source Map standard does not allow any kind of variable inspection or mapping source variable to compiled variables.
+This means that it is not possible to Watch the values of C++ variables or change them. We plan to enable this possibility when the standard will support it.
