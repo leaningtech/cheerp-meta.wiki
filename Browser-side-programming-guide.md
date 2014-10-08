@@ -69,13 +69,13 @@ void webMain()
 
 ## The ```cheerp::Callback``` adapter function
 
-```Callback``` is a function defined in the ```cheerp``` namespace which is required to use C++ functions, functors and lambads as callbacks for browser events. For exaple.
+```Callback``` is a function defined in the ```cheerp``` namespace which is required to use C++ functions, functors and lambads as callbacks for browser events. For example.
 
 ```
-cheerp::Callback(regularCXXFunc)
-cheerp::Callback(CXXFunctor())
-cheerp::Callback([](client::Event*){ ... })
-cheerp::Callback([capturedVariable](client::Event*){ ... })
+cheerp::Callback(regularCXXFunc);
+cheerp::Callback(CXXFunctor());
+cheerp::Callback([](client::Event*){ ... });
+cheerp::Callback([capturedVariable](client::Event*){ ... });
 ```
 
 For more in depth information you can take a loop at our [API documentation](http://leaningtech.com/API/namespacecheerp.html#a3dd35fdcd0dd20e953ca993dcbbd34af)
