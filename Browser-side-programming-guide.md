@@ -63,7 +63,7 @@ void loadCallback()
 
 void webMain()
 {
-        document.addEventListener("DOMContentLoaded",Callback(loadCallback));
+        document.addEventListener("DOMContentLoaded",cheerp::Callback(loadCallback));
 }
 ```
 
@@ -97,7 +97,7 @@ void setupInputAndDisplay()
     inputBox->setAttribute("value", original_text.c_str() );
 
     //Set up the handler for the input event. Use a C++11 lambda to capture the variables we need
-    inputBox->addEventListener("input", Callback([textDisplay, inputBox]() -> void {
+    inputBox->addEventListener("input", cheerp::Callback([textDisplay, inputBox]() -> void {
 
         //Update the <h1> element with whatever is written in the <input> element
         String * text = inputBox->get_value();
@@ -155,7 +155,7 @@ String* response=xhr->get_responseText();
 //Asynchronous mode
 client::XMLHttpRequest* xhrA=new client::XMLHttpRequest();
 xhrA->open("GET","/someurl"/*,true*/);
-xhrA->addEventListener("load",Callback(asyncXHRLoaded));
+xhrA->addEventListener("load", cheerp::Callback(asyncXHRLoaded));
 xhrA->send();
 ```
 
