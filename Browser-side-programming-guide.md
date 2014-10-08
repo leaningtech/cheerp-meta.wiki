@@ -67,6 +67,19 @@ void webMain()
 }
 ```
 
+## The ```cheerp::Callback``` adapter function
+
+```Callback``` is a function defined in the ```cheerp``` namespace which is required to use C++ functions, functors and lambads as callbacks for browser events. For exaple.
+
+```
+cheerp::Callback(regularCXXFunc)
+cheerp::Callback(CXXFunctor())
+cheerp::Callback([](client::Event*){ ... })
+cheerp::Callback([capturedVariable](client::Event*){ ... })
+```
+
+For more in depth information you can take a loop at our [API documentation](http://leaningtech.com/API/namespacecheerp.html#a3dd35fdcd0dd20e953ca993dcbbd34af)
+
 ## Manipulating the DOM
 
 Cheerp works at the same level as JavaScript. It is designed to complement or replace JavaScript as a programming language for the Web. It does not attempt at replacing other Web technologies such as HTML and CSS. When using Cheerp you still have to design your page using HTML, CSS and the tools you already know.
