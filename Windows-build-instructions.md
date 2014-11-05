@@ -80,7 +80,7 @@ if (s.front() >= '0' && s.front() <= '9')
 ```cpp
 std::set< useValuePair, std::greater< useValuePair > > allGlobalValues;
 ```
-if you need use std::greater , you should add a include in vs2012
+if you need to use std::greater , you should add a include in vs2012
 ```cpp
 #include <functional>
 ```
