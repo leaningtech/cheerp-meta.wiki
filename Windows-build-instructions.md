@@ -62,8 +62,8 @@ open cheerp\cheerp-llvm\build\LLVM.sln
 and BUILD_ALL
 
 #code change for VS 2012  
-some latest code can not be compiled in VS2012.  
-**I think most of them will disappear later.**  
+some latest code may not be compiled in VS2012.  
+**I think most of them will be fixed later.**  
 here are some example of convertion.  
 1.
 ```cpp
