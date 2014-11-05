@@ -117,7 +117,7 @@ since it is a head file,if you won't to rebuild whole project , just change it t
 char buf[12];
 sprintf_s(buf,12,".a%u",i);
 ```
-notices: snprintf and sprintf_s have different effect , but in this case,it has a same effect,so just replace it.
+notices: snprintf and sprintf_s have different effect , but in this case,they have a same effect,so you can simply replace it.
 
 5.
 ```cpp
