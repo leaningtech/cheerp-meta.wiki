@@ -5,7 +5,7 @@ follows may be help for you.
 # Tools prepare
 
 install git
-install Python [https://www.python.org](https://www.python.org) (please select add Python to PATH when install)  
+install Python [https://www.python.org](https://www.python.org) (please select "add Python to PATH" when install)  
 install Microsoft Visual Studio 2012  
 install Microsoft Visual Studio 2012 Update 1 [http://support.microsoft.com/kb/2797915]  (http://support.microsoft.com/kb/2797915/).
 VS2012 Update 1 add a new platform toolset which can made your exe file compatibility with winxp/2k3  
