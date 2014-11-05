@@ -145,7 +145,7 @@ struct demangler_iterator : std::iterator<
 	llvm::StringRef>
 {
 	demangler_iterator() {}
-
+	//...
 
 	bool isNested;
 	bool hasFailed = false;
@@ -162,7 +162,7 @@ struct demangler_iterator : std::iterator<
 	llvm::StringRef>
 {
 	demangler_iterator() : hasFailed (false) {}
-
+	//...
 
 	bool isNested;
 	bool hasFailed;
