@@ -68,8 +68,11 @@ here are some example of convertion.
 ```cpp
 if (std::isdigit(s.front()) 
 ```
-isdigit is declared as bool (isdigit)(_Elem _Ch, const locale& _Loc);
-so change it as follows , or use a macro instead
+in VS2012 std::isdigit is declared as 
+```cpp
+bool (isdigit)(_Elem _Ch, const locale& _Loc);
+```
+so change it as follows , or use a macro to instead.
 ```cpp
 if (s.front() >= '0' && s.front() <= '9')
 ```
