@@ -89,7 +89,7 @@ if you need to use std::greater , you should add a #include in vs2012
 ```cpp
 auto it=edgeNamemap.find({ edgeContext.fromBB, edgeContext.toBB, registerize.getRegisterId(I)});
 ```
-struct / class auto convert seems not supported in vs 2012,so change as follows.
+{...} -> struct / class , this convert seems not supported in vs 2012,so change as follows.
 ```cpp
 InstOnEdge tmp = { edgeContext.fromBB, edgeContext.toBB, registerize.getRegisterId(I)};
 auto it=edgeNamemap.find(tmp);
