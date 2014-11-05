@@ -1,5 +1,5 @@
 1.0 version is only for windows Vista or higher.
-If you need to run in Windows XP/2003,or else you want to run latest version.
+If you need to run in Windows XP/2003,or else you want to run the latest version.
 follows may be help for you.
 
 # Tools prepare
@@ -61,7 +61,7 @@ open cheerp\cheerp-llvm\build\LLVM.sln
 and BUILD_ALL
 
 #code change for VS 2012  
-some newest code can not be compiled in VS2012.  
+some latest code can not be compiled in VS2012.  
 **I think most of them will disappear later.**  
 here are some example of convertion.  
 1.
