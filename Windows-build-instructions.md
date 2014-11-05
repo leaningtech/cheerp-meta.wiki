@@ -177,7 +177,7 @@ private:
   //...
 };
 ```
-got a template expansion error just add a "N" after "unsigned"
+got a template expansion error. just add a "N" after "unsigned"
 ```cpp
 class SmallVectorTemplateCommon : public SmallVectorBase {
 private:
