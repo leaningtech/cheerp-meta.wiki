@@ -43,10 +43,11 @@ set CMAKE_PATH=X:\cmake\bin
 cd %CHEERP_SRC%/cheerp-llvm
 if not exist build md build
 cd build
-%CMAKE_PATH%\cmake -DCMAKE_INSTALL_PREFIX=/opt/cheerp -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="ARM;CheerpBackend;X86" ..
+%CMAKE_PATH%\cmake -DCMAKE_INSTALL_PREFIX=c:/cheerp -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="ARM;CheerpBackend;X86" ..
 
 ```
 if you already installed VS2012 , it will generate a project files in cheerp\cheerp-llvm\build\
+the code has a hard code path "c:/cheerp" , so you can't install to other path.
 
 # Improved compatibility
 
