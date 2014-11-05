@@ -1,5 +1,5 @@
 1.0 version is only for windows Vista or higher.
-If need to run in Windows XP/2003,or else you want to run latest version.
+If you need to run in Windows XP/2003,or else you want to run latest version.
 follows may be help for you.
 
 # Tools prepare
