@@ -50,7 +50,7 @@ if you already installed VS2012 , it will generate a project files in cheerp\che
 
 # Improved compatibility
 
-use UltraEdit to batch replace \*.vcxproj files in cheerp\cheerp-llvm\build\  
+use UltraEdit(or other text editor) to batch replace \*.vcxproj files in cheerp\cheerp-llvm\build\  
 from **"\<PlatformToolset\>v110\</PlatformToolset\>"** to **"\<PlatformToolset\>v110_xp\</PlatformToolset\>"**  
 from **"\<RuntimeLibrary\>MultiThreadedDLL\</RuntimeLibrary\>"** to **"\<RuntimeLibrary\>MultiThreaded\</RuntimeLibrary\>"**  
 first line make the exe file can run it win xp/2k3.  
