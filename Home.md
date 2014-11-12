@@ -32,6 +32,8 @@ If you don't know where to start take a look at the [build/installation instruct
 
 [[JavaScript interoperability]]
 
+[[WebGL Troubleshooting]]
+
 # Advanced topics
 
 [[GLES support (webGLES)]]
