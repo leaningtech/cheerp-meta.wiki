@@ -48,7 +48,9 @@ If you don't know where to start take a look at the [build/installation instruct
 
 [[Ubuntu/Debian installation using PPA]]
 
-[[Build instructions]]
+[[Linux build instructions]]
+
+[[Windows build instructions]]
 
 # Cheerp internals
 
