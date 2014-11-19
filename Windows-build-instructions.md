@@ -1,4 +1,4 @@
-The following instructions will guide you in building the lastest version of cheerp on Windows systems.
+The following instructions will guide you in building the lastest version of cheerp on Windows systems. Building the core compiler on Windows using Microsoft Visual Studio is fully supported, but building the base libraries (newlib, libc++, libcxxabi) is not. You can grab a working copy from the latest release from any platform as they are platform independent.
 
 # Requirements
 
@@ -9,50 +9,38 @@ The following instructions will guide you in building the lastest version of che
 
 # Get the sources
 
-save follows as a bat file and run it.
+Open a ```cmd``` shell and execute the following commands to download the source code for the Cheerp enabled llvm and clang repositories.
 
 ```cmd
-if not exist cheerp md cheerp
-cd cheerp
-set CHEERP_SRC=%CD%
 git clone https://github.com/leaningtech/cheerp-llvm
-cd  cheerp-llvm/tools/
+cd cheerp-llvm/tools/
 git clone https://github.com/leaningtech/cheerp-clang clang
-cd %CHEERP_SRC%
-git clone https://github.com/leaningtech/cheerp-utils
-git clone https://github.com/leaningtech/cheerp-newlib
-git clone https://github.com/leaningtech/cheerp-libcxx
-git clone https://github.com/leaningtech/cheerp-libcxxabi
-git clone https://github.com/leaningtech/cheerp-libs
 ```
-# Create Cheerp LLVM/clang project
 
-save follows as a bat file ,
-change CMAKE_PATH as your environment
-and run it.
+# Generate Microsoft Visual Studio projects using CMake
 
-```cmd
-cd cheerp
-set CHEERP_SRC=%CD%
+Start the CMake GUI tool and point the source code directory to where you have cloned the Cheerp LLVM repository. Also set the binaries directory to the ```build``` subdirectory. Now press Configure
 
-set CMAKE_PATH=X:\cmake\bin
-cd %CHEERP_SRC%/cheerp-llvm
-if not exist build md build
-cd build
-%CMAKE_PATH%\cmake -DCMAKE_INSTALL_PREFIX=c:/cheerp -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="ARM;CheerpBackend;X86" ..
+// TODO: Add image
 
-```
-if you already installed VS2012 , it will generate a project files in cheerp\cheerp-llvm\build\
-the code has a hard code path "c:/cheerp" , so you can't install to other path.
+Now select your version of Visual Studio, since some C++11 features are used you need VS2012 at least.
 
-# Improved compatibility
+// TODO: Add image
 
-use UltraEdit(or other text editor) to batch replace \*.vcxproj files in cheerp\cheerp-llvm\build\  
-from **"\<PlatformToolset\>v110\</PlatformToolset\>"** to **"\<PlatformToolset\>v110_xp\</PlatformToolset\>"**  
-from **"\<RuntimeLibrary\>MultiThreadedDLL\</RuntimeLibrary\>"** to **"\<RuntimeLibrary\>MultiThreaded\</RuntimeLibrary\>"**  
-first line make the exe file can run it win xp/2k3.  
-second line make the exe file can run without a installing VS2012 runtime library.  
+Wait until the project is configured. Now you need to tick the Advanced box, set the ```LLVM_INSTALL_PREFIX``` variable to "C:\cheerp\" and press Configure again.
 
-# Build projects
-open cheerp\cheerp-llvm\build\LLVM.sln  
-and BUILD_ALL
+// TODO: Add image
+
+Now press Generate
+
+// TODO: Add image
+
+# Build Visual Studio project
+
+Open the ```cheerp-llvm\build\LLVM.sln``` file.
+
+// TODO: Add image
+
+Make sure the ```ALL_BUILD``` project is selected and ```Release``` mode is enabled, then click ```Build Solution```
+
+// TODO: Add image
