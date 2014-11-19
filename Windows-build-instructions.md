@@ -44,3 +44,13 @@ Open the ```cheerp-llvm\build\LLVM.sln``` file.
 Make sure the ```ALL_BUILD``` project is selected and ```Release``` mode is enabled, then click ```Build Solution```
 
 // TODO: Add image
+
+Go grab some coffe and relax, it is going to take some time.
+
+# Install
+
+When the build is finished, select the ```INSTALL``` project in the ```CMakePredefinedTargets``` group and build it.
+
+// TODO: Add image
+
+Finally you need to make a copy of the ```c:\cheerp\bin\clang.exe``` and call it ```clang++.exe```
