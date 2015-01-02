@@ -36,6 +36,8 @@ If you don't know where to start take a look at the [build/installation instruct
 
 # Advanced topics
 
+[[Using WebWorkers with Cheerp]]
+
 [[GLES support (webGLES)]]
 
 [[64-bit integer support]]
