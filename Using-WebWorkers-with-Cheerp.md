@@ -12,7 +12,7 @@ Cheerp does not support PThread APIs, as they cannot be mapped on equivalent API
 
 # WebWorkers in Cheerp!
 
-Cheerp is designed to give you full access to all browser APIs, including WebWorkers. As of Cheerp 1.0 you need to apply a [small patch](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/cheerp-fix-postMessage-clientlib.patch) to the ```clientlib.h``` header to add a few useful overloads to the ```postMessage``` methods.
+Cheerp is designed to give you full access to all browser APIs, including WebWorkers.
 
 ## Using WebWorkers with Cheerp
 

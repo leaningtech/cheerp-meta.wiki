@@ -4,7 +4,7 @@
 
 If you have data stored in a C/C++ array or ```std::vector``` or any other continguos memory storage, you can use the [```cheerp::MakeTypedArray```](https://github.com/leaningtech/cheerp-wiki/wiki/C-array-to-Typed-Array-conversion#maketypedarray) to convert the data into a JS typed array object. Please note that the conversion happens without copying, so it's very efficient.
 
-Please note that arrays of arrays (multidimensional arrays) are not contiguos in memory when using Cheerp, so you can't do this
+Please note that arrays of arrays (multidimensional arrays) are not necessarily contiguos in memory when using Cheerp, so you can't do this
 
 ```c++
 float matrix[4][4];
