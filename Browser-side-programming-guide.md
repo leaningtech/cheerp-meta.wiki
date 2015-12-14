@@ -82,7 +82,7 @@ For more in depth information you can take a loop at our [API documentation](htt
 
 ## Manipulating the DOM
 
-Cheerp works at the same level as JavaScript. It is designed to complement or replace JavaScript as a programming language for the Web. It does not attempt at replacing other Web technologies such as HTML and CSS. When using Cheerp you still have to design your page using HTML, CSS and the tools you already know.
+Cheerp works at the same level as JavaScript. It is designed to complement or replace JavaScript as a programming language for the Web. It does not attempt to replace other Web technologies such as HTML and CSS. When using Cheerp you still have to design your page using HTML, CSS and the tools you already know.
 
 If you want to manipulate the DOM at run-time you can use the same APIs you would use when writing JavaScript. In the following example we will create two DOM elements and set up event handling using the DOM APIs exposed by the browser.
 
@@ -139,7 +139,7 @@ document.getElementById(std::string("testId").c_str());
 
 Conversion between different string types are computationally intensive and should be avoided where possible. We suggest manipulating Strings from DOM or XMLHttpRequest directly (i.e. no conversion) where possible. Since ```client::String``` is a native implementation, you may consider converting C strings to DOM String to benefit from the efficient implementations provided by the browser.
 
-Converting from ```client::String``` to std::string is supported through an explicit conversion operator. This means that you need to explicitly tell the compiler you want a conversion to happen.
+Converting from ```client::String``` to ```std::string``` is supported through an explicit conversion operator. This means that you need to explicitly tell the compiler you want a conversion to happen.
 
 ```c++
 void StdStringUser(const std::string& str);
@@ -215,6 +215,35 @@ namespace client
 ```
 
 In the example above ```XMLHttpRequest``` is a class (or an interface) implemented by the browser. All the methods offered by the class are exposed using C++ member functions, all the variables are exposed as getters and setters, recognizable by the ```get_``` or ```set_``` prefix. Currently most of the Web APIs which are exposed in the ```clientlib.h``` header are automatically generated from TypeScript headers.
+
+## Using WebGL
+
+From the point of view of Cheerp, WebGL is just another browser API and it is declared in the ```webgl.h``` header.
+
+```c++
+#include <cheerp/client.h>
+#include <cheerp/clientlib.h>
+#include <cheerp/webgl.h>
+
+using namespace cheerp;
+using namespace client;
+
+void loadCallback()
+{
+    auto canvas = static_cast<HTMLCanvasElement*>(document.getElementById("glcanvas"));
+
+    auto gl = reinterpret_cast<WebGLRenderingContext*>(canvas->getContext("experimental-webgl"));
+        
+    gl->clearColor(0,0,0,1);
+    gl->clear(gl->get_COLOR_BUFFER_BIT());
+}
+
+void webMain()
+{
+    document.addEventListener("DOMContentLoaded", Callback(loadCallback));
+}
+
+```
 
 ## Supporting new APIs
 

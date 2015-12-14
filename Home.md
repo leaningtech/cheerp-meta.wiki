@@ -6,11 +6,7 @@ Welcome to the cheerp wiki! Please contribute!
 
 Cheerp is a C++ compiler for the Web, based and integrated into the LLVM/clang infrastructure.
 
-With Cheerp you can write Web applications in pure C++ code, or port existing C++ code to the Web. Your C++ code is fully optimized by the LLVM system and it's compiled into:
-
-* JavaScript code that runs on the browser
-* Native code that can be used on the server side
-* Support code to provide transparent client/server RPC
+With Cheerp you can write Web applications in pure C++ code, or port existing C++ code to the Web. Your C++ code is fully optimized by the LLVM system and it's compiled into JavaScript code that runs on the browser.
 
 If you don't know where to start take a look at the [build/installation instructions](#setup) first, then visit the [[Getting Started]] page. Cheerp provide fully transparent and complete access to all HTML/DOM APIs and browser capabilities. See [[Browser side programming guide]] for more information.
 
@@ -41,8 +37,6 @@ If you don't know where to start take a look at the [build/installation instruct
 [[GLES support (webGLES)]]
 
 [[64-bit integer support]]
-
-[[Promises]]
 
 # Build/Installation<a name="setup"></a>
 

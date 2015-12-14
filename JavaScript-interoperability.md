@@ -1,4 +1,8 @@
-Cheerp implements two advanced interoperability mechanisms to interface C++ code with pure JavaScript. A first mechanism allows to expose C++ classes and methods to JavaScript code, while a second allows to inline JavaScript code within a C++ codebase.
+Cheerp implements three advanced interoperability mechanisms to interface C++ code with pure JavaScript:
+
+* Expose C++ classes and methods to JavaScript code
+* Inlining JavaScript code within a C++ codebase.
+* Use JavaScript methods and classes directly from C++
 
 # The jsexport attribute
 
@@ -43,4 +47,29 @@ A different mechanisms allows to inline JavaScript code in the middle of a C++ a
 The following is a simple example of JavaScript inlining in C++:
 ```c++
 __asm__("alert('Alert from __asm__')");
+```
+
+# The client namespace
+
+Cheerp treats every function and class inside the ```client``` namespace as a declaration for something implemented by the browser or JavaScript. You are free to add new declarations there for functions implemented in JavaScript. For example:
+
+```c++
+namespace client
+{
+	int someJavaScriptMethod(int arg1, const String& arg2);
+}
+
+void webMain()
+{
+	printf("JavaScript returned %i\n", client::someJavaScriptMethod(42, "This is converted to a JavaScript String"));
+}
+```
+
+And on the JavaScript side:
+
+```js
+function someJavaScriptMethod(arg1, arg2)
+{
+	return arg1 - arg2.length;
+}
 ```

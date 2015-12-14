@@ -4,16 +4,9 @@ The only numeric type that is natively supported on the browser platform is Numb
 
 # 64-bit integers support on Cheerp
 
-Supporting 64-bit integers is not possible as the range of 64-bit integers is larger than the range of 64-bit doubles. Since cheerp is designed to expose all the capabilities and limitations of the browser platform we do not define ```int64_t``` and ```uint64_t``` in ```<stdint.h>```. Moreover on cheerp both ```long``` and ```long long``` are 32-bit wide (this is allowed by the C++ standard).
+Supporting 64-bit integers is only possible by combining two 32-bit integers. This is done automatically by the compiler but may cause performance issues.
 
-If you are using 64-bit integers in your code and you want to compile it using cheerp you have multiple options:
+If you are using 64-bit integers in performance critical paths you may consider:
 
-1. You can use 32-bit integers if their range is enough for your purposes.
-2. Use doubles if you are ok with losing precision with values larger than 2^52 (the size of the mantissa on doubles is 52 bit)
-3. If you actually need 64-bit precision we provide a drop-in replacement for 64bit integers implemented as a class.
-
-# 64-bit integers emulation on cheerp
-
-We provide a drop-in replacement for 64-bit integers. It is defined in the ```<cheerp/int64utils.h>``` header. The classes are available as ```cheerp::Int64``` and ```cheerp::UInt64```. 
-
-If you ```#define CHEERP_EMULATE_INT64``` before including the header you will find ```int64_t``` and ```uint64_t``` defined as well, this could be useful to quickly start the porting of a large codebase which use 64-bit integers extensively. Beware that the emulated implementation is slower than using either doubles or int32_t.
+1. Using 32-bit integers if their range is enough for your purposes
+2. Using doubles if you are ok with losing precision with values larger than 2^52 (the size of the mantissa on doubles is 52 bit)

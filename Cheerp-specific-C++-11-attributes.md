@@ -1,12 +1,12 @@
 C++11 introduces a standard syntax for custom attributes, which is ```[[attributename]]```. Cheerp takes advantage of a few custom attributes to provide special semantics otherwise not present in the C++ language.
 
 # ```[[client]]```
-This attribute applies only to functions. When building client/server applications in a single codebase it will instruct the compiler to include the function on the client side (see -duetto-side in [Command line options]). Functions marked as ```[[client]]``` are also ignored when building server-side code. 
+This attribute applies only to functions. When building client/server applications in a single codebase it will instruct the compiler to include the function on the client side (see -cheerp-side in [Command line options]). Functions marked as ```[[client]]``` are also ignored when building server-side code. 
 
-Setting this attribute explicitly on every method is not required, as by default all functions are built for the currently-selected side (using the -duetto-side command line option, which defaults to client). This attribute is only necessary when mixing client and server code in the same source file/translation unit. It must be noted that any code which does not depend on browser or server provided functionality can be always left without any special attribute and can be shared between the client and the server.
+Setting this attribute explicitly on every method is not required, as by default all functions are built for the currently-selected side (using the -cheerp-side command line option, which defaults to client). This attribute is only necessary when mixing client and server code in the same source file/translation unit. It must be noted that any code which does not depend on browser or server provided functionality can be always left without any special attribute and can be shared between the client and the server.
 
 # ```[[server]]```
-Similarly to ```[[client]]```, this attribute instructs the compiler to build the function on the server side. ```[[server]]``` functions are special because the compiler will also automatically generate the RPC boilerplate code that allows client code to transparently invoke server functions. By default communication is  synchronous, but we also support and recommend using asynchronous RPCs using [Promises].
+Similarly to ```[[client]]```, this attribute instructs the compiler to build the function on the server side. ```[[server]]``` functions are special because the compiler will also automatically generate the RPC boilerplate code that allows client code to transparently invoke server functions. By default communication is synchronous, but we also support and recommend using asynchronous RPCs using [Promises].
 
 # ```[[noinit]]```
 

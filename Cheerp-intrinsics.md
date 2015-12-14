@@ -50,12 +50,6 @@ Used allocate memory which a definite type. The traditional pattern of allocatin
 
 Type safe realloc-like intrinsic, if possible it avoids making a copy of the original memory.
 
-## Intrinsics for type safe memory manipulation
-
-### int32_t cheerp.element.distance(T*)
-
-Used to get the distance between two consecutive elements of an array. It is always 1 for Cheerp at the moment.
-
 ## Intrinsics for pointer inspection
 
 ### llvm.cheerp.pointer.base <a name="pointerbase"></a>

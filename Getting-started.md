@@ -49,49 +49,6 @@ cmake -DCMAKE_TOOLCHAIN_FILE=/opt/cheerp/share/cmake/Modules/CheerpToolchain.cma
 
 Please note that, currently, only building static libraries is supported.
 
-# Server side support (Experimental)
-
-To build a server side executable you will need to have `libpion` available on the system
-
-```
-/opt/cheerp/bin/clang++ -cheerp-side=server -O3 /opt/cheerp/share/cheerp/server_stub.cpp /opt/cheerp/share/cheerp/deserializer.cpp <file1.cpp> -o <file1> -lboost_system -lpion-net-4.0 -pthread -lpion-common-4.0 -lboost_thread -lssl -lcrypto -llog4cpp
-```
-
-The files server_stub.cpp and deserializer.cpp provided with Cheerp include boiler plate code to
-listen to RPC requests and serve static files in the current directory for testing purposes. The
-server binds to port 1987 by default.
-
-# Code conventions
-
-Methods that should be compiled on the client side should
-be marked using the C++11 attribute syntax:
-
-```c++
-int f1() [[client]]
-{
-        ...
-}
-```
-
-Methods that are tagged using the `[[server]]` attribute will be treated differently depending on
-the `-cheerp-side=<client|server>` command line option. In client mode they will become stubs for
-RPC on the server: they will automatically serialize the arguments and get an answer from the server.
-In server mode they will be compiled regularly and server side boiler plate code will forward
-each request to the right method.
-
-```c++
-int serverTest(int i, float f) [[server]]
-{
-        return f * 10 + i;
-}
-
-void webMain() [[client]]
-{
-        int serverVal = serverTest(10, 0.2f); //This will be compiled as an RPC call
-        console.log(serverVal);
-}
-```
-
 ## Accessing Web/HTML5/DOM/Browser APIs
 
 Global variables and types that are provided by the browser
@@ -120,7 +77,7 @@ By convention the method that will be called first on the
 client side should have the following signature
 
 ```c++
-void webMain() [[client]]
+void webMain()
 ```
 
 NOTE: As usual in JavaScript programming the script will be
@@ -129,12 +86,12 @@ be called on an incomplete document, to execute a callback after
 loading is complete you can do this
 
 ```c++
-void loadCallback() [[client]]
+void loadCallback()
 {
         ...
 }
 
-void webMain() [[client]]
+void webMain()
 {
         document.addEventListener("DOMContentLoaded",Callback(loadCallback));
 }
@@ -152,12 +109,10 @@ Properties of DOM objects are always accessed through setters/getters
 
 Small examples are included in `/opt/cheerp/share/cheerp/examples/`
 
-Currently code compiled using cheerp depends on a small JS file that provide a few utilities. The file is called `cheerp.js` and is shipped in cheerp releases. We plan to eliminate this dependency as soon as possible.
-
 ## Platform limitations
 
 On the client side (JavaScript) the only actually supported numerical types
 are 'double' and 'int'.
 'float' is supported but it actually has double precision.
-16-bit and 8-bit integers suppport may be inefficient.
-'long long' is 32-bit wide. 64-bit integers are not supported.
+16-bit and 8-bit integers support may be inefficient.
+64-bit integers are supported using two 32-bit integers and may cause performance issues if used in critical performance paths.
