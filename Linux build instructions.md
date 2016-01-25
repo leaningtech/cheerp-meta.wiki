@@ -1,8 +1,8 @@
-Cheerp is composed of multiple components, they are somewhat interdependent and needs to be built together.
+Cheerp is composed of multiple components, they are somewhat interdependent and should be built together.
 
 # Get the sources
 
-You need to get all the sources first. Please define the `CHEERP_SRC` environment variable that will be used in various commands.
+You need to get all the sources first. Please define the `CHEERP_SRC` environment variable that will be used in various commands. We assume that you have git, cmake, python and a modern C++ compiler properly installed.
 
 ```bash
 mkdir cheerp
@@ -25,7 +25,7 @@ cd $CHEERP_SRC/cheerp-llvm
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_PREFIX=/opt/cheerp -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="ARM;CheerpBackend;X86" ..
-make
+make -j
 make install
 ```
 # Build Cheerp Utilities
