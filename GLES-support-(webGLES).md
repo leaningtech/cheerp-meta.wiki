@@ -42,5 +42,5 @@ Although webGLES implement the `glTexImage2D` API to load texture data, we only 
 
 Currently there are a few limitations:
 
-* glShaderSource is not supperted, the native webGLES->shaderSource needs to be used
+* glShaderSource is not supported, the native webGLES->shaderSource needs to be used
 * Various glGet* functions are not supported
