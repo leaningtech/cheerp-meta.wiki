@@ -8,7 +8,7 @@ To add it to your system you have two options:
 ####Manually edit sources.list (works on Debian Jessie/testing)
 add the following line to /etc/apt/sources.list
 ```
-deb http://ppa.launchpad.net/leaningtech-dev/cheerp-ppa/ubuntu trusty main
+deb http://ppa.launchpad.net/leaningtech-dev/cheerp-ppa/ubuntu wily main
 ```
 and import the key for apt with the command
 ```
