@@ -23,7 +23,7 @@ You can find instructions on the compilation steps in the [[Getting started]] pa
 
 In the example above you can see that, in Cheerp, ```webMain``` is the entry point of your application. On the other hand traditional C++ applications starts in the ```main``` function, which is not only the entry point of the application, but actually contains the whole program execution, as the program terminates when main returns.
 
-```webMain``` instead is only the entry point of the application, as your program will be executing after webMain returns. In ```webMain``` you should register callbacks for any event you might be interested on, then the browser will invoke the callbacks you registered when the relevant event happens.
+```webMain``` instead is only the entry point of the application, as your program will be executing after webMain returns. In ```webMain``` you should register callbacks for any event you might be interested in, then the browser will invoke the callbacks you registered when the relevant event happens.
 
 If you are porting an existing application, be careful about any object allocated in your ```webMain``` function. Contrarily to the ones allocated in ```main``` they will not be alive for the whole life of the application, but will be destroyed when ```webMain``` terminates.
 
@@ -95,7 +95,7 @@ void setupInputAndDisplay()
     //Prepare a string
     std::string original_text = "hello, world!";
 
-    //Create a new <h1> element, and set it's content to the string
+    //Create a new <h1> element, and set its content to the string
     HTMLElement * textDisplay = document.createElement("h1");
     textDisplay->set_textContent(original_text.c_str());
 
