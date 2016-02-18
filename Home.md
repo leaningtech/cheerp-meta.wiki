@@ -53,3 +53,5 @@ If you don't know where to start take a look at the [build/installation instruct
 [[Cheerp memory model]]
 
 [[Cheerp intrinsics]]
+
+[[Cheerp PreExecuter]]
