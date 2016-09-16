@@ -1,4 +1,6 @@
-Cheerp includes a wrapper script that sets up a proper environment to let autoconf (i.e. configure) based build system work with Cheerp. Let's consider the common build instructions:
+Cheerp includes a wrapper script that sets up a proper environment to let autoconf-based (i.e. configure) build systems work with Cheerp. 
+
+Let's consider the common build instructions:
 
 ```
 ./configure --prefix=/some/system/path
