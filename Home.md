@@ -16,6 +16,8 @@ If you don't know where to start take a look at the [build/installation instruct
 
 [[Cheerp Tutorial]]
 
+[[Autoconf-(configure)-support]]
+
 [[FAQs (Frequently asked questions)]]
 
 # Interfacing with the browser
