@@ -8,7 +8,7 @@ Porting a C/C++ application to the Web using Cheerp is the process of obtaining 
 
 The main limitations to keep in mind that are introduced when targeting a Web application are:
 
-* No real multithreading model is present (although a model similar to multiprocessing, thanks to WebWorkers is available)
+* No real multithreading model is present (although a model similar to multiprocessing is available thanks to WebWorkers)
 * No filesystem access (besides files that the user has explicitly selected)
 
 The Cheerp compiler is developed following the philosophy of exposing both the features and limitations of the Web platform to the application. As such, any function exposed by the Web browser is available to be accessed from C/C++ code compiled with Cheerp, and conversely, all of its architectural limitations are exposed.
@@ -17,7 +17,7 @@ The Cheerp compiler is developed following the philosophy of exposing both the f
 
 The Cheerp compiler provides a fully dynamic memory model by mapping C++ objects into JavaScript objects. This model guarantees complete flexibility in memory usage, unlimited memory, and simple and efficient interoperability with browser APIs and JavaScript code. It also requires stricter type safety compared to standard compilers.
 
-While most C++ applications, especially portable, multi-platform ones, have a sufficent level of type safety to be compilable with Cheerp, some C++ and many C applications and libraries will require some work to be portable using Cheerp. By default, Cheerp is quite verbose in reporting type safety issues, and its log output can be effectively used to guide the type-safety improvement efforts.
+While most C++ applications, especially portable, multi-platform ones, have a sufficent level of type safety to be compilable with Cheerp, some C++ and many C applications and libraries will require some work to be portable using Cheerp. By default, Cheerp is quite verbose in reporting type safety issues, and its console output can be effectively used to guide the type-safety improvement efforts.
 
 ## Unsupported code and workarounds
 
@@ -45,7 +45,7 @@ At Leaning Technologies we have built quite some experience in porting large-sca
 
 The top-down approach that we recommend is as follows:
 
-1. Configure the build system the use the Cheerp compiler. Cheerp is derived from clang and it is mostly command line compatible with gcc/clang. Make sure to enable the ```-target cheerp``` command line option.
+1. Configure the build system to use the Cheerp compiler. Cheerp is derived from clang and it is mostly command line compatible with gcc/clang. Make sure to enable the ```-target cheerp``` command line option.
 2. If your codebase is already multiplatform, use the Linux or Unix target as the starting point for the Cheerp version. Cheerp defines the ```__CHEERP__``` macro to make it possible to integrate Cheerp code in the platform specific sections of your codebases.
 3. Get most of your cosebase to compile, by fixing - if immediately obvious - or commenting out sections using the ```#ifndef __CHEERP__/#endif``` idiom. You will be able to work those sections back in the code base later in the process, allowing you to prioritize the different parts.
 4. This should get you quickly to a rough proof of concept, which you can integrate into a Web application and test.
@@ -63,6 +63,7 @@ assert(false && "Missing support for ...");
 #else
 // Your original code, it will still compile if you switch to a native target
 #endif
+```
 
 While commenting out code is effective to evaluate the scale of the required porting work and quickly getting to a proof-of-concept state, it should be kept in mind that it can also lead to issues that are difficult to debug, and a careful use of a version control system will help mitigating the risks of losing track of the root cause of some problems.
 
