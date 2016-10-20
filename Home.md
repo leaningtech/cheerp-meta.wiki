@@ -1,4 +1,4 @@
-![Cheerp](http://leaningtech.com/integrations/logo-cheerp-fondo-chiaro-quandrato-192.png)
+![Cheerp](http://leaningtech.com/integrations/Cheerp_light_background.png)
 
 Welcome to the cheerp wiki! Please contribute!
 
