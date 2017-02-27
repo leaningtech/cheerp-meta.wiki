@@ -32,20 +32,12 @@ make install
 
 ```bash
 cd $CHEERP_SRC/cheerp-utils
+mkdir build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=/opt/cheerp ..
+make install
 ```
 
-## Cheerp headers installation
-```bash
-make -C include install INSTALL_PREFIX=/opt/cheerp
-```
-## Cheerp cmake helpers installation
-```bash
-make -C tools install INSTALL_PREFIX=/opt/cheerp
-```
-## Cheerp examples installation
-```bash
-make -C tests install INSTALL_PREFIX=/opt/cheerp
-```
 # Build Cheerp C library (newlib)
 
 ```bash
