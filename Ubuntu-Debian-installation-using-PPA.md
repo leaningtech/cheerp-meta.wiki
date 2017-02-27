@@ -5,7 +5,7 @@ https://launchpad.net/~leaningtech-dev/+archive/ubuntu/cheerp-ppa
 ##Adding the repository
 To add it to your system you have two options:
 
-####Manually edit sources.list (works on Debian Jessie/testing)
+####Manually edit sources.list (works on Debian testing / stretch)
 add the following line to /etc/apt/sources.list
 ```
 deb http://ppa.launchpad.net/leaningtech-dev/cheerp-ppa/ubuntu xenial main 
