@@ -25,7 +25,7 @@ cd $CHEERP_SRC/cheerp-llvm
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_PREFIX=/opt/cheerp -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="ARM;CheerpBackend;X86" ..
-make -j
+make -j4
 make install
 ```
 # Build Cheerp Utilities
