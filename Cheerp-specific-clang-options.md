@@ -48,7 +48,7 @@
                         Remove <prefix> from sourcemap paths
 
 `-cheerp-sourcemap=<file>`
-                        Write sourcemap to <file>
+                        Write sourcemap to `<file>`
 
 `-cheerp-wast-loader=<file>`
-                        Write wast loader to <file>
+                        Write wast loader to `<file>`
