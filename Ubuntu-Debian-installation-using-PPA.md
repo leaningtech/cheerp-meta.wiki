@@ -16,7 +16,7 @@ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 84540D4B9BF457D5
 sudo apt-get update
 ```
 or
-####Use apt-add-repository (Ubuntu only)
+####Use add-apt-repository (Ubuntu only)
 run the following command
 ```
 sudo add-apt-repository ppa:leaningtech-dev/cheerp-ppa
