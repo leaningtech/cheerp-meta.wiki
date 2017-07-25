@@ -1,4 +1,4 @@
-One common issue when porting code to cheerp is the lack of support for custom allocators that return void pointers.
+One common issue when porting code to Cheerp is the lack of support for custom allocators that return void pointers.
 
 Let's take this code for example:
 ```
@@ -8,7 +8,7 @@ void* myalloc(size_t s)
 }
 ```
 
-Cheerp returns:
+Cheerp will emit a compile time error:
 ```
 Cheerp: Legacy C memory allocation must be immediately casted to the actual type. Any other use of the return value is invalid
 ```
