@@ -17,7 +17,7 @@ The problem is that allocations in cheerp are translated to the creation of a JS
 class Foo {
     int var1;
     int var2;
-}
+};
 ...
 Foo foo* = (Foo*)malloc(sizeof(Foo));
 ```
