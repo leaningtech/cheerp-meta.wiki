@@ -6,11 +6,9 @@
 [![GitHub Issues](https://img.shields.io/github/issues/leaningtech/cheerp-meta.svg)](https://github.com/leaningtech/cheerp-meta/issues)
 [![Latest version](https://img.shields.io/badge/cheerp-2.0rc1-brightgreen.svg)](https://leaningtech.com/cheerp/download/)  [![Latest version changelog](https://img.shields.io/badge/cheerp2.0rc1-changelog-brightgreen.svg)](Changelog)
 
-
 Cheerp is an open-source, commercial C/C++ compiler for Web applications. It allows to compile virtually any C/C++ code (up to C++14) to WebAssembly, JavaScript, asm.js or a combination thereof.
 
 Download latest version: [![Latest version](https://img.shields.io/badge/cheerp-2.0rc1-brightgreen.svg)](https://leaningtech.com/cheerp/download/)  [![Latest version changelog](https://img.shields.io/badge/cheerp2.0rc1-changelog-brightgreen.svg)](Changelog)
-
 
 Main documentation link: https://github.com/leaningtech/cheerp-meta/wiki
 
@@ -26,7 +24,7 @@ With Cheerp you can write Web applications in pure C++ code, or port existing C+
 
 If you don't know where to start take a look at the [build/installation instructions](#setup) first, then visit the [[Getting Started]] page. Cheerp provide fully transparent and complete access to all HTML/DOM APIs and browser capabilities. See [[Browser side programming guide]] for more information.
 
-# Using cheerp
+# Using Cheerp
 
 [[Getting started]]
 
