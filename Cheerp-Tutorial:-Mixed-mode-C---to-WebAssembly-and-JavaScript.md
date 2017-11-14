@@ -177,11 +177,11 @@ Let's recompile, and the result should look like this:
 Looking good.
 
 # Animation and Keyboard events
-<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong4/pong4.gif" width="400px">
+Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong4/pong4.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong4/pong.html).
 
-[source](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong4/pong4.cpp)
+We now need to be able to move the platform around. We will add a ```keydown``` event handler for this purpose. Since it’s a DOM interaction, this code will be tagged as ````genericjs```, but it will update the values of the ```Platform``` object which is compiled to WebAssembly.
 
-[link](leaningtech.com/cheerp/examples/pong4/pong.html)
+Let's add two new methods to ``Platform``:
 
 ```C++
     	void moveLeft()
@@ -195,6 +195,8 @@ Looking good.
 
 ```
 
+as well as a keyDown event handler to the Graphics class which lives in ```genericjs``` code.
+
 ```C++
 void Graphics::keyDownHandler(client::KeyboardEvent* e)
 {
@@ -205,12 +207,15 @@ void Graphics::keyDownHandler(client::KeyboardEvent* e)
 }
 ```
 
+You should now be able to move the paddle around like this:
+<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong4/pong4.gif" width="600px">
+
+Wow.
+
 # Final steps
-<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong5/pong5.gif" width="400px">
+Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong5/pong5.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong5/pong.html).
 
-[source](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong5/pong5.cpp)
-
-[link](leaningtech.com/cheerp/examples/pong5/pong.html)
+We'll now focus on the ball. We will create a ```Ball``` class, including a basic physical model of position and velocity. We will keep this class in WebAssembly, so no need for a ``[[cheerp::genericjs]]`` tag.
 
 ```C++
 class Ball
@@ -256,6 +261,10 @@ public:
 };
 ```
 
+The ```Ball``` class has methods to update its position, check for collisions and for rendering. 
+
+We will now expand the ```mainLoop``` method to call them in sequence. ```Ball::collide``` also checks if the ball has gone past the bottom of the screen, which is our losing condition, and ```mainLoop``` is going to report that by drawing some text.
+
 ```C++
 void mainLoop()
 {  	 
@@ -273,4 +282,17 @@ void mainLoop()
     	ball.render();
 }
 ```
+
+And that should be it! The game should look like this:
+<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong5/pong5.gif" width="600px">
+
+Not too bad!
+
+# Conclusions
+
+WebAssembly is an amazing opportunity to truly realize the promise of the Web as a universal platform. 
+
+Cheerp 
+
+Cheerp is the only C++ compiler for the Web that can generate WebAssembly and plain JS code which makes it possible to easily integrate fast WebAssembly output with easy DOM access. Download Cheerp today and get in touch with us.
 
