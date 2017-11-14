@@ -48,6 +48,10 @@ All we need to run this Hello World is a simple HTML page:
 
 We only need to reference the JavaScript loader, and the WebAssembly binary will be automatically loaded.
 
+You should see something like this:
+
+<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong1/pong1.png" width="400px">
+
 # Hello World (Canvas)
 <img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong2/pong2.png" width="400px">
 
