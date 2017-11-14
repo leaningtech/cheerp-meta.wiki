@@ -22,29 +22,22 @@ Cheerp is a C++ compiler for the Web, based and integrated into the LLVM/clang i
 
 With Cheerp you can write Web applications in C/C++, or port existing C/C++ code to the Web. Your C++ code is fully optimized by the LLVM system and it's compiled into either WebAssembly, JavaScript, or a combination of them, and will run on any browser.
 
-If you don't know where to start take a look at the [build/installation instructions](#setup) first, then visit the [[Getting Started]] page, or follow this basic WebAssembly [tutorial](WebAssembly-output-(wasm-or-wast-mode)). Cheerp provide fully transparent and complete access to all HTML/DOM APIs and browser capabilities. See [[Browser side programming guide]] for more information.
+# Getting Started 
 
-# Using Cheerp
+If you don't know where to start take a look at the [build/installation instructions](#setup) first, then visit the [[Getting Started]] page, or follow this basic WebAssembly [tutorial](WebAssembly-output-(wasm-or-wast-mode)). 
 
-[[Getting started]]
-
-[Hello world (JavaScript)](Cheerp Tutorial)
-
-[My first WebAssembly game (Tutorial)](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-Tutorial:-Mixed-mode-C---to-WebAssembly-and-JavaScript)
-
-[[FAQs (Frequently asked questions)]]
+For a more in-depth tutorial, please visit [My first WebAssembly game (Tutorial)](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-Tutorial:-Mixed-mode-C---to-WebAssembly-and-JavaScript).
 
 # Interfacing with the browser
 
-[[Browser side programming guide]]
+Cheerp provide fully transparent and complete access to all HTML/DOM APIs and browser capabilities. See [[Browser side programming guide]] for more information.
 
-[[In browser debugging with Source Maps]]
+Details on how Cheerp allows your C/C++ to interoperate with JavaScript transparently, visit the [[JavaScript interoperability]] page.
 
-[[C array to Typed Array conversion]]
-
-[[JavaScript interoperability]]
-
-[[WebGL Troubleshooting]]
+Other relevant pages:
+* [[C array to Typed Array conversion]]
+* [[WebGL Troubleshooting]]
+* [[In browser debugging with Source Maps]]
 
 # Advanced topics
 
@@ -54,7 +47,7 @@ If you don't know where to start take a look at the [build/installation instruct
 
 [[64-bit integer support]]
 
-# Build/Installation<a name="setup"></a>
+# Build/Installation
 
 [[Windows and Mac OS X installation]]
 
