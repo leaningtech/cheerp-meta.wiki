@@ -22,7 +22,7 @@ void webMain()
 }
 ```
 
-To compile this file to WebAssembly, this simple command will suffice:
+``webMain`` represents the main entry point of the compiled application. Since WebAssembly cannot manipulate the DOM directly, we are instructing Cheerp to compile ``domOutput`` in JavaScript with the ``[[cheerp::genericjs]]`` attribute tag. To compile this file to WebAssembly, this simple command will suffice:
 
 ```Shell
 /opt/cheerp/bin/clang++ -target cheerp -cheerp-mode=wasm -cheerp-wasm-loader=pong.js -O2 -o pong.wasm pong.cpp
@@ -48,16 +48,20 @@ All we need to run this Hello World is a simple HTML page:
 
 We only need to reference the JavaScript loader, and the WebAssembly binary will be automatically loaded.
 
-You should see something like this:
+You now need to start a local HTTP server in the directory containing pong.html, pong.js and pong.wasm. Node’s ```http-server -p 8081``` command work well, but any server will do.
 
-<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong1/pong1.png" width="400px">
+Visit your page, for example “http://127.0.0.1:8081” with any browser, and Yyou should see something like this:
+
+<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong1/pong1.png" width="600px">
+
+Great! We can now move on to build an Hello World that writes on the Canvas.
 
 # Hello World (Canvas)
-<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong2/pong2.png" width="400px">
+Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong2/pong2.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong2/pong.html).
 
-[source](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong2/pong2.cpp)
+What we will do in this tutorial is keeping all the Canvas manipulation in the JavaScript output, and the rest of the game in WebAssembly. We will be doing our rendering using the Canvas 2D Web API, and we will also use ``requestAnimationFrame'' for best performance. The Canvas 2D API is not directly accessible from WebAssembly, so we will ask the compiler to generate JavaScript code on the relevant sections.
 
-[link](leaningtech.com/cheerp/examples/pong2/pong.html)
+Let's have a look a this example:
 
 ```C++
 #include <cheerp/clientlib.h>
@@ -100,13 +104,22 @@ void webMain()
 }
 ```
 
+We have created a new ```Graphics``` class and tagged it using the ```[[cheerp::genericjs]]``` attribute. Cheerp will generate all the code for this class in standard JavaScript, so that DOM manipulation can be done easily in C++ with no performance or syntax overhead. The code in webMain is compiled to WebAssembly and will use the WebAssembly imports to call the code compiled to JavaScript. 
+
+Compile this new code like we did before and refresh the browser tab, you should now see something like this:
+
+<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong2/pong2.png" width="600px">
+
+Great stuff.
 
 # Drawing on the Canvas
-<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong3/pong3.png" width="400px">
+Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong3/pong3.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong3/pong.html).
 
-[source](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong3/pong3.cpp)
+Let's get started on our game. We will now focus on drawing the paddle.
 
-[link](leaningtech.com/cheerp/examples/pong3/pong.html)
+For this, we will create a ``Platform`` object, which will be the only controllable entity in the game. The object will be moved to the left and to the right using the keyboard and will be rendered as white box on a black background.
+
+Let’s create a new class for the Platform. We will **not** use the [[cheerp::genericjs]] attribute on this class so that all it’s code will be compiled in WebAssembly.
 
 ```C++
 class Platform
@@ -143,6 +156,8 @@ public:
 };
 ```
 
+The class has some basic properties and a render function which then delegates the actual rendering to the ```Graphics``` class since on the WebAssembly side we don’t have access to the DOM. Let’s add the drawRect function to the Graphics class:
+
 ```C++
     	static void drawRect(int w, int y, int width, int height, int rgb)
     	{
@@ -154,6 +169,12 @@ public:
     	}
 ```
 
+We now need an instance of the Platform object, let’s put it in the global scope for convenience, and also add a top level function to handle the main loop of the application. This function will clear the background and the render the platform.
+
+Let's recompile, and the result should look like this:
+<img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong3/pong3.png" width="600px">
+
+Looking good.
 
 # Animation and Keyboard events
 <img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong4/pong4.gif" width="400px">
