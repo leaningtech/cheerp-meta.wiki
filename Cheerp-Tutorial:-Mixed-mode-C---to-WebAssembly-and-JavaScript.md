@@ -1,9 +1,11 @@
 This tutorial will guide you through the steps to create a simple game of pong in C++, and compile it to a combination of WebAssembly (game logic) and JavaScript (game graphics) with Cheerp 2.0.
 
 # Hello World
-[source](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong1/pong1.cpp)
+Source code: [source](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong1/pong1.cpp), Link to the example: [link](leaningtech.com/cheerp/examples/pong1/pong.html)
 
-[link](leaningtech.com/cheerp/examples/pong1/pong.html)
+We will start by building a simple console-based Hello World. To get started, you need to download Cheerp and [install](https://github.com/leaningtech/cheerp-meta/wiki#buildinstallation) it on your machine. In this tutorial, we will assume a Linux installation of Cheerp available on ``/opt/cheerp/bin/clang++``.
+
+Let's create a new C++ file ``pong.cpp`` as follows:
 
 ```C++
 #include <cheerp/clientlib.h>
@@ -20,10 +22,15 @@ void webMain()
 }
 ```
 
+To compile this file to WebAssembly, this simple command will suffice:
 
 ```Shell
 /opt/cheerp/bin/clang++ -target cheerp -cheerp-mode=wasm -cheerp-wasm-loader=pong.js -O2 -o pong.wasm pong.cpp
 ```
+
+This command will generate two files: a JavaScript loader (``pong.js``) and a WebAssembly binary (``pong.wasm``). We will need both files to run the application on a browser. When using Cheerp in mixed-output mode, the JavaScript output will also include all the JavaScript output code, which will be normally used to interact with the DOM or any external JavaScript library.
+
+All we need to run this Hello World is a simple HTML page:
 
 ```HTML
 <!DOCTYPE html>
@@ -39,6 +46,7 @@ void webMain()
 </html>
 ```
 
+We only need to reference the JavaScript loader, and the WebAssembly binary will be automatically loaded.
 
 # Hello World (Canvas)
 <img src="https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong2/pong2.png" width="400px">
