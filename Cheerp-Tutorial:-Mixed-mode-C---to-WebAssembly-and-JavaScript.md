@@ -1,7 +1,7 @@
 This tutorial will guide you through the steps to create a simple game of pong in C++, and compile it to a combination of WebAssembly (game logic) and JavaScript (game graphics) with Cheerp 2.0.
 
 # Hello World
-Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong1/pong1.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong1/pong.html).
+Source code: [pong.cpp](tutorials/tutorial_1/pong1/pong1.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong1/pong.html).
 
 We will start by building a simple console-based Hello World. To get started, you need to download Cheerp and [install](https://github.com/leaningtech/cheerp-meta/wiki#buildinstallation) it on your machine. In this tutorial, we will assume a Linux installation of Cheerp available on ``/opt/cheerp/bin/clang++``.
 
