@@ -292,7 +292,6 @@ Not too bad!
 
 WebAssembly is an amazing opportunity to truly realize the promise of the Web as a universal platform. 
 
-Cheerp 
+[Cheerp](https://github.com/leaningtech/cheerp-meta) contributes to the WebAssembly and 'Web as a platform' ecosystem by enabling C/C++ to be compiled to a combination of high-performance WebAssembly code, and high-flexilibity JavaScript code, with full transparent interaction with the DOM and external JavaScript libraries, and dynamic memory / garbage collection.  
 
-Cheerp is the only C++ compiler for the Web that can generate WebAssembly and plain JS code which makes it possible to easily integrate fast WebAssembly output with easy DOM access. Download Cheerp today and get in touch with us.
-
+You can [download Cheerp](https://leaningtech.com/cheerp/) today and start using it in a few minutes. Give it a try!
