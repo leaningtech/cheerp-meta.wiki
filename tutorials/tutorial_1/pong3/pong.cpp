@@ -97,7 +97,8 @@ void mainLoop()
 	platform.render();
 }
 
-// This code execute in wasm, and will automatically call the code in the graphics class which is compiled to JS
+// This function is the entry point of the program. Since we will be compiling this with the -cheerp-mode=wasm option, it will
+// be compiled to WebAssembly by default.
 void webMain()
 {
 	Graphics::initializeCanvas(400, 400);
