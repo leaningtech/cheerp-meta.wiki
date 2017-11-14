@@ -20,17 +20,17 @@ This repository is the main reference for documentation, issue tracking, and rel
 
 Cheerp is a C++ compiler for the Web, based and integrated into the LLVM/clang infrastructure.
 
-With Cheerp you can write Web applications in pure C++ code, or port existing C++ code to the Web. Your C++ code is fully optimized by the LLVM system and it's compiled into JavaScript code that runs on the browser.
+With Cheerp you can write Web applications in C/C++, or port existing C/C++ code to the Web. Your C++ code is fully optimized by the LLVM system and it's compiled into either WebAssembly, JavaScript, or a combination of them, and will run on any browser.
 
-If you don't know where to start take a look at the [build/installation instructions](#setup) first, then visit the [[Getting Started]] page. Cheerp provide fully transparent and complete access to all HTML/DOM APIs and browser capabilities. See [[Browser side programming guide]] for more information.
+If you don't know where to start take a look at the [build/installation instructions](#setup) first, then visit the [[Getting Started]] page, or follow this basic WebAssembly [tutorial](WebAssembly-output-(wasm-or-wast-mode)). Cheerp provide fully transparent and complete access to all HTML/DOM APIs and browser capabilities. See [[Browser side programming guide]] for more information.
 
 # Using Cheerp
 
 [[Getting started]]
 
-[[Cheerp Tutorial]]
+[Hello world (JavaScript)](Cheerp Tutorial)
 
-[[Autoconf-(configure)-support]]
+[My first WebAssembly game (Tutorial)](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-Tutorial:-Mixed-mode-C---to-WebAssembly-and-JavaScript)
 
 [[FAQs (Frequently asked questions)]]
 
