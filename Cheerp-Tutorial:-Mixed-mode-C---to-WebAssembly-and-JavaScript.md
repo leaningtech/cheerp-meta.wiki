@@ -40,7 +40,7 @@ All we need to run this Hello World is a simple HTML page:
     <title>Cheerp test</title>
   </head>
   <body>
-    <canvas id=”pongcanvas”></canvas>
+    <canvas id="pongcanvas"></canvas>
     <script src="pong.js"></script>
   </body>
 </html>
