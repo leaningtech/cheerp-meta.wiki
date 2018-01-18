@@ -40,6 +40,8 @@ var testExport = new JsStruct(3.0, 42);
 testExport.test();
 ```
 
+Special considerations apply when using the ```jsexport``` attribute and WebAssembly output, for more information [see here](https://github.com/leaningtech/cheerp-meta/wiki/WebAssembly-output-(wasm-or-wast-mode)#using-cheerpjsexport-in-combination-with-webassembly).
+
 # The __asm__ keyword
 
 A different mechanisms allows to inline JavaScript code in the middle of a C++ application. Similarly to a traditional architecture, the ```__asm__``` keyword permits to write native (JavaScript) code. This functionality can be used to interface with external JS libraries which have no Cheerp compatible headers yet. As of now, there is not support to returning values and passing arguments.
