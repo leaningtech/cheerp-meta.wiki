@@ -1,6 +1,6 @@
 # Generate WebAssembly output
 
-Setting the command line flag `-cheerp-mode=wasm` lets Cheerp generate binary WebAssembly output. The produced binary `output.wasm` is a standalone WebAssembly module and requires a JavaScript loader run in a browser. The corresponding loader can be generated using the flag `-cheerp-wasm-loader=loader.js`.
+Setting the command line flag `-cheerp-mode=wasm` lets Cheerp generate binary WebAssembly output. The produced binary `output.wasm` is a standalone WebAssembly module and requires a JavaScript loader to run in a browser. The corresponding loader can be generated using the flag `-cheerp-wasm-loader=loader.js`.
 
 ```
 /opt/cheerp/bin/clang++ \
@@ -13,6 +13,8 @@ Setting the command line flag `-cheerp-mode=wasm` lets Cheerp generate binary We
 ```
 
 The command above will generate a binary WebAssembly module `output.wasm` and a corresponding JavaScript loader `loader.js` from the C++ source file `input.cpp`.
+
+The loader JS file will by default load the WASM module using the same path specified in the ```-o``` option. You can also use the ```-cheerp-wasm-file``` option to manually specify the URL where the WASM file is deployed.
 
 **Note:** when `-cheerp-wasm-loader` is omitted and FFI calls (e.g. external or JavaScript functions) are used in the module, Cheerp will emit `unreachable` instructions at the position where the FFI function should have been called.
 
