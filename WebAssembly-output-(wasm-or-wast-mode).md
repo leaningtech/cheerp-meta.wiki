@@ -46,3 +46,33 @@ void webMain()
     assert(len == 11);
 }
 ```
+
+# Using cheerp::jsexport in combination with WebAssembly
+
+```[[cheerp::jexport]]``` makes it possible to expose C++ classes and functions to JS. [(See here for details on jsexport)](https://github.com/leaningtech/cheerp-meta/wiki/JavaScript-interoperability#the-jsexport-attribute). It is still possible to use it when enabling Wasm output, but it is only supported on classes tagged with the ```[[cheerp::genericjs]]``` attribute. This means that code compiled to Wasm needs to be exposed from a _genericjs_ class.
+
+As the loading of the Wasm module must be asynchronous it is also necessary to wait for the completion of the process before using jsexport-ed code. To achieve this Cheerp expose a promise property in every jsexport-ed class and function. The promise can be use to know when the code is eventually ready to run.
+
+```c++
+class [[cheerp::jsexport]] [[cheerp::genericjs]] JsStruct
+{
+private:
+        float a;
+        int b;
+public:
+        JsStruct(float _a, int _b):a(_a),b(_b)
+        {
+        }
+        void test()
+        {
+                client::console.log("Invoked test");
+        }
+};
+```
+
+```js
+JsStruct.promise.then(function(){
+        var obj = new JsStruct();
+        obj.test();
+});
+```
