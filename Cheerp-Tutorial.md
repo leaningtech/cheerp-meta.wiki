@@ -197,9 +197,9 @@ Cheerp makes it possible to allocate and use whole C++ classes from JavaScript. 
 using namespace client;
 
 // The class can of course have any name
-// The [[jsexport]] attribute tells Cheerp to make
+// The [[cheerp::jsexport]] attribute tells Cheerp to make
 // the class available to JavaScript code
-class [[jsexport]] JsBridge
+class [[cheerp::jsexport]] JsBridge
 {
 private:
     // The class is allowed to have member variables
