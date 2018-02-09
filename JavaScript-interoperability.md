@@ -75,3 +75,22 @@ function someJavaScriptMethod(arg1, arg2)
 	return arg1 - arg2.length;
 }
 ```
+
+# The CHEERP_SAFE_INLINE macro
+
+As an alternative to directly using inline JS code Cheerp also provides a macro designed to quickly introduce type safe DOM code in existing code, which can be especially useful when compiling with ```-cheerp-mode=asmjs``` or ```-cheerp-mode=wasm```.
+
+```
+CHEERP_SAFE_INLINE(returnType, (type1 arg1, type2 arg2), { /* C++ code that access the DOM */ }, param1, param2);
+```
+
+Example usage:
+```
+[[cheerp::wasm]] double wasmCompiledCode(const char* str)
+{
+    return CHEERP_SAFE_INLINE(double, (const char* s), {
+        client::console.log(s);
+        return client::Date::now();
+    }, str);
+}
+```
