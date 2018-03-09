@@ -114,7 +114,7 @@ int sumAllElements(client::Int32Array* ar)
 {
     auto ref = cheerp::makeArrayRef(ar);
     int ret = 0;
-    for(int i=0;i<ar->get_length();i++)
+    for(int i=0;i<ref->get_length();i++)
         ret += ref[i];
     return ret;
 }
