@@ -42,8 +42,6 @@
 `-cheerp-reserved-names=<value>`
                         A list of JS identifiers that should not be used by Cheerp
 
-`-cheerp-side=<value>`    Specify which side to build [client/server]
-
 `-cheerp-sourcemap-prefix=<prefix>`
                         Remove <prefix> from sourcemap paths
 
