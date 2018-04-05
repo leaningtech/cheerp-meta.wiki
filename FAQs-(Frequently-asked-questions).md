@@ -12,7 +12,6 @@ No. Similarly to what happens when compiling native code from C++, type informat
 
 cheerp currently supports most of C++ features. While we try very hard to have a full C++14 compatibility, some features are currently not supported:
 
-* Virtual inheritance. Not to be confused with virtual methods, which are supported even with multiple inheritance.  Virtual inheritance - using virtual bases to resolve diamond shaped inheritance trees - currently are not supported in cheerp.
 * Global ordering of pointers. This means that pointers have a definite ordering (as required by the standard) only if they are part of the same array. Unrelated pointers at the moment have undefined ordering, which means that constructs like ```std::map<void*>``` will not work in cheerp.
 * Exceptions. This limitation is caused by the fact that JavaScript engines handle JavaScript exceptions very poorly. There are ways to workaround this limitation and exceptions will be supported in the future.
 
