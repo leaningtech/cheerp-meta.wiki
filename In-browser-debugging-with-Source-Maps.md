@@ -62,6 +62,7 @@ If Source Maps are enabled (as described above) you should see the C++ source co
 * ```-g``` Required to get the compiler to generate debugging metadata
 * ```-cheerp-sourcemap=filename``` Tells Cheerp what file should contain the generates Source Maps
 * ```-cheerp-sourcemap-prefix=path``` Tells Cheerp to remove the given prefix from all the source files paths that are stored inside the Source Maps file.
+* ```-cheerp-sourcemap-standalone``` Tells Cheerp to include all sources into the sourcemap file. This makes it easier to debug using Source Maps since you only need to put the map file on the Web Server, instead of the whole source code. Since the map contains the sources you should remember not to deploy this file in production.
 
 # What you can do with Source Maps?
 
