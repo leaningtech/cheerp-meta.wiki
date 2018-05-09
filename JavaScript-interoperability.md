@@ -68,7 +68,7 @@ __asm__(code : output constraints : input constraints)
 
 There are some Cheerp specific limitations at this time:
 
-*. Only the ```"r"``` constraint is supported. It represents a local variable in the generated JS code (equivalent to a register on traditional architecture).
+* Only the ```"r"``` constraint is supported. It represents a local variable in the generated JS code (equivalent to a register on traditional architecture).
 * Only integral types, floating point types and pointers to object in the ```client``` namespace (i.e. DOM or native JavaScript objects) can be used.
 
 # The client namespace
