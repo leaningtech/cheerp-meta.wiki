@@ -44,7 +44,7 @@ Special considerations apply when using the ```jsexport``` attribute and WebAsse
 
 # The \__asm__ keyword
 
-A different mechanisms allows to inline JavaScript code in the middle of a C++ application. Similarly to a traditional architecture, the ```__asm__``` keyword permits to write native (JavaScript) code. This functionality can be used to interface with external JS libraries which have no Cheerp compatible headers yet.
+A different mechanism allows to inline JavaScript code in the middle of a C++ application. Similarly to a traditional architecture, the ```__asm__``` keyword permits to write native (JavaScript) code. This functionality can be used to interface with external JS libraries which have no Cheerp compatible headers yet.
 
 The following is a simple example of JavaScript inlining in C++:
 ```c++
