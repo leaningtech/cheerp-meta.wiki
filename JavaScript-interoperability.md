@@ -51,7 +51,7 @@ The following is a simple example of JavaScript inlining in C++:
 __asm__("alert('Alert from __asm__')");
 ```
 
-It is possible to pass arguments and get values back from inline __asm__ code, this is a more complex example
+It is possible to pass arguments and get values back from inline \__asm__ code, here is a more complex example
 
 ```c++
 int stringLength;
