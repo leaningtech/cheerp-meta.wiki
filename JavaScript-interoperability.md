@@ -42,14 +42,34 @@ testExport.test();
 
 Special considerations apply when using the ```jsexport``` attribute and WebAssembly output, for more information [see here](https://github.com/leaningtech/cheerp-meta/wiki/WebAssembly-output-(wasm-or-wast-mode)#using-cheerpjsexport-in-combination-with-webassembly).
 
-# The __asm__ keyword
+# The \__asm__ keyword
 
-A different mechanisms allows to inline JavaScript code in the middle of a C++ application. Similarly to a traditional architecture, the ```__asm__``` keyword permits to write native (JavaScript) code. This functionality can be used to interface with external JS libraries which have no Cheerp compatible headers yet. As of now, there is not support to returning values and passing arguments.
+A different mechanisms allows to inline JavaScript code in the middle of a C++ application. Similarly to a traditional architecture, the ```__asm__``` keyword permits to write native (JavaScript) code. This functionality can be used to interface with external JS libraries which have no Cheerp compatible headers yet.
 
 The following is a simple example of JavaScript inlining in C++:
 ```c++
 __asm__("alert('Alert from __asm__')");
 ```
+
+It is possible to pass arguments and get values back from inline __asm__ code, this is a more complex example
+
+```c++
+int stringLength;
+client::String* stringFromDom = ...;
+__asm__("%0.length" : "=r"(a) : "r"(s));
+assert(stringLength == stringFromDom->get_length());
+```
+
+The syntax follows the usual conventions of inline asm code, namely
+
+```
+__asm__(code : output constraints : input constraints)
+```
+
+There are some Cheerp specific limitations at this time:
+
+*. Only the ```"r"``` constraint is supported. It represents a local variable in the generated JS code (equivalent to a register on traditional architecture).
+* Only integral types, floating point types and pointers to object in the ```client``` namespace (i.e. DOM or native JavaScript objects) can be used.
 
 # The client namespace
 
