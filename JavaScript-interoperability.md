@@ -84,7 +84,7 @@ __asm__("var jsTemp1=%0; var jsTemp2=jsTemp+1; console.log(jsTemp2);" : /*No out
 All names declared as clobbered will be globally excluded from the list of symbol that are used for minification. The effect is the same as marking those names as reserved using the ```-cheerp-reserved-names``` command line option. For best results we recommend to choose temporary names while keeping the following into account:
 
 * Using very short names (i.e. 1 or 2 letters) will reserve those symbols during minification, which may have a significant impact in terms of code size.
-* Using names with a leading underscore (i.e ```_foo```) may cause collision with symbols in the global scope if ```-cheerp-pretty-code``` is used
+* Using names with a leading underscore (i.e ```_foo```) may cause collisions with symbols in the global scope if ```-cheerp-pretty-code``` is used.
 * For best compatibility we recommend to choose temporary values **at least 3 letters long and without a leading underscore**.
 
 # The client namespace
