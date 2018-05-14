@@ -63,13 +63,23 @@ assert(stringLength == stringFromDom->get_length());
 The syntax follows the usual conventions of inline asm code, namely
 
 ```
-__asm__(code : output constraints : input constraints)
+__asm__(code : output constraints : input constraints : clobber constraints)
 ```
+
+Both the input constraints and clobber constraints parts are optional.
 
 There are some Cheerp specific limitations at this time:
 
 * Only the ```"r"``` constraint is supported. It represents a local variable in the generated JS code (equivalent to a register on traditional architecture).
 * Only integral types, floating point types and pointers to object in the ```client``` namespace (i.e. DOM or native JavaScript objects) can be used.
+
+## Clobbering names
+
+Cheerp minifies the output by default (unless the ```-cheerp-pretty-code``` option is used). This happens by assigning the smallest possible symbols to the most used local or global variables. If you need to use temporary variables in inline asm code you need to declare those variables in the clobber list, for example
+
+```
+__asm__("var jsTemp1=%0; var jsTemp2=jsTemp+1; console.log(jsTemp2);" : /*No output*/ : "r"(42) : /*Clobber list*/ "jsTemp1","jsTemp2"); // This will print out "43"
+```
 
 # The client namespace
 
