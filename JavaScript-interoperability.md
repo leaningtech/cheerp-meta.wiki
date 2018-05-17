@@ -98,7 +98,7 @@ __asm__("{field1:%1,field2:%2}" : "=r"(result) : "r"(field1), "r"(field2));
 ```
 This is usually much more performant than creating a `new client::Object()` and populating it with the `set_()` method.
 
-The CHEERP_OBJECT macro can be used to achieve the same result without the boilerplate and with a more elegant syntax:
+The `CHEERP_OBJECT` macro can be used to achieve the same result without the boilerplate and with a more elegant syntax:
 ```
 double field1 = 1;
 client::String* field2 = new client::String("hello");
