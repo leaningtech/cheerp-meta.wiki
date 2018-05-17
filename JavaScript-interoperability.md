@@ -87,6 +87,29 @@ All names declared as clobbered will be globally excluded from the list of symbo
 * Using names with a leading underscore (i.e ```_foo```) may cause collisions with symbols in the global scope if ```-cheerp-pretty-code``` is used.
 * For best compatibility we recommend to choose temporary values **at least 3 letters long and without a leading underscore**.
 
+# The CHEERP_OBJECT macro
+
+A common use case for inline asm is to return a literal object to javascript:
+```
+double field1 = 1;
+client::String* field2 = new client::String("hello");
+client::Object* result;
+__asm__("{field1:%1,field2:%2}" : "=r"(result) : "r"(field1), "r"(field2));
+```
+This is usually much more performant than creating a `new client::Object()` and populating it with the `set_()` method.
+
+The CHEERP_OBJECT macro can be used to achieve the same result without the boilerplate and with a more elegant syntax:
+```
+double field1 = 1;
+client::String* field2 = new client::String("hello");
+client::Object* result = CHEERP_OBJECT(field1, field2);
+```
+Currently the macro has the following limitations:
+
+- The maximum number of arguments is 16
+- The arguments need to be global or local variable names, and the same names will be used for the js object fields 
+
+
 # The client namespace
 
 Cheerp treats every function and class inside the ```client``` namespace as a declaration for something implemented by the browser or JavaScript. You are free to add new declarations there for functions implemented in JavaScript. For example:
