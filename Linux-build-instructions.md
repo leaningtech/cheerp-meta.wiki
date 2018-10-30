@@ -44,7 +44,7 @@ make install
 cd $CHEERP_SRC/cheerp-newlib/newlib
 mkdir build
 cd build
-../configure --host=cheerp-genericjs --with-cxx-headers=$CHEERP_SRC/cheerp-libcxx/include --prefix=/opt/cheerp --enable-newlib-io-long-long --enable-newlib-iconv --enable-newlib-iconv-encodings=utf-16,utf-8,ucs_2
+../configure --host=cheerp-genericjs --with-cxx-headers=$CHEERP_SRC/cheerp-libcxx/include --prefix=/opt/cheerp --enable-newlib-io-long-long --enable-newlib-iconv --enable-newlib-iconv-encodings=utf-16,utf-8,ucs_2 --enable-newlib-mb
 make
 make install
 CHEERP_PREFIX=/opt/cheerp ../build-bc-libs.sh genericjs
@@ -99,7 +99,7 @@ make -C stdlibs install_genericjs INSTALL_PREFIX=/opt/cheerp CHEERP_PREFIX=/opt/
 cd $CHEERP_SRC/cheerp-newlib/newlib
 mkdir build_asmjs
 cd build_asmjs
-../configure --host=cheerp-asmjs --with-cxx-headers=$CHEERP_SRC/cheerp-libcxx/include --prefix=/opt/cheerp --enable-newlib-io-long-long --enable-newlib-iconv --enable-newlib-iconv-encodings=utf-16,utf-8,ucs_2
+../configure --host=cheerp-asmjs --with-cxx-headers=$CHEERP_SRC/cheerp-libcxx/include --prefix=/opt/cheerp --enable-newlib-io-long-long --enable-newlib-iconv --enable-newlib-iconv-encodings=utf-16,utf-8,ucs_2 --enable-newlib-mb
 make
 make install
 CHEERP_PREFIX=/opt/cheerp ../build-bc-libs.sh asmjs
