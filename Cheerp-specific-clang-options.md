@@ -1,4 +1,4 @@
-`-cheerp-asmjs-heap-size=<value>`
+`-cheerp-linear-heap-size=<value>`
                         Set asm.js heap size (in MB, default is 1)
 
 `-cheerp-asmjs-symbolic-globals`
