@@ -17,7 +17,7 @@ to
 We recommend also providing the option -cheerp-pretty-code, that keeps the stack trace more readable.
 
 ## Memory usage graph
-Once you have a file compiled with the memprof library, you only need to change the following html file to launch both the Javascript file obtained through Cheerp and the memprofUI.js (also a C++ file compiled with Cheerp!)
+Once you have a file compiled with the memprof library, you only need to change the following html file to launch both the Javascript file obtained through Cheerp and the memprofui.js (also a C++ file compiled with Cheerp!)
 ```HTML
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +27,7 @@ Once you have a file compiled with the memprof library, you only need to change 
   </head>
   <body>
     <script src="YourScript.js"></script> 
-    <script src="memprofuiLink.js"></script> <!-- Add this line, telling the page to load the UI --> 
+    <script src="memprofui.js"></script> <!-- Add this line, telling the page to load the UI --> 
     <script>var cheerpMemUI = new CheerpMemUI(60, 100)</script> <!-- Add also this line --> 
     <!-- There are two parameters, the length in seconds of the profiling window and
            how often the samples should be registered in milliseconds.
@@ -45,18 +45,18 @@ The graph has 2 main parameters that have to be provided via the call to the con
 On the line ''var cheerpMemUI = new CheerpMemUI(60, 100)'' we created an object cheerpMemUI.
 It is callable from the developer console in three ways:
 ### cheerpMemUI.totalLiveMemory()
-Gives the current total amount of allocated memory.
+Returns the current total amount of allocated memory.
 
 ### cheerpMemUI.lastSamples()
-Gives the tabled value of the occupied memory during the last profiling window, so that you can look/examine the total amount for every sample.
+Returns an array of the value of the occupied memory at every step during the last profiling window, so that you can look/examine the total amount step by step
 
 ### cheerpMemUI.liveAllocations()
-Gives all the informations for all the live allocations:
+Returns all the informations for all the live allocations:
 - starting addres of the memory block
 - size of the memory block
 - stack trace that led to the creation of that block of memory, parsed and formatted
 
-[[fill me with immage of a possible result of the 3 calls]]
+[[fill me with image of a possible result of the 3 calls]]
 
 ## Methods callable directly from you code
 Should you want to have more control about when to perform sampling/what information you prefer to see, we provide also the possibility of calling the memory profiler directly from your code. In this case you need to ``#include <cheerp/memprof.h>`` in addition to compile with -lmemprof.
@@ -66,13 +66,13 @@ You will then be able to call these functions:
 Create a named tag that will records the allocations/free that follows. It returns a handle that have to be saved to be able to ask information about this particular tag. Multiple tag could co-exist.
 
 ### void cheerpMemProfLive(CHEERP_MEMPROF_TAG tag);
-Report (calling console.log()) the memory allocated after the tag creation and currently yet to be freed. This function have to be called with the handle previously returned.
+Report (calling console.log()) the memory allocated after the tag creation and currently yet to be freed. This function have to be called with the handle returned by a call to cheerpMemProfAnnotate().
 
 ### void cheerpMemProfClose(CHEERP_MEMPROF_TAG tag);
 Report the memory allocated after the tag creation and yet to be freed, and close the tag. Any following use of the tag is undefined.
 
 ### size_t cheerpMemProfUsed(CHEERP_MEMPROF_TAG tag);
-Return the amount of memory allocated after the tag creation but not yet freed. Useful for example to assert that there have been no leaks.
+Return the amount of memory allocated after the tag creation but not yet freed. Useful for example to assert that there have been no leaks in a certain portion of a function/program.
 
 ### size_t cheerpMemProfTotalUsed();
 Return the total amount of memory currently allocated by the program.
