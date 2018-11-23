@@ -36,7 +36,7 @@ Once you have a file compiled with the memprof library, you only need to change 
 </html>
 ```
 Now open the file on your preferred browser, and you should be able to see your application and a graph similar to this one:
-[[fill me]]
+![Memory consumption graph](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/MemProfUI_Graph.gif)
 
 On the horizontal axis the time from the start of the program, and on the vertical the memory consumption at any given moment.
 The graph has 2 main parameters that have to be provided via the call to the constructor: the length of the window you would like to track and the sampling period in milliseconds.
@@ -56,7 +56,7 @@ Returns all the informations for all the live allocations:
 - size of the memory block
 - stack trace that led to the creation of that block of memory, parsed and formatted
 
-[[fill me with image of a possible result of the 3 calls]]
+![Calls via the browser console give an better access to the stack trace](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/MemProfUI_Console4.gif)
 
 ## Methods callable directly from you code
 Should you want to have more control about when to perform sampling/what information you prefer to see, we provide also the possibility of calling the memory profiler directly from your code. In this case you need to ``#include <cheerp/memprof.h>`` in addition to compile with -lmemprof.
