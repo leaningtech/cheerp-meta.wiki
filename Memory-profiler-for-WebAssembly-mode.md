@@ -37,7 +37,7 @@ You should see at the bottom of the browser window a graph similar to this one:
 
 On the horizontal axis you can see the time from the start of the program, and on the vertical the memory consumption at any given moment.
 
-The graph has 2 parameters that have to be provided via the constructor: the length of the window you would like to track (in seconds) and the sampling period (in milliseconds).
+The graph has 2 parameters that have to be provided via the constructor: the length of the window you would like to track (in seconds) and the sampling period (in milliseconds). Providing a non-positive number as window length gives an overview over all the lifetime of the page.
 
 ## Console based API
 On the line ''var cheerpMemUI = new CheerpMemUI(60, 100)'' we created an object cheerpMemUI.
