@@ -12,7 +12,7 @@ Given that you have a C/C++ project compiled with cheerp, it's only a matter of 
 We recommend using the -cheerp-pretty-code command line options to get readable stack trace.
 
 ## Memory usage graph
-You can use the ```memprofui.js``` visualizer to get a real-time view of memory usage. Once you have a file compiled with the memprof library, you only need to add a script tag and initialize the visualizer.
+You can use the ```memprofui.js``` visualizer to get a real-time view of memory usage. Once you have a file compiled with the memprof library, you only need to add a script tag and initialize the visualizer. The visualizer component needs to access the DOM, so it can only be used for code running in the main thread (i.e. not a WebWorker).
 
 ```HTML
 <!DOCTYPE html>
