@@ -89,9 +89,7 @@ make -C webgles install INSTALL_PREFIX=/opt/cheerp CHEERP_PREFIX=/opt/cheerp
 make -C stdlibs install_genericjs INSTALL_PREFIX=/opt/cheerp CHEERP_PREFIX=/opt/cheerp
 ```
 
-# You're done!
-
-# Build experimental asm.js version of standard libraries
+# Build asm.js/wasm version of standard libraries
 
 ## Build Cheerp C library (newlib)
 
