@@ -6,7 +6,7 @@ Our memory profile is build specifically for tracking allocations on WebAssembly
 
 Given that you have a C/C++ project compiled with cheerp, it's only a matter of linking the memprof library, for example:
 ```
-/opt/cheerp/bin/clang++ -target cheerp -cheerp-mode=asmjs -cheerp-pretty-code *.cpp -o target.js **-lmemprof**<
+/opt/cheerp/bin/clang++ -target cheerp -cheerp-mode=asmjs -cheerp-pretty-code *.cpp -o target.js -lmemprof
 ```
 
 We recommend using the -cheerp-pretty-code command line options to get readable stack trace.
