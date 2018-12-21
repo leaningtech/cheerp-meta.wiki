@@ -56,7 +56,7 @@ It is possible to pass arguments and get values back from inline \__asm__ code, 
 ```c++
 int stringLength;
 client::String* stringFromDom = ...;
-__asm__("%1.length" : "=r"(a) : "r"(s));
+__asm__("%1.length" : "=r"(stringLength) : "r"(stringFromDom));
 assert(stringLength == stringFromDom->get_length());
 ```
 
