@@ -83,6 +83,12 @@ cd $CHEERP_SRC/cheerp-libs
 make -C webgles install INSTALL_PREFIX=/opt/cheerp CHEERP_PREFIX=/opt/cheerp
 ```
 
+## Cheerp helper library for Wasm
+
+```bash
+make -C wasm install INSTALL_PREFIX=/opt/cheerp CHEERP_PREFIX=/opt/cheerp
+```
+
 ## Cheerp optimized standard libraries
 
 ```bash
