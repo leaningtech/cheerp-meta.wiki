@@ -8,7 +8,7 @@ Cheerp implements three advanced interoperability mechanisms to interface C++ co
 
 The ```[[cheerp::jsexport]]``` attribute can be applied to C++ class and struct definitions, to expose them to JavaScript. The compiler currently imposes some limitations on the class:
 
-* The class must not use virtual methods or inherit from any class that does;
+* The class must not use virtual methods or inherit from any class that do;
 * The class must have a trivial destructor, which means that all base classes and members must have a trivial destructor as well;
 * Member fields can't be accessed from JavaScript, only methods can.
 
