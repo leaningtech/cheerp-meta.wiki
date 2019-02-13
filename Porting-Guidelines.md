@@ -29,7 +29,7 @@ A recommended workaround is to disable custom allocators and directly call ```(s
 
 ### Code that requires a byte addressable space
 
-C library functions such as ```qsort```/```bsearch``` are not supported with Cheerp as they required a byte-addressable architecture. A workaround that can be used is to compile the C file as a C++ file and use C++ function equivalents, such as ```std::sort``` or ```std::binary_search``` from the C++ library.
+C library functions such as ```qsort```/```bsearch``` are not supported with Cheerp (in ```genericjs``` mode) as they required a byte-addressable architecture. A workaround that can be used is to compile the C file as a C++ file and use C++ function equivalents, such as ```std::sort``` or ```std::binary_search``` from the C++ library. Similarily, ```memcmp``` is also not supported in ```genericjs``` mode, but can be replaced with ```cheerp::memcmp``` or ```CHEERP_MEMCMP``` from the ```cheerp/memory.h``` header.
 
 ### Exceptions
 
