@@ -16,7 +16,7 @@
       * [Cheerp PreExecuter](./Cheerp-PreExecuter)
   * [Porting Guidelines](./Porting-Guidelines)
       * [Custom allocators support](./Custom-allocators-support)
-      * [C array to Typed Array conversion](./C-array-to-Typed-Array-conversion)
+      * [Conversion between arrays and Typed Arrays](./Conversion-between-arrays-and-Typed-Arrays)
       * [WebGL Troubleshooting](./WebGL-Troubleshooting)
       * [GLES support (webGLES)](./GLES-support-(webGLES))
   * Additional tools
