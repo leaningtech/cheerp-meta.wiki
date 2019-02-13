@@ -35,7 +35,7 @@ Cheerp provide fully transparent and complete access to all HTML/DOM APIs and br
 Details on how Cheerp allows your C/C++ to interoperate with JavaScript transparently, visit the [[JavaScript interoperability]] page.
 
 Other relevant pages:
-* [[C array to Typed Array conversion]]
+* [[Conversion between arrays and Typed-Arrays]]
 * [[WebGL Troubleshooting]]
 * [[In browser debugging with Source Maps]]
 
