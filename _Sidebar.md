@@ -4,7 +4,7 @@
       * [Cheerp Tutorial - WebAssembly](./Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
       * [Browser side programming guide](./Browser-side-programming-guide)
       * [Using WebWorkers with Cheerp](./Using-WebWorkers-with-Cheerp)
-  * Installation instructions: [Ubuntu Debian](./Ubuntu-Debian-installation-using-PPA) | [Windows and Mac OS X](./Windows-and-Mac-OS-X-installation)
+  * Installation instructions: [Ubuntu/Debian](./Ubuntu-Debian-installation-using-PPA) | [Windows and macOS](./Windows-and-Mac-OS-X-installation)
   * Build instructions: [Linux](./Linux-build-instructions) | [Windows](./Windows-build-instructions)
   * Interfacing with the browser
       * [JavaScript interoperability](./JavaScript-interoperability)
@@ -22,6 +22,7 @@
   * Additional tools
       * [In browser debugging with Source Maps](./In-browser-debugging-with-Source-Maps)
       * [Memory profiler for WebAssembly mode](./Memory-profiler-for-WebAssembly-mode)
+      * [File System emulation](./Filesystem-emulation)
       * [Autoconf (configure) support](./Autoconf-(configure)-support)
   * Cheerp internals
       * [Clang options](./Cheerp-specific-clang-options)
