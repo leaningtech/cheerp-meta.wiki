@@ -1,7 +1,7 @@
   * [Home](./Home)
-  * [Getting started](./Getting-started)
-      * [Cheerp Tutorial](./Cheerp-Tutorial)
-      * [Mixed mode C++ to WebAssembly and JavaScript](./Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
+  * Getting started
+      * [Cheerp Tutorial - JavaScript](./Cheerp-Tutorial)
+      * [Cheerp Tutorial - WebAssembly](./Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
       * [Browser side programming guide](./Browser-side-programming-guide)
       * [Using WebWorkers with Cheerp](./Using-WebWorkers-with-Cheerp)
   * Installation instructions: [Ubuntu Debian](./Ubuntu-Debian-installation-using-PPA) | [Windows and Mac OS X](./Windows-and-Mac-OS-X-installation)
