@@ -1,4 +1,4 @@
-`-cheerp-asmjs-mem-file=<file>`      Write asm.js initialized memory to <file>
+`-cheerp-asmjs-mem-file=<file>`        Write asm.js initialized memory to `<file>`
 
 `-cheerp-asmjs-symbolic-globals`     Compile global variable addresses as js variables in the asm.js module
 
@@ -28,9 +28,9 @@
 
 `-cheerp-no-lto`                     Disable final optimization step at link time
 
-`-cheerp-no-math-fround`             Disable JavaScript Math.fround
+`-cheerp-no-math-fround`             Disable JavaScript `Math.fround`
 
-`-cheerp-no-math-imul`               Disable JavaScript Math.imul
+`-cheerp-no-math-imul`               Disable JavaScript `Math.imul`
 
 `-cheerp-no-native-math`             Disable native JavaScript math functions
 
@@ -38,7 +38,7 @@
 
 `-cheerp-no-type-optimizer`          Disable optimization of data types at link time
 
-`-cheerp-preexecute-main`            Run main/webMain in the PreExecuter step. Needs -cheerp-preexecute.
+`-cheerp-preexecute-main`            Run main/webMain in the PreExecuter step. Needs `-cheerp-preexecute`.
 
 `-cheerp-preexecute`                 Enable execution of run-time init at compile time
 
@@ -46,12 +46,12 @@
 
 `-cheerp-reserved-names=<value>`     A list of JS identifiers that should not be used by Cheerp
 
-`-cheerp-sourcemap-prefix=<prefix>`  Remove <prefix> from sourcemap paths
+`-cheerp-sourcemap-prefix=<prefix>`  Remove `<prefix>` from sourcemap paths
 
 `-cheerp-sourcemap-standalone`       Generate a standalone sourcemap by including _all_ sources in the map file
 
-`-cheerp-sourcemap=<file>`           Write sourcemap to <file>
+`-cheerp-sourcemap=<file>`           Write sourcemap to `<file>`
 
-`-cheerp-wasm-file=<file>`           Assume wasm file is <file>
+`-cheerp-wasm-file=<file>`           Assume wasm file is `<file>`
 
-`-cheerp-wasm-loader=<file>`         Write wasm loader to <file>
+`-cheerp-wasm-loader=<file>`         Write wasm loader to `<file>`
