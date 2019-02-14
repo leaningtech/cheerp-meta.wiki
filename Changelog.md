@@ -1,3 +1,16 @@
+Cheerp 2.0 - Feb 18th, 2019
+
+        * Introduce CFGStackifier (successor to Relooper)
+        * Support commonjs modules with -cheerp-make-module
+        * Support static methods in [[cheerp::jsexport]] classes
+        * Support inlining of simple functions across the genericjs/asmjs/wasm boundary
+        * Improved sourcemaps support
+        * Improved support for __asm__ syntax
+        * Reduced output size (both wasm and js)
+        * Faster memcpy/memset/memmove in linear memory mode
+        * Various performance improvements
+        * Various robustness improvements
+
 Cheerp 2.0-RC2 - Apr 23rd, 2018
 
 	* Much improved interoperability between WebAssembly and JavaScript code
