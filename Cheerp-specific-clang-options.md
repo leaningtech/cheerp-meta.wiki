@@ -1,52 +1,57 @@
-`-cheerp-linear-heap-size=<value>`
-                        Set asm.js heap size (in MB, default is 1)
+`-cheerp-asmjs-mem-file=<file>`      Write asm.js initialized memory to <file>
 
-`-cheerp-asmjs-symbolic-globals`
-                        Compile global variable addresses as js variables in the asm.js module
+`-cheerp-asmjs-symbolic-globals`     Compile global variable addresses as js variables in the asm.js module
 
-`-cheerp-bounds-check`    Generate debug code for bounds-checking array accesses
+`-cheerp-avoid-wasm-traps`           Avoid traps from WebAssembly by generating more verbose code
 
-`-cheerp-defined-members-check`
-                        Generate debug code for checking if accessed object members are defined
+`-cheerp-bounds-check`               Generate debug code for bounds-checking array and object members accesses
 
-`-cheerp-dump-bc`         Output the final BC file
+`-cheerp-cfg-legacy`                 Use the legacy relooper algorithm to render the cfg
 
-`-cheerp-force-typed-arrays`
-                        Use typed arrays instead of normal arrays for list of doubles
+`-cheerp-dump-bc`                    Output the final BC file
 
-`-cheerp-make-module`     Create a closure around JS to avoid global namespace pollution
+`-cheerp-force-typed-arrays`         Use typed arrays instead of normal arrays for list of doubles
 
-`-cheerp-mode=<value>`    Specify which mode to use by default [genericjs/asmjs]
+`-cheerp-linear-heap-size=<value>`   Set wasm/asm.js heap size (in MB, default is 8)
 
-`-cheerp-no-credits`      Disable Cheerp credits in JS
+`-cheerp-linear-stack-size=<value>`  Set wasm/asm.js stack size (in MB, default is 1)
 
-`-cheerp-no-lto`          Disable final optimization step at link time
+`-cheerp-make-module=<value>`        Expose the compiled code as a [closure/commonjs] module
 
-`-cheerp-no-math-fround`  Disable JavaScript Math.fround
+`-cheerp-make-module`                Create a closure around JS to avoid global namespace pollution
 
-`-cheerp-no-math-imul`    Disable JavaScript Math.imul
+`-cheerp-mode=<value>`               Specify which mode to use by default [genericjs/asmjs]
 
-`-cheerp-no-native-math`  Disable native JavaScript math functions
+`-cheerp-no-credits`                 Disable Cheerp credits in JS
 
-`-cheerp-no-pointer-scev` Disable scalar evolution for pointers
+`-cheerp-no-icf`                     Disable identical code folding on wasm/asmjs
 
-`-cheerp-no-type-optimizer`
-                        Disable optimization of data types at link time
+`-cheerp-no-lto`                     Disable final optimization step at link time
 
-`-cheerp-preexecute-main` Run main/webMain in the PreExecuter step. Needs -cheerp-preexecute.
+`-cheerp-no-math-fround`             Disable JavaScript Math.fround
 
-`-cheerp-preexecute`      Enable execution of run-time init at compile time
+`-cheerp-no-math-imul`               Disable JavaScript Math.imul
 
-`-cheerp-pretty-code`     Generate human-readable JS
+`-cheerp-no-native-math`             Disable native JavaScript math functions
 
-`-cheerp-reserved-names=<value>`
-                        A list of JS identifiers that should not be used by Cheerp
+`-cheerp-no-pointer-scev`            Disable scalar evolution for pointers
 
-`-cheerp-sourcemap-prefix=<prefix>`
-                        Remove <prefix> from sourcemap paths
+`-cheerp-no-type-optimizer`          Disable optimization of data types at link time
 
-`-cheerp-sourcemap=<file>`
-                        Write sourcemap to `<file>`
+`-cheerp-preexecute-main`            Run main/webMain in the PreExecuter step. Needs -cheerp-preexecute.
 
-`-cheerp-wast-loader=<file>`
-                        Write wast loader to `<file>`
+`-cheerp-preexecute`                 Enable execution of run-time init at compile time
+
+`-cheerp-pretty-code`                Generate human-readable JS
+
+`-cheerp-reserved-names=<value>`     A list of JS identifiers that should not be used by Cheerp
+
+`-cheerp-sourcemap-prefix=<prefix>`  Remove <prefix> from sourcemap paths
+
+`-cheerp-sourcemap-standalone`       Generate a standalone sourcemap by including _all_ sources in the map file
+
+`-cheerp-sourcemap=<file>`           Write sourcemap to <file>
+
+`-cheerp-wasm-file=<file>`           Assume wasm file is <file>
+
+`-cheerp-wasm-loader=<file>`         Write wasm loader to <file>
