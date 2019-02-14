@@ -1,10 +1,12 @@
-# Memory Profiler
-With the upcoming release of Cheerp 2.0, we are introducing a memory profiler. The profiler is usable from the code itself (e.g: to assert that there are no leaks inside a certain block) or from the browser console. We also provide a visualization tool hat can be simply included in the HTML page hosting compiled code to get an overview of real-time memory consumption during the application lifetime. The Memory Profiler tool is only available to customers with a valid [Commercial Licence](https://leaningtech.com/cheerp/buy/).
+# Cheerp Memory Profiler
+Starting from Cheerp 2.0, [commercial users](https://leaningtech.com/cheerp/buy/) have access to the Cheerp Memory Profiler. This tool allows to monitor memory use in real-time, and profile memory to identify leaks or inefficiencies.
+
+The Cheerp memory profiler can be used from within the source code (e.g: to assert that there are no leaks inside a certain block) or from the browser console. We provide a visualisation tool that can be simply included in the HTML page hosting compiled code to get an overview of real-time memory consumption during the application lifetime. [Commercial Licence].
 
 ## Requirements
-Our memory profile is build specifically for tracking allocations on WebAssembly memory (i.e. the linear memory heap). Javascript memory can be profiled using the existing, browser-integrated developer tools.
+The Cheerp memory profiler is built specifically for tracking allocations on WebAssembly memory (i.e. the linear memory heap). JavaScript memory can be profiled using the existing, browser-integrated developer tools.
 
-Given that you have a C/C++ project compiled with cheerp, it's only a matter of linking the memprof library, for example:
+To use the tool, you need to link the memprof library to your C/C++ project compiled with Cheerp, for example:
 ```
 /opt/cheerp/bin/clang++ -target cheerp -cheerp-mode=asmjs -cheerp-pretty-code *.cpp -o target.js -lmemprof
 ```
@@ -12,7 +14,7 @@ Given that you have a C/C++ project compiled with cheerp, it's only a matter of 
 We recommend using the -cheerp-pretty-code command line options to get readable stack trace.
 
 ## Memory usage graph
-You can use the ```memprofui.js``` visualizer to get a real-time view of memory usage. Once you have a file compiled with the memprof library, you only need to add a script tag and initialize the visualizer. The visualizer component needs to access the DOM, so it can only be used for code running in the main thread (i.e. not a WebWorker).
+You can use the ```memprofui.js``` visualiser to get a real-time view of memory usage. Once you have a file compiled with the memprof library, you only need to add a script tag and initialise the visualiser. The visualiser component needs to access the DOM, so it can only be used for code running in the main thread (i.e. not a WebWorker).
 
 ```HTML
 <!DOCTYPE html>
@@ -37,11 +39,10 @@ You should see at the bottom of the browser window a graph similar to this one:
 
 On the horizontal axis you can see the time from the start of the program, and on the vertical the memory consumption at any given moment.
 
-The graph has 2 parameters that have to be provided via the constructor: the length of the window you would like to track (in seconds) and the sampling period (in milliseconds). Providing a non-positive number as window length gives an overview over all the lifetime of the page.
+The chart has 2 parameters that have to be provided via the constructor: the length of the window you would like to track (in seconds) and the sampling period (in milliseconds). Providing a non-positive number as window length gives an overview over all the lifetime of the page.
 
-## Console based API
-On the line ''var cheerpMemUI = new CheerpMemUI(60, 100)'' we created an object cheerpMemUI.
-It is usable from the developer console in three ways:
+## Console-based API
+On the line ''var cheerpMemUI = new CheerpMemUI(60, 100)'' we created an object cheerpMemUI. This can be leveraged from the developer console in three ways:
 
 ### ```cheerpMemUI.totalLiveMemory()```
 
@@ -55,7 +56,7 @@ Returns an array with the amount of used memory at every step in the profiling w
 
 Returns information for all the live allocations:
 
-* starting addres of the memory block
+* starting address of the memory block
 * size of the memory block
 * stack trace that led to the creation of that block of memory, parsed and formatted
 
@@ -105,6 +106,6 @@ cheerpMemProfClose(tag);
 ```
 
 ### Performance
-We designed the Memory Profiler to be less intrusive as possible, both regarding the performance and modification required on your code.
+We designed the Cheerp Memory Profiler to be less intrusive as possible, both regarding the performance and modification required on your code.
 
 ```cheerpMemProfTotalUsed()``` executes in constant time. The other functions in time linear on the number of memory blocks currently alive. Every malloc/free in the code also have to incur an execution cost that's logarithmic on the number of memory blocks currently alive.
