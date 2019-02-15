@@ -33,10 +33,10 @@ Cheerp is open-source software and is free to use for GPLv2 projects. Non-copyle
 
 Getting Started
 ------
-You can download the latest official release of Cheerp for Windows, Linux and macOS a this address:
-https://leaningtech.com/cheerp/download/. Installation instructions are available [here](https://github.com/leaningtech/cheerp-meta/wiki#buildinstallation).
+You can try Cheerp without installation thanks to this [Cheerp playground](https://cheerp.cppse.nl) by [Ray Burgemeestre](https://github.com/rayburgemeestre).
 
-Alternatively, you can build Cheerp from source. Please follow the instructions available [here](https://github.com/leaningtech/cheerp-meta/wiki#buildinstallation).
+You can download the latest official release of Cheerp for Windows, Linux and macOS a this address:
+https://leaningtech.com/cheerp/download/. Installation instructions are available [here](https://github.com/leaningtech/cheerp-meta/wiki#buildinstallation).  Alternatively, you can build Cheerp from source. Please follow the instructions available [here](https://github.com/leaningtech/cheerp-meta/wiki#buildinstallation).
 
 To get started, you can have a look at our simple tutorial to build your first JavaScript [Hello World](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-Tutorial), or your first WebAssembly [program](https://github.com/leaningtech/cheerp-meta/wiki/WebAssembly-output-(wasm-or-wast-mode)).
 
