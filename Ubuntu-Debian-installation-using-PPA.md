@@ -2,6 +2,10 @@ Pre-built packages for Debian/Ubuntu are provided in our PPA
 
 https://launchpad.net/~leaningtech-dev/+archive/ubuntu/cheerp-ppa
 
+For other Linux distributions, please build from source
+
+https://github.com/leaningtech/cheerp-meta/wiki/Linux-build-instructions
+
 ## Adding the repository
 To add it to your system you have two options:
 
