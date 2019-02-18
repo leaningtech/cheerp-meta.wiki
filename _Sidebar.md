@@ -9,6 +9,7 @@
   * Interfacing with the browser
       * [JavaScript interoperability](./JavaScript-interoperability)
       * [Interoperability with web frameworks (Vue, Reactor, Angular)](./Interoperability-with-web-frameworks-(Vue,-Reactor,-Angular))
+      * [CommonJS Modules](./CommonJS-Modules)
       * [WebAssembly output (wasm or wast mode)](./WebAssembly-output-(wasm-or-wast-mode))
   * Deep dives
       * [Cheerp memory model](./Cheerp-memory-model)
