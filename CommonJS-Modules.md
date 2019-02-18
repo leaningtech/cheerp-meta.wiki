@@ -2,7 +2,7 @@ Cheerp supports the CommonJS standard for JavaScript modules via the `-cheerp-ma
 With this option an `exports` object will be automatically populated with all the exported functions.
 This allows JavaScript code from other files to use `require()` and import them.
 
-The actual object returned by `require()` is a `Promise`, since the code produced by Cheerp may contain WebAssembly (which is loaded and compiled exclusively asynchronously).
+The actual object returned by `require()` is a `Promise`, since the code produced by Cheerp may contain WebAssembly (which is only loaded and compiled asynchronously).
 
 For example, suppose that you have a project in which you need to sort a big array, and you want to replace the slow `Array.sort()` with a faster version. Instead of writing your own sorting function, you can use `std::sort()` from the C++ STL:
 
@@ -30,4 +30,4 @@ cheerplib.then(cl => {
 });
 ```
 
-This option is useful to those who wish to use code compiled with Cheerp from Node.js, but it also allows Cheerp code to be used with JavaScript bundlers such as **Webpack**.
+This option is useful to those who wish to use code compiled with Cheerp from Node.js, but it also allows Cheerp code to be used with JavaScript bundlers such as [Webpack](https://webpack.js.org/).
