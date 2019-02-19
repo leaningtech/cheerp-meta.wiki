@@ -22,7 +22,7 @@
       * [GLES support (webGLES)](./GLES-support-(webGLES))
   * Additional tools
       * [In browser debugging with Source Maps](./In-browser-debugging-with-Source-Maps)
-      * [Memory profiler for WebAssembly mode](./Memory-profiler-for-WebAssembly-mode)
+      * [Memory profiler for WebAssembly mode](./Cheerp-memory-profiler-for-WebAssembly)
       * [File System emulation](./Filesystem-emulation)
       * [Autoconf (configure) support](./Autoconf-(configure)-support)
   * Cheerp internals
