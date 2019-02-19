@@ -8,7 +8,7 @@ More aggressive methods that are commonly employed are constant propagation, dea
 
 Starting from Cheerp 1.2, our compiler includes the _PreExecuter_, an approach to further reducing the JavaScript output size that relies on a compile-time execution of portions of the code, and their substitution with constant values. Applying the PreExecuter leads to a significant reduction in the output size, particularly for small programs. Moreover, it also reduces the time-to-main, since global memory is directly initialized with the saved values instead of computed at runtime.
 
-The PreExecuter is currently an experimental feature of Cheerp, and needs to be activated with the `--cheerp-preexecute` command line flag. We currently use by default the PreExecuter on all the standard libraries shipped with Cheerp.
+The PreExecuter is an optional feature of Cheerp, and needs to be activated with the `--cheerp-preexecute` command line flag. We currently use by default the PreExecuter on all the standard libraries shipped with Cheerp.
 
 ## Dead code elimination is not sufficient
 
@@ -20,11 +20,6 @@ When global dead code elimination is applied, Cheerp compiles a simple hello wor
 
 Although constructors cannot be eliminated (since that would change the semantics of the program), they can be evaluated at compile time. The constructors of libstdc++ do not depend on any run time input (e.g. environment variables or command line flags), which allows the compiler to compute the initialized values of the constructors at compile time. The initialized values are then stored in memory and loaded at run time.
 
-## Evaluating 32-bit code in a 64-bit host OS
-
-When Cheerp compiles C++ code to JavaScript, it uses a 32-bit platform data layout. Given the 32-bit data layout in use, evaluation of the constructors is not trivial on 64-bit operating systems. Think of reading and writing data to memory, where the bit width is important to determine how much data has to be read or written. To simplify the development initially, a 32-bit chroot was used to emulate a 32-bit environment.
-
-Once the LLVM interpreter was correctly executing the LLVM intermediate representation of the constructors in 32-bit, it was time to port the code to a 64-bit architecture. Since pointers are represented with 32-bit in a 32-bit data layout, malloc() cannot be used to allocate memory because only 32 bits of a 64-bit pointer can be stored. Luckily, mmap() has a flag called MAP_32BIT that causes mmap() to return memory that’s located in in the lower 32-bit address space.
 
 # Effects of the PreExecuter - Benchmarks
 
@@ -73,6 +68,9 @@ The simple vector program also compiles to a large JavaScript output (665 KB). P
 
 # Limitations
 
-At the moment, the PreExecuter does only evaluate constructors from the standard C++ library. The PreExecuter could be enabled to optimize other code portions as well in the future.
+A global constructor can be pre-executed a compile time only if it meets certain criteria:
 
-As of Cheerp 1.2, the PreExecuter is currently only available for Linux, because mmap() with the MAP_32BIT flag is used for allocating 32-bit addresses in a 64-bit architecture. However, the standard libraries that are shipped with Cheerp for Windows and MacOSX are already pre-executed, thus guaranteeing the same advantages to users.
+- All the code in the constructor needs to be **type safe** and representable with the [Cheerp Memory Model](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-memory-model). This is automatically true for all the code that compiles in `genericjs` mode, but not necessarily for code compiled to `asmjs` or `wasm`.
+
+- The constructor cannot call code defined in the `client` namespace, or use the `__asm__` keyword.
+
