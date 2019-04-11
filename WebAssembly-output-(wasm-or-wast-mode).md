@@ -21,7 +21,8 @@ The loader JS file will by default load the WASM module using the same name spec
 For debugging purposes, human-readable WebAssembly output can be generated using `-cheerp-mode=wast`.
 
 # Avoid Wasm traps
-The wasm standard mandates that certain undefined operations should trap and stop the execution of the program (possibly notifying back what happened wrongly). This could serves as run-time checker (es out-of-bound memory accesses lead to a trap) but it's also could lead to some false positives, for example converting int to double may lead to a trap being raised. If you want to avoid the trap mechanism, passing -cheerp-avoid-wasm-traps do as the name suggests, and generates a non-trapping wasm program.
+The Wasm standard mandates that certain undefined operations should trap and stop the execution of the program (possibly notifying back what happened wrongly). This could serves as run-time checker (es out-of-bound memory accesses lead to a trap) but it's also could lead to some false positives being raised. An example: converting between int and double may lead to a trap being raised, while in C++ it has a well defined (at a cost of possible loss of precision) meaning.
+If you want to avoid the trap mechanism, passing `-cheerp-avoid-wasm-traps` do as the name suggests, and generates non-trapping Wasm code.
 
 # WebAssembly heap size
 
