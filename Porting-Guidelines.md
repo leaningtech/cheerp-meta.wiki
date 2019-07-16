@@ -33,7 +33,7 @@ C library functions such as ```qsort```/```bsearch``` are not supported with Che
 
 ### Internal pointer ordering
 
-When compiling in ```genericjs`` mode (i.e. not in ```asmjs/wasm```) Cheerp will aggressively re-order members inside every ```struct/class``` to optimize the amount of memory consumed by the corresponding JS object. This means that the ordering between pointer to members is undefined. As an example consider the following code:
+When compiling in ```genericjs``` mode (i.e. not in ```asmjs/wasm```) Cheerp will aggressively re-order members inside every ```struct/class``` to optimize the amount of memory consumed by the corresponding JS object. This means that the ordering between pointer to members is undefined. As an example consider the following code:
 
 ```c++
 struct S
