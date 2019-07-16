@@ -31,6 +31,31 @@ A recommended workaround is to disable custom allocators and directly call ```(s
 
 C library functions such as ```qsort```/```bsearch``` are not supported with Cheerp (in ```genericjs``` mode) as they required a byte-addressable architecture. A workaround that can be used is to compile the C file as a C++ file and use C++ function equivalents, such as ```std::sort``` or ```std::binary_search``` from the C++ library. Similarily, ```memcmp``` is also not supported in ```genericjs``` mode, but can be replaced with ```cheerp::memcmp``` or ```CHEERP_MEMCMP``` from the ```cheerp/memory.h``` header.
 
+### Internal pointer ordering
+
+When compiling in ```genericjs`` mode (i.e. not in ```asmjs/wasm```) Cheerp will aggressively re-order members inside every ```struct/class``` to optimize the amount of memory consumed by the corresponding JS object. This means that the ordering between pointer to members is undefined. As an example consider the following code:
+
+```c++
+struct S
+{
+    char c1;
+    char c2; 
+};
+...
+S s;
+assert((&s.c1) < (&s.c2));
+```
+
+On a native target (and when using Cheerp to compile ```asmjs/wasm``` code) the assertion above will always be valid. When compiling in ```genericjs``` mode the result is undefined (i.e. the assertion may trigger). This limitation is most usually not a problem. In case you need to maintain the ordering of members (for example, you need to memcpy the struct from a serialized buffer), you should use the ```[[cheerp::bytelayout]]``` attribute. With this attribute Cheerp will use a different representation which provide the normal ordering between members.
+
+```c++
+struct [[cheerp::bytelayout]] S
+{
+    char c1;
+    char c2; 
+};
+```
+
 ### Exceptions
 
 Exceptions are not supported when using Cheerp. Because the use of exception handling in JavaScript leads to highly unoptimized code, we have decided not to support exceptions at the moment.
