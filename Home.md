@@ -40,13 +40,13 @@ Getting Started
 + [Hello, World!](https://github.com/leaningtech/cheerp-meta/wiki/Home#cheerp-a-c-c-compiler-for-web-applications_getting-started_hello-world "Hello, World!")
 + [Tutorials](https://github.com/leaningtech/cheerp-meta/wiki/Home#cheerp-a-c-c-compiler-for-web-applications_getting-started_tutorials "Tutorials")
 
-###Install
+### Install
 Precompiled packages are available for [Ubuntu/Debian](https://github.com/leaningtech/cheerp-meta/wiki/Ubuntu-Debian-installation-using-PPA "Ubuntu/Debian apt packages"), [Windows](https://github.com/leaningtech/cheerp-meta/wiki/Windows-and-macOS-installation#windows "Windows binaries") or [macOS](https://github.com/leaningtech/cheerp-meta/wiki/Windows-and-macOS-installation#macos "macOS binaries").
 
 Otherwise [build instructions](https://github.com/leaningtech/cheerp-meta/wiki/Linux-build-instructions "Linux build instruction") to build directly from sources.
 
-###Cheerp basics
-######Cheerp is command line compatible with clang++/g++ compilers (to be invoked by developers or build tools)
+### Cheerp basics
+###### Cheerp is command line compatible with clang++/g++ compilers (to be invoked by developers or build tools)
 
 Linux/macOS: `/opt/cheerp/bin/clang++ file.cpp -O3 -o target.js`
 
@@ -54,11 +54,11 @@ Windows: `C:\cheerp\bin\clang++ file.cpp -O3 -o target.js`
 
 Most arguments are exactly the same, while [cheerp specific options](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-specific-clang-options) are prefixed by `cheerp`.
 
-######Cheerp compiles from C/C++ sources to a mix of Javascript, WebAssembly and ams.js
+###### Cheerp compiles from C/C++ sources to a mix of Javascript, WebAssembly and ams.js
 
-######The generated files requires no postprocessing and can be put to use directly in a web page or called by any Javascript engine.
+###### The generated files requires no postprocessing and can be put to use directly in a web page or called by any Javascript engine.
 
-###Ready?
+### Ready?
 The tutorials assumes a Linux environment and requires very basic usage of a command line. Feel free to check the longer version here: [Ready? Longer version](https://github.com/leaningtech/cheerp-meta/wiki/Ready-longer-version).
 
 Cheerp in itself has no dependencies, but the recommended workflow and the tutorials make use of:
@@ -73,7 +73,7 @@ Cheerp in itself has no dependencies, but the recommended workflow and the tutor
 
 Please go to [Ready? Longer version] and come back here in a few minutes when everything is set.
 
-###Hello, World!
+### Hello, World!
 You are now ready for compiling your first Web application using Cheerp.
 Move to a folder of your choice and save the following C++ program as ```hello.cpp```.
 
@@ -120,7 +120,7 @@ and from the same folder launch open it (with ```http-server -o``` and selecting
 
 This is what the result should look like: [hello.html](https://githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/hello/hello.html)
 
-###Tutorials
+### Tutorials
 Now that you completed the tutorial 0, we advise to going through the others to aquire some important knoledge:
 + [your first WebAssembly program](https://github.com/leaningtech/cheerp-meta/wiki/WebAssembly-output-(wasm-or-wast-mode))
 + [a game of Pong in WebAssembly](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-Tutorial:-Mixed-mode-C---to-WebAssembly-and-JavaScript).
