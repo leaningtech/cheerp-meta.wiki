@@ -111,13 +111,9 @@ You can also save this HTML file as ```hello.html```
   </body>
 </html>
 ```
-and from the same folder launch it with
-```
-http-server -o
-```
-+ selecting "hello.html" from the drop down list.
+and from the same folder launch it with ```http-server``` and selecting "hello.html" from the list of files.
 
-This is what the result should look like: [hello.html](https://github.com/leaningtech/cheerp-meta/wiki/example0/hello.html)
+This is what the result should look like: [hello.html](https://github.com/leaningtech/cheerp-meta/wiki/tutorials/hello/hello.html)
 
 ###Tutorials
 We recomend to start by following the tutorial examples (ideally compiling and running them locally) and then moving to the "Porting Guidelines". This wiki has plenty of informations should you be looking for more in-depth informations or if you are stuck. wiki or reach us on Gitter.
