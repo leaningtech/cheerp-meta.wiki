@@ -34,6 +34,12 @@ Cheerp is open-source software and is free to use for GPLv2 projects. Non-copyle
 
 Getting Started
 ------
++ [Install](https://github.com/leaningtech/cheerp-meta/wiki/Home#cheerp-a-c-c-compiler-for-web-applications_getting-started_install "Install")
++ [Cheerp basics](https://github.com/leaningtech/cheerp-meta/wiki/Home#cheerp-a-c-c-compiler-for-web-applications_getting-started_cheerp-basics "Cheerp basics")
++ [Ready?](https://github.com/leaningtech/cheerp-meta/wiki/Home#cheerp-a-c-c-compiler-for-web-applications_getting-started_ready "Ready?")
++ [Hello, World!](https://github.com/leaningtech/cheerp-meta/wiki/Home#cheerp-a-c-c-compiler-for-web-applications_getting-started_hello-world "Hello, World!")
++ [Tutorials](https://github.com/leaningtech/cheerp-meta/wiki/Home#cheerp-a-c-c-compiler-for-web-applications_getting-started_tutorials "Tutorials")
+
 ###Install
 Precompiled packages are available for [Ubuntu/Debian](https://github.com/leaningtech/cheerp-meta/wiki/Ubuntu-Debian-installation-using-PPA "Ubuntu/Debian apt packages"), [Windows](https://github.com/leaningtech/cheerp-meta/wiki/Windows-and-macOS-installation#windows "Windows binaries") or [macOS](https://github.com/leaningtech/cheerp-meta/wiki/Windows-and-macOS-installation#macos "macOS binaries").
 
