@@ -10,7 +10,7 @@ Cheerp is an open-source, commercial C/C++ compiler for Web applications. It all
 
 Download latest version: [![Latest version](https://img.shields.io/badge/cheerp-2.0-brightgreen.svg)](https://leaningtech.com/cheerp/download/)  [![Latest version changelog](https://img.shields.io/badge/cheerp2.0-changelog-brightgreen.svg)](https://github.com/leaningtech/cheerp-meta/wiki/Changelog)
 
-Main project link: https://leaningtech.com/cheerp/
+ain project link: https://leaningtech.com/cheerp/
 
 This repository is the main reference for documentation, issue tracking, and release notes.
 
@@ -33,10 +33,101 @@ Cheerp is open-source software and is free to use for GPLv2 projects. Non-copyle
 
 Getting Started
 ------
-You can try Cheerp without installation thanks to this [Cheerp playground](https://cheerp.cppse.nl) by [Ray Burgemeestre](https://github.com/rayburgemeestre).
+###Install
+Precompiled packages are available for [Ubuntu/Debian](https://github.com/leaningtech/cheerp-meta/wiki/Ubuntu-Debian-installation-using-PPA "Ubuntu/Debian apt packages"), [Windows](https://github.com/leaningtech/cheerp-meta/wiki/Windows-and-macOS-installation#windows "Windows binaries") or [macOS](https://github.com/leaningtech/cheerp-meta/wiki/Windows-and-macOS-installation#macos "macOS binaries").
 
-You can download the latest official release of Cheerp for Windows, Linux and macOS a this address:
-https://leaningtech.com/cheerp/download/. Installation instructions are available [here](https://github.com/leaningtech/cheerp-meta/wiki#buildinstallation).  Alternatively, you can build Cheerp from source. Please follow the instructions available [here](https://github.com/leaningtech/cheerp-meta/wiki#buildinstallation).
+Otherwise [build directly from sources](https://github.com/leaningtech/cheerp-meta/wiki/Linux-build-instructions "Linux build instruction").
+
+###Cheerp basics
++ Cheerp is command line compatible with clang++/g++ compilers (to be invoked by developers or build tools)
+
+Linux/macOS: `/opt/cheerp/bin/clang++ file.cpp -O3 -o target.js`
+
+Windows: `C:\cheerp\bin\clang++ file.cpp -O3 -o target.js`
+
+Most arguments are exaclty the same, while [cheerp specific options](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-specific-clang-options) are prefixed by -cheerp.
+
++ Cheerp compiles from C/C++ sources to a mix of Javascript, WebAssembly and ams.js
+
+[![ping](as "ping")]("https://github.com/leaningtech/cheerp-meta/wiki/Diagram_browser.png" "ping")
+
++ The generated files requires no postprocessing and can be put to use directly in a web page or called by any Javascript engine.
+
+###Ready?
+The tutorials assumes a Linux enviroment and requires very basic usage of a command line. Feel free to check the longer version here: [Ready? Longer version].
+
+Cheerp in itselves has no dependencies, but the reccomended workflow and the tutorials make use of:
++ a Javascript engine
++ an Http server
++ a browser
+
+0. open the Terminal of your choice
+1. `opt/cheerp/bin/clang++ --version` (`C:\cheerp\bin\clang++ --version` on Windows systems)
+2. `nodejs --version`
+3. `http-server -o`
+
+Please go to [Ready? Longer version] if you have any kind of doubt and come back here in a few minutes when everything is set.
+
+###Hello, World!
+You are now ready to compile your first Web application using Cheerp.
+Move to a folder of your choice and save the following C++ program as ```hello.cpp```.
+
+```c++
+// The cheerp/clientlib.h header contains declarations for the browser APIs
+#include <cheerp/clientlib.h>
+
+// webMain is the entry point for web applications written in Cheerp
+void webMain()
+{
+        client::console.log("Hello, World Wide Web!");
+}
+```
+
+You can then compile this program using the following command line:
+
+```
+/opt/cheerp/bin/clang++ -target cheerp hello.cpp -o hello.js
+```
+
+Great, you have compiled your first program with Cheerp. You can now run the generated JavaScript directly with
+```
+nodejs hello.js
+```
+
+You can also save this HTML file as ```hello.html```
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cheerp example 0: hello</title>
+    <script defer src="hello.js"></script>
+  </head>
+  <body>
+  <h1 id="pagetitle">Open the console log
+	(Ctrl + Shift + J or Ctrl + Option + J)
+	to read the output</h1>
+  </body>
+</html>
+```
+and from the same folder launch it with
+```
+http-server -o
+```
++ selecting "hello.html" from the drop down list.
+
+This is what the result should look like: [hello.html](https://github.com/leaningtech/cheerp-meta/wiki/example0/hello.html)
+
+###Tutorials
+We recomend to start by following the tutorial examples (ideally compiling and running them locally) and then moving to the "Porting Guidelines". This wiki has plenty of informations should you be looking for more in-depth informations or if you are stuck. wiki or reach us on Gitter.
+
+
+
+
+
+
+You can try Cheerp without installation thanks to this [Cheerp playground](https://cheerp.cppse.nl) by [Ray Burgemeestre](https://github.com/rayburgemeestre).
 
 To get started, you can have a look at our simple tutorial to build your first JavaScript [Hello World](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-Tutorial), or your first WebAssembly [program](https://github.com/leaningtech/cheerp-meta/wiki/WebAssembly-output-(wasm-or-wast-mode)).
 
