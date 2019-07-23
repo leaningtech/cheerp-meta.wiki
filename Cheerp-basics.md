@@ -49,17 +49,53 @@ cmake -DCMAKE_TOOLCHAIN_FILE=/opt/cheerp/share/cmake/Modules/CheerpToolchain.cma
 
 Please note that, currently, only building static libraries is supported.
 
+## The ```webMain``` entry point
+
+The ```main``` function is the traditional
+entry point of a C++ program. It also contains the whole program, which terminates after the ```main``` function returns. On a Cheerp application, the ```webMain``` function plays the role of the entry point in a very different manner.  ```webMain``` initializes the program, sets up event handlers and returns control to the browser as soon as possible. After returning, the browser notifies the events you registered handlers for.
+
+When ```webMain``` is absent, ```main``` defaults to it, and in some cases the behaviour may be the same, but what happens for example here?
+```c++
+#include <iostream>
+
+class C
+{
+public:
+        C()
+        {
+                std::cout << "Constructor\n";
+        }
+        ~C()
+        {
+                std::cout << " and Destructor\n";
+        }
+};
+
+C global;
+
+int main()
+{
+        return 0;
+}
+```
+
+Try to compile it with a C++ to x86 compiler, and the result should be `Constructor\n and Destructor\n` while the Cheerp version's output will be only `Constructor\n`. Basically global objects survives the call to the main, that is meant for performing initializations/setting up event listeners.
+
+## What is `client::console.log()`?
+
+```client``` is a C++ namespace that contains all browser APIs declared in cheerp/clientlib.h. The ```console``` object represent the console object of the browser. In the example, the ```console.log()``` function is invoked with a C string literal argument that will be implicitly converted to a JavaScript String.
+
+The header ```cheerp/clientlib.h``` contains declarations for the browser APIs. All functions are only declared so that the Cheerp C++ compiler can use them, but they are simply forwarded (with no additional overhead) to the browser at runtime. No implementation of these functions is provided by Cheerp, so that all browser APIs have the semantics provided by the browser you are currently using.
+
 ## Accessing Web/HTML5/DOM/Browser APIs
 
-Global variables and types that are provided by the browser
-environment are accessible through the 'client' namespace
+Global variables and types that are provided by the browser environment are accessible through the 'client' namespace
 
 ```c++
 client::document.addEventListener(...)
 ```
 
-Of course, being a regular C++ namespace you can reduce
-code verbosity by
+Of course, being a regular C++ namespace you can reduce code verbosity by
 
 ```c++
 using namespace client;
@@ -73,17 +109,13 @@ The relevant headers that defines client interfaces are
 #include <cheerp/webgl.h> //WebGL interface
 ```
 
-By convention the method that will be called first on the
-client side should have the following signature
+By convention the method that will be called first on the client side should have the following signature
 
 ```c++
 void webMain()
 ```
 
-NOTE: As usual in JavaScript programming the script will be
-loaded before the DOM is completely loaded, and so webMain will
-be called on an incomplete document, to execute a callback after
-loading is complete you can do this
+NOTE: As usual in JavaScript programming the script will be loaded before the DOM is completely loaded, and so webMain will be called on an incomplete document, to execute a callback after loading is complete you can do this
 
 ```c++
 void loadCallback()

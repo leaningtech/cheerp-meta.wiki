@@ -92,9 +92,11 @@ and from the same folder launch open it (with ```http-server -o``` and selecting
 
 This is what the result should look like: [hello.html](https://githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/hello/hello.html)
 
-Why `webMain()` instead of `main()`?
-Why `console.log()` instead of `std::cout<<` or `printf`?
-It would have compiled anyhow (try it yourself), but read the Tutorials for discover the differences.
+[Why `webMain()` instead of `main()`?](Cheerp-basics#the-webmain-entry-point)
+
+[What is `console.log()`?](Cheerp-basics#what-is-clientconsolelog)
+
+It would have compiled also with `std::cout<< `, `printf()` or `int main()` (try it yourself), but we wanted to show first what zero-overhead access to the browser looks like.
 
 Tutorials
 -------
