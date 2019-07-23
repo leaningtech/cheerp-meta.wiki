@@ -1,6 +1,6 @@
   * [Home](./Home)
   * [Getting started](./Getting-Started)
-      * [Cheerp Tutorial - JavaScript](./Cheerp-Tutorial)
+      * [Cheerp Tutorial - JavaScript](./Cheerp-Tutorial-DOM-Manipulation)
       * [Cheerp Tutorial - WebAssembly](./Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
       * [Browser side programming guide](./Browser-side-programming-guide)
       * [Using WebWorkers with Cheerp](./Using-WebWorkers-with-Cheerp)

@@ -8,9 +8,11 @@ The following example shows how to write a simple Web application that uses the 
 void webMain()
 {
     // client::document represent the Javascript document object
-    client::Element* titleElement=client::document.getElementById("pagetitle");
+    client::Element* titleElement = \ 
+                client::document.getElementById("pagetitle");
     // Wide strings can also be implicitly converted to JavaScript Strings
-    titleElement->set_textContent(L"Exciting dynamic title, with non-Latin letters ΩЯÅ");
+    titleElement->set_textContent(L"Exciting dynamic title,\
+                 with non-Latin letters ΩЯÅ");
 }
 ```
 Save it as `dom1.cpp` and compile it (how? `/opt/cheerp/bin/clang++ -target cheerp dom1.cpp -o dom1.js`)
