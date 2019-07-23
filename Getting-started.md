@@ -89,7 +89,7 @@ You can also save this HTML file as ```hello.html```
   </body>
 </html>
 ```
-and from the same folder launch open it (with ```http-server -o``` and selecting "hello.html" from the list of files).
+and from the same folder ```firefox hello.html``` (or equivalent).
 
 This is what the result should look like: [hello.html](https://githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/hello/hello.html)
 

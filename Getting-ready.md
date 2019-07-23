@@ -36,8 +36,10 @@ Other http servers will also work, just change http-server to invoke your prefer
 [Firefox](https://www.mozilla.org/en-US/firefox/) or any browser from the [Chrome](https://www.google.com/chrome/)-[family](https://www.chromium.org/) offer good support of the JavaScript and Wasm standards and great development tools (to inspect the code, trace memory usage or debugging bugs). They shine in different things, and are available in any environment.
 But any web-browser that comes with your system will do.
 
+Knowing how to launch it from command line could be useful, for example ```firefox file.html``` opens `file.html` in a new tab.
+
 ## Optional: a C++ command line compiler
-This is not strictly needed but it could be cool to compare Cheerp compilation results with the original C++ compilation.
+This is not strictly needed but it could be cool to compare Cheerp compilation results with the original C++ compilations and experiment a bit.
 
 ## Done
 Great, everything is set, now back to the [Tutorials](https://github.com/leaningtech/cheerp-meta/wiki#tutorials)?
