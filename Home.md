@@ -4,11 +4,11 @@
 
 [![Gitter chat](https://badges.gitter.im/leaningtech/cheerp.svg)](https://gitter.im/leaningtech/cheerp)
 [![GitHub Issues](https://img.shields.io/github/issues/leaningtech/cheerp-meta.svg)](https://github.com/leaningtech/cheerp-meta/issues)
-[![Latest version](https://img.shields.io/badge/cheerp-2.0-brightgreen.svg)](https://leaningtech.com/cheerp/download/)  [![Latest version changelog](https://img.shields.io/badge/cheerp2.0-changelog-brightgreen.svg)](https://github.com/leaningtech/cheerp-meta/wiki/Changelog)
+[![Latest version](https://img.shields.io/badge/cheerp-2.0-brightgreen.svg)](https://leaningtech.com/cheerp/download/)  [![Latest version changelog](https://img.shields.io/badge/cheerp2.0-changelog-brightgreen.svg)](Changelog)
 
 Cheerp is an open-source, commercial C/C++ compiler for Web applications. It allows to compile virtually any C/C++ code (up to C++14) to WebAssembly, JavaScript, asm.js or a combination thereof.
 
-Download latest version: [![Latest version](https://img.shields.io/badge/cheerp-2.0-brightgreen.svg)](https://leaningtech.com/cheerp/download/)  [![Latest version changelog](https://img.shields.io/badge/cheerp2.0-changelog-brightgreen.svg)](https://github.com/leaningtech/cheerp-meta/wiki/Changelog)
+Download latest version: [![Latest version](https://img.shields.io/badge/cheerp-2.0-brightgreen.svg)](https://leaningtech.com/cheerp/download/)  [![Latest version changelog](https://img.shields.io/badge/cheerp2.0-changelog-brightgreen.svg)](Changelog)
 
 Main project link: https://leaningtech.com/cheerp/
 
@@ -33,13 +33,17 @@ Cheerp enables C/C++ code to be compiled to WebAssembly, JavaScript, asm.js or a
 
 Cheerp is open-source software and is free to use for GPLv2 projects. Non-copyleft commercial licenses, commercial support and consulting packages are available from Leaning Technologies.
 
-Getting Started
+Get started
 ------
-+ [Install](https://github.com/leaningtech/cheerp-meta/wiki#install "Install")
-+ [Cheerp basics](https://github.com/leaningtech/cheerp-meta/wiki#cheerp-basics "Cheerp basics")
-+ [Ready?](https://github.com/leaningtech/cheerp-meta/wiki#ready "Ready?")
-+ [Hello, World!](https://github.com/leaningtech/cheerp-meta/wiki#hello-world "Hello, World!")
-+ [Tutorials](https://github.com/leaningtech/cheerp-meta/wiki#tutorials "Tutorials")
+
+First time user? We recommend following the [Getting started](Getting-started) page, that will guide though this steps:
++ [Install](Getting-started#install "Install")
++ [Cheerp basics](Getting-started#cheerp-basics "Cheerp basics")
++ [Ready?](Getting-started#ready "Ready?")
++ [Hello, World!](Getting-started#hello-world "Hello, World!")
++ [Tutorials](Getting-started#tutorials "Tutorials")
+
+Or look at the sidebar to find lots of useful materials
 
 Bugs and Questions
 ------

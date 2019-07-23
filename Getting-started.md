@@ -1,16 +1,17 @@
-+ [Install](https://github.com/leaningtech/cheerp-meta/wiki#install "Install")
-+ [Cheerp basics](https://github.com/leaningtech/cheerp-meta/wiki#cheerp-basics "Cheerp basics")
-+ [Ready?](https://github.com/leaningtech/cheerp-meta/wiki#ready "Ready?")
-+ [Hello, World!](https://github.com/leaningtech/cheerp-meta/wiki#hello-world "Hello, World!")
-+ [Tutorials](https://github.com/leaningtech/cheerp-meta/wiki#tutorials "Tutorials")
+The purpose of this page is setting the basis of working with Cheerp, getting to the compilation of a "Hello World" example program and pointing to further reading and recommended tutorials.
 
-![Diagram of Cheep usage](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/Diagram_browser.png "Icons from https://github.com/ubuntu/yaru/tree/master/icons, Creative Commons BY-SA 4.0")
+This is the table of contents:
++ [Install](Getting-started#install "Install")
++ [Cheerp basics](Getting-started#cheerp-basics "Cheerp basics")
++ [Ready?](Getting-started#ready "Ready?")
++ [Hello, World!](Getting-started#hello-world "Hello, World!")
++ [Tutorials](Getting-started#tutorials "Tutorials")
 
 Install
 -----
-Precompiled packages are available for [Ubuntu/Debian](https://github.com/leaningtech/cheerp-meta/wiki/Ubuntu-Debian-installation-using-PPA "Ubuntu/Debian apt packages"), [Windows](https://github.com/leaningtech/cheerp-meta/wiki/Windows-and-macOS-installation#windows "Windows binaries") or [macOS](https://github.com/leaningtech/cheerp-meta/wiki/Windows-and-macOS-installation#macos "macOS binaries").
+Precompiled packages are available for [Ubuntu/Debian](Ubuntu-Debian-installation-using-PPA "Ubuntu/Debian apt packages"), [Windows](Windows-and-macOS-installation#windows "Windows binaries") or [macOS](Windows-and-macOS-installation#macos "macOS binaries").
 
-Otherwise go to the [build instructions](https://github.com/leaningtech/cheerp-meta/wiki/Linux-build-instructions "Linux build instruction") to build directly from sources.
+Otherwise go to the [build instructions](Linux-build-instructions "Linux build instruction") to build directly from sources.
 
 ### Cheerp basics
 + Cheerp is command line compatible with clang++/g++ compilers (to be invoked by developers or build tools)
@@ -19,7 +20,7 @@ Linux/macOS: `/opt/cheerp/bin/clang++ file.cpp -O3 -o target.js`
 
 Windows: `C:\cheerp\bin\clang++ file.cpp -O3 -o target.js`
 
-Most arguments are exactly the same, while [cheerp specific options](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-specific-clang-options) are prefixed by `cheerp`.
+Most arguments are exactly the same, while [cheerp specific options](Cheerp-specific-clang-options) are prefixed by `cheerp`.
 
 + Cheerp compiles from C/C++ sources to a mix of JavaScript, WebAssembly and ams.js
 
@@ -33,7 +34,7 @@ Cheerp in itself has no dependencies, but the recommended workflow and the tutor
 + a browser
 
 The tutorials require very basic usage of a command line and use Unix notations, but it should be easy to translate to other environments.
-You could check [Getting ready](https://github.com/leaningtech/cheerp-meta/wiki/Getting-ready) and come back here in a few minutes when everything is set.
+You could check [Getting ready](Getting-ready) and come back here in a few minutes when everything is set.
 
 Now we test if everything is set:
 1. open the Terminal of your choice
@@ -98,13 +99,13 @@ It would have compiled anyhow (try it yourself), but read the Tutorials for disc
 Tutorials
 -------
 Now that you completed the first tutorial, we advise to going through the others to aquire some important knoledge:
-+ [your first WebAssembly program](https://github.com/leaningtech/cheerp-meta/wiki/WebAssembly-output-(wasm-or-wast-mode))
-+ [a game of Pong in WebAssembly](https://github.com/leaningtech/cheerp-meta/wiki/Cheerp-Tutorial:-Mixed-mode-C---to-WebAssembly-and-JavaScript).
++ [your first WebAssembly program](WebAssembly-output-(wasm-or-wast-mode))
++ [a game of Pong in WebAssembly](Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript).
 
-We recommend also reading the [porting guidelines](https://github.com/leaningtech/cheerp-meta/wiki/Porting-guidelines), but there is plenty of interesting materials in this wiki to get back when you will want/need more, some of the most important topics to check out are:
-+ [jsexport attribute](https://github.com/leaningtech/cheerp-meta/wiki/JavaScript-interoperability)
+We recommend also reading the [porting guidelines](Porting-guidelines), but there is plenty of interesting materials in this wiki to get back when you will want/need more, some of the most important topics to check out are:
++ [jsexport attribute](JavaScript-interoperability)
 + Compilation modes tradeoff [JavaScript / Wasm / asm.js](...)
-+ [Manipulating the DOM](https://github.com/leaningtech/cheerp-meta/wiki/Browser-side-programming-guide)
++ [Manipulating the DOM](Browser-side-programming-guide)
 
 You can also try Cheerp without installation thanks to this [Cheerp playground](https://cheerp.cppse.nl) by [Ray Burgemeestre](https://github.com/rayburgemeestre).
 
