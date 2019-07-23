@@ -65,7 +65,7 @@ Cheerp in itself has no dependencies, but the recommended workflow and the tutor
 + a browser
 
 The tutorials require very basic usage of a command line and use Unix notations, but it should be easy to translate to other environments.
-You could go to [Ready? Longer version] and come back here in a few minutes when everything is set.
+You could check [Getting ready](https://github.com/leaningtech/cheerp-meta/wiki/Getting-ready) and come back here in a few minutes when everything is set.
 
 Now we test if everything is set:
 1. open the Terminal of your choice
