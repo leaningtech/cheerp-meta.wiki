@@ -51,6 +51,12 @@ Please note that, currently, only building static libraries is supported.
 
 ## The ```webMain``` entry point
 
+By convention the method that will be called first on the client side should have the following signature
+
+```c++
+void webMain()
+```
+
 The ```main``` function is the traditional
 entry point of a C++ program. It also contains the whole program, which terminates after the ```main``` function returns. On a Cheerp application, the ```webMain``` function plays the role of the entry point in a very different manner.  ```webMain``` initializes the program, sets up event handlers and returns control to the browser as soon as possible. After returning, the browser notifies the events you registered handlers for.
 
@@ -79,7 +85,7 @@ int main()
 }
 ```
 
-Try to compile it with a C++ to x86 compiler, and the result should be `Constructor\n and Destructor\n` while the Cheerp version's output will be only `Constructor\n`. Basically global objects survives the call to the main, that is meant for performing initializations/setting up event listeners.
+Try to compile it with a C++ to x86 compiler, and the result should be `Constructor\n and Destructor\n` while the Cheerp version's output will be only `Constructor\n`. Basically global objects survives the call to the webMain, that is meant for performing initializations/setting up event listeners.
 
 ## What is `client::console.log()`?
 
@@ -109,13 +115,10 @@ The relevant headers that defines client interfaces are
 #include <cheerp/webgl.h> //WebGL interface
 ```
 
-By convention the method that will be called first on the client side should have the following signature
+## Waiting DOMContentLoaded
 
-```c++
-void webMain()
-```
-
-NOTE: As usual in JavaScript programming the script will be loaded before the DOM is completely loaded, and so webMain will be called on an incomplete document, to execute a callback after loading is complete you can do this
+As usual in JavaScript programming the script will be loaded before the DOM is completely loaded, and so webMain will be called on an incomplete document.
+To execute a callback after loading is complete you can do this:
 
 ```c++
 void loadCallback()
@@ -129,6 +132,7 @@ void webMain()
 }
 ```
 
+## Accessing DOM properties
 In a similar way you can bind to any other DOM event
 
 Properties of DOM objects are always accessed through setters/getters

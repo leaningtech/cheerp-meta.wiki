@@ -16,14 +16,15 @@ Otherwise go to the [build instructions](Linux-build-instructions "Linux build i
 ### Cheerp basics
 + Cheerp is command line compatible with clang++/g++ compilers (to be invoked by developers or build tools)
 
-Linux/macOS: `/opt/cheerp/bin/clang++ file.cpp -O3 -o target.js`
+Linux/macOS: `/opt/cheerp/bin/clang++ -target cheerp file.cpp -O3 -o target.js`
 
-Windows: `C:\cheerp\bin\clang++ file.cpp -O3 -o target.js`
+Windows: `C:\cheerp\bin\clang++ -target cheerp file.cpp -O3 -o target.js`
 
 Most arguments are exactly the same, while [cheerp specific options](Cheerp-specific-clang-options) are prefixed by `cheerp`.
 
 + Cheerp compiles from C/C++ sources to a mix of JavaScript, WebAssembly and ams.js
 
+The first few examples will concentrate on pure JavaScript since it's conceptually easier, moving on to Wasm and asm.js later in the tutorials.
 + The generated files requires no postprocessing and can be put to use directly in a web page or called by any JavaScript engine.
 
 Ready?

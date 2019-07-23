@@ -13,8 +13,27 @@ void webMain()
     titleElement->set_textContent(L"Exciting dynamic title, with non-Latin letters ΩЯÅ");
 }
 ```
+Save it as `dom1.cpp` and compile it (how? `/opt/cheerp/bin/clang++ -target cheerp dom1.cpp -o dom1.js`)
 
-After compiling this example and embedding it in a web page, the result will look like:
+Now embed it in a web page like:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Cheerp test</title>
+    <script defer src="dom1.js"></script>
+  </head>
+  <body>
+  <h1 id="pagetitle">Boring static text</h1>
+  </body>
+</html>
+```
+
+and open it with your favourite browser.
+
+As you can see the text should have been `Boring static text` but has been substitute by our script.
 
 ![](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/Dom1.png)
 
