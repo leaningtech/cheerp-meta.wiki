@@ -102,6 +102,7 @@ It would have compiled also with `std::cout<< `, `printf()` or `int main()` (try
 Tutorials
 -------
 Now that you completed the first tutorial, we advise to going through the others to aquire some important knoledge:
++ [Hello, Wasm!](Tutorial-Hello-Wasm)
 + [DOM manipulation](Cheerp-Tutorial-DOM-Manipulation)
 + [your first WebAssembly program](WebAssembly-output-(wasm-or-wast-mode))
 + [a game of Pong in WebAssembly](Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript).
