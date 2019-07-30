@@ -48,7 +48,7 @@ All set? Go!
 Hello, World!
 -------
 You are now ready for compiling your first Web application using Cheerp.
-Move to a folder of your choice and save the following C++ program as ```hello.cpp```.
+Move to a folder of your choice and save the following C++ program as ```hello.cpp```. ([link](tutorials/hello_world/hello.cpp))
 
 ```c++
 // The cheerp/clientlib.h header contains declarations for the browser APIs
@@ -72,7 +72,7 @@ Great, you have compiled your first program with Cheerp. You can now run the gen
 nodejs hello.js
 ```
 
-You can also save this HTML file as ```hello.html```
+You can also save this HTML file as ```hello.html``` ([link](tutorials/hello_world/hello.html)) 
 
 ```html
 <!DOCTYPE html>
@@ -91,7 +91,7 @@ You can also save this HTML file as ```hello.html```
 ```
 and from the same folder ```firefox hello.html``` (or equivalent).
 
-This is what the result should look like: [hello.html](https://githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/hello/hello.html)
+This is what the result should look like: [hello.html](tutorials/hello_world/hello.html)
 
 [Why `webMain()` instead of `main()`?](Cheerp-basics#the-webmain-entry-point)
 
