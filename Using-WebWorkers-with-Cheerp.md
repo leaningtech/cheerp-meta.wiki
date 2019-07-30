@@ -1,5 +1,3 @@
-**This documentation is experimental and pre-release. Using WebWorkers with Cheerp should be stable though.**
-
 # WebWorkers vs. PThreads
 
 PThreads is the main threading API on posix platforms, such as Linux. It makes it possible to run concurrent threads of execution that have the same view of memory (i.e. they run in the same address space).
@@ -8,7 +6,9 @@ WebWorkers are a message based concurrency API for the Web platform. A WebWorker
 
 # PThread in Cheerp?
 
-Cheerp does not support PThread APIs, as they cannot be mapped on equivalent APIs for the Web platform.
+Cheerp does not support yet PThread APIs, but it's a work in progress. Please get in touch should you want to be kept informed.
+
+JavaScript, compiled or hand-written, miss feature that allow actual threading, while the Web Assembly part of the program could benefit from multithreading. Browser support for now it's only experimental, but that will change in the near future.
 
 # WebWorkers in Cheerp!
 
@@ -19,7 +19,7 @@ Cheerp is designed to give you full access to all browser APIs, including WebWor
 You can use Cheerp to generate JavaScript running in the Worker, JavaScript in the main page that run a Worker, or both. Below you find a trivial example ported from http://www.html5rocks.com/en/tutorials/workers/basics/.
 
 ```cpp
-// cheerpworkerhost.cpp: Code to include in the HTML page
+// cheerpWorkerHost.cpp: Code to include in the HTML page
 #include <cheerp/client.h>
 #include <cheerp/clientlib.h>
 
@@ -27,7 +27,7 @@ using namespace client;
 
 void webMain()
 {
-        Worker* w = new Worker("cheerpworker.js");
+        Worker* w = new Worker("cheerpWorker.js");
         w->addEventListener("message", cheerp::Callback([](MessageEvent* e) {
                                         console.log((String*)(e->get_data())); }));
         w->postMessage("Hello World");
@@ -35,7 +35,7 @@ void webMain()
 ```
 
 ```cpp
-// cheerpworker.cpp: Code that run inside the worker
+// cheerpWorker.cpp: Code that run inside the worker
 #include <cheerp/clientlib.h>
 #include <cheerp/client.h>
 
@@ -43,13 +43,17 @@ using namespace client;
 
 void webMain()
 {
-        addEventListener("message", cheerp::Callback([](MessageEvent* e) { postMessage(e->get_data()); }));
+       addEventListener("message", cheerp::Callback([](MessageEvent* e) {
+                               postMessage(e->get_data());
+                               postMessage(e->get_data());
+                               }));
 }
 ```
 
 You can build each files using the following command line (for more information see [[Getting Started]])
 ```
-/opt/cheerp/bin/clang++ -target cheerp file.cpp -o file.js
+/opt/cheerp/bin/clang++ -target cheerp cheerpWorkerHost.cpp -o cheerpWorkerHost.js
+/opt/cheerp/bin/clang++ -target cheerp cheerpWorker.cpp -o cheerpWorker.js
 ```
 For your convenience here is the needed HTML to execute the code
 
@@ -59,9 +63,12 @@ For your convenience here is the needed HTML to execute the code
   <head>
     <meta charset="utf-8">
     <title>Cheerp test</title>
-    <script src="cheerpworkerhost.js"></script>
+    <script src="cheerpWorkerHost.js"></script>
   </head>
   <body>
   </body>
 </html>
 ```
+
+Start `http-server`, navigate to the right html, and check the console log.
+You should see a greeting echoed back **twice** through a Worker.

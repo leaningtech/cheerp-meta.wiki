@@ -32,15 +32,15 @@ Task: computing the number of primes up to N
 ### DOM Manipulation -> [link](Browser-side-programming-guide)
 Here we modify the DOM of an html file
 
-Input methods: DOM structure and text input
+Input methods: DOM structure, text input, mouse position, clicks on buttons
 
 Output methods: DOM structure and console.log()
 
 Compilation mode: genericjs
 
-Main takeway: webMain specificsa and onLoad callback pattern, possibility to listen and respond to any DOM event with cheerp::Callback
+Main takeway: webMain specifics and onLoad callback pattern, possibility to listen and respond to any DOM event with cheerp::Callback
 
-Task: counting the number of elements in the DOM and adding a few
+Task: counting the number of elements in the DOM and modifying the DOM
 
 ### Pong: mixed mode JavaScript + Wasm -> [link](Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
 Here we draw on a Canvas, on the Wasm side, while taking care of the input in the JavaScript side
@@ -54,3 +54,16 @@ Compilation mode: genericjs + Wasm
 Main takeway: event loop structure: input -> updating state -> drawing state
 
 Task: a Pong replica from scratch
+
+### Webworkers -> [link](Using-WebWorkers-with-Cheerp)
+Here we see the basics of initializating a webWorker and some message passing
+
+Input methods: -
+
+Output methods: console.log()
+
+Compilation mode: genericjs
+
+Main takeway: WebWorkers basics
+
+Task: basic message passing

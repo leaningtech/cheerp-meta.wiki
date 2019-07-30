@@ -8,7 +8,7 @@
       * [Hello, DOM!](./Browser-side-programming-guide)
       * [DOM manipulation](./Cheerp-Tutorial-DOM-Manipulation)
       * [Pong -> Js + Wasm](./Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
-      * [Using WebWorkers with Cheerp](./Using-WebWorkers-with-Cheerp)
+      * [WebWorkers](./Using-WebWorkers-with-Cheerp)
   * Interfacing with the browser
       * [JavaScript interoperability](./JavaScript-interoperability)
       * [Interoperability with web frameworks (Vue, Reactor, Angular)](./Interoperability-with-web-frameworks-(Vue,-Reactor,-Angular))
