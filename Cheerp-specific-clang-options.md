@@ -1,3 +1,7 @@
+
+
+
+
 `-cheerp-asmjs-mem-file=<file>`        Write asm.js initialized memory to `<file>`
 
 `-cheerp-asmjs-symbolic-globals`     Compile global variable addresses as js variables in the asm.js module
@@ -10,7 +14,11 @@
 
 `-cheerp-dump-bc`                    Output the final BC file
 
+`-cheerp-fix-wrong-func-casts`       Generate wrappers for functions casted to types with more arguments
+
 `-cheerp-force-typed-arrays`         Use typed arrays instead of normal arrays for list of doubles
+
+`-cheerp-global-prefix=<value>`      Prefix all global names with the given string
 
 `-cheerp-linear-heap-size=<value>`   Set wasm/asm.js heap size (in MB, default is 8)
 
@@ -20,7 +28,7 @@
 
 `-cheerp-make-module`                Create a closure around JS to avoid global namespace pollution
 
-`-cheerp-mode=<value>`               Specify which mode to use by default [genericjs/asmjs]
+`-cheerp-mode=<value>`               Specify which mode to use by default [genericjs/asmjs/wasm]
 
 `-cheerp-no-credits`                 Disable Cheerp credits in JS
 
@@ -44,6 +52,8 @@
 
 `-cheerp-pretty-code`                Generate human-readable JS
 
+`-cheerp-registerize-legacy`         Use the legacy algorithm for assigning registers
+
 `-cheerp-reserved-names=<value>`     A list of JS identifiers that should not be used by Cheerp
 
 `-cheerp-sourcemap-prefix=<prefix>`  Remove `<prefix>` from sourcemap paths
@@ -51,6 +61,8 @@
 `-cheerp-sourcemap-standalone`       Generate a standalone sourcemap by including _all_ sources in the map file
 
 `-cheerp-sourcemap=<file>`           Write sourcemap to `<file>`
+
+`-cheerp-strict-linking=<value>`     Enable link time checks for undefined symbols [warning/error]
 
 `-cheerp-wasm-file=<file>`           Assume wasm file is `<file>`
 
