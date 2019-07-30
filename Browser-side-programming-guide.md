@@ -23,7 +23,7 @@ using namespace client;
 
 ## The document object
 
-You can access the ```document``` global object directly from C++ code. In the next example we will add an event handler to run our code after the DOM is fully loaded.
+You can access the ```document``` global object directly from C++ code. In the next example we will add an event handler to run our code after the DOM is fully loaded. ([dom.cpp](tutorials/dom_access/dom.cpp))
 
 ```c++
 #include <cheerp/client.h> //Misc client side stuff
@@ -59,7 +59,7 @@ void webMain()
 Compiling with:
 ```/opt/cheerp/bin/clang++ -target cheerp dom.cpp -o dom.js```
 
-Now we need a html file:
+Now we need a [html file](tutorials/dom_access/dom.html):
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -157,7 +157,10 @@ void setupInputAndDisplay()
 
 Now placing a call to `setupInputAndDisplay()` from inside `loadCallback()` will add the two elements to the body.
 
-(feel free to modify the previous `dom.cpp` while the `dom.html` will remain the same
+(feel free to modify the previous `dom.cpp` while the `dom.html` will remain the same, [link](tutorials/dom_manipulation/dom.cpp))
+
+## Even more `cheerp::Callback`: buttons & mouse
+[buttons.cpp](tutorials/dom_buttons/buttons.cpp) is an example of various uses for the `cheerp::Callback` to generate buttons, text elements, check mouse position, etc. Compile it to JavaScript, keep using the same `dom.html` as before, click on a few buttons.
 
 # Recap
 

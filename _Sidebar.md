@@ -5,9 +5,9 @@
   * [Tutorials](./Cheerp-Tutorial)
       * [Hello, World!](./Getting-Started#hello-world)
       * [Hello, Wasm!](./Tutorial-Hello-Wasm)
+      * [Hello, DOM!](./Browser-side-programming-guide)
       * [DOM manipulation](./Cheerp-Tutorial-DOM-Manipulation)
       * [Pong -> Js + Wasm](./Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
-      * [Browser side programming guide](./Browser-side-programming-guide)
       * [Using WebWorkers with Cheerp](./Using-WebWorkers-with-Cheerp)
   * Interfacing with the browser
       * [JavaScript interoperability](./JavaScript-interoperability)
