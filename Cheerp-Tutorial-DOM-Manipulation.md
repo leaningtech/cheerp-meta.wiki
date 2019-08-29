@@ -35,7 +35,7 @@ Now embed it in a web page like:
 
 and open it with your favourite browser.
 
-As you can see the text should have been `Boring static text` but has been substitute by our script.
+As you can see the text should have been `Boring static text` but has been replaced by our script.
 
 ![](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-wiki/Dom1.png)
 
@@ -124,7 +124,7 @@ void webMain()
 
 When declaring JavsScript methods in C++ you can use the following data types:
 
-* **client::String** as const references or pointers when using them as parameters and as pointers when returning them (e.g. ```client::String* concatStrings(const String& a, cinst String& b)```)
+* **client::String** as const references or pointers when using them as parameters and as pointers when returning them (e.g. ```client::String* concatStrings(const String& a, const String& b)```)
 * **float**, **double** and integer types
 * Pointers to C++ objects, to use them you still need to pass them back to C++ code.
 * C++ lambdas and functions as callback parameters. You need to use the ```client::EventListener*``` as the parameter type. (e.g. ```void addCallback(client::EventListener* callback)```). In this case you need to use the ```cheerp::Callback``` bridge function as shown in the [example above](#callbackuse).

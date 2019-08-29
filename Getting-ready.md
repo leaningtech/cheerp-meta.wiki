@@ -22,7 +22,7 @@ Windows and macOS users can direcly download from [the official website](https:/
 Whatever the case running `nodejs --version` from the command line should confirm whether it's installed properly or not.
 
 ## An http server
-Since you have already Nodejs (right?), using Nodejs packet manager `npm` it's easy to install the properly named `http-server` package.
+Since you have already Nodejs (right?), using Nodejs packet manager `npm` it's easy to install the appropiately named `http-server` package.
 Visit [its website](https://www.npmjs.com/package/http-server), and then install it with:
 
 `npm install http-server -g`
@@ -39,7 +39,7 @@ But any web-browser that comes with your system will do.
 Knowing how to launch it from command line could be useful, for example ```firefox file.html``` opens `file.html` in a new tab.
 
 ## Optional: a C++ command line compiler
-This is not strictly needed but it could be cool to compare Cheerp compilation results with the original C++ compilations and experiment a bit.
+This is not strictly needed but it could be interesting to compare Cheerp compilation results with native compilations and experiment a bit.
 
 ## Done
-Great, everything is set, now back to the [Tutorials](https://github.com/leaningtech/cheerp-meta/wiki#tutorials)?
+Great, everything is set, now back to the [Tutorials](https://github.com/leaningtech/cheerp-meta/wiki#tutorials).

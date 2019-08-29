@@ -117,7 +117,7 @@ The relevant headers that defines client interfaces are
 
 ## Waiting DOMContentLoaded
 
-As usual in JavaScript programming the script will be loaded before the DOM is completely loaded, and so webMain will be called on an incomplete document.
+As usual in JavaScript the code will be executed before the DOM is completely loaded, and so webMain will be called on an incomplete document.
 To execute a callback after loading is complete you can do this:
 
 ```c++
@@ -147,8 +147,4 @@ Small examples are included in `/opt/cheerp/share/cheerp/examples/`
 
 ## Platform limitations
 
-On the client side (JavaScript) the only actually supported numerical types
-are 'double' and 'int'.
-'float' is supported but it actually has double precision.
-16-bit and 8-bit integers support may be inefficient.
 64-bit integers are supported using two 32-bit integers and may cause performance issues if used in critical performance paths.
