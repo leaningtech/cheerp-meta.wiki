@@ -1,7 +1,7 @@
 # Input and output
-In the [first](Getting-started#hello-world) [two](Tutorial-Hello-Wasm) tutorials we used no input methods and only printing to the console as output method.
+In the [first](Getting-started#hello-world) [two](Tutorial-Hello-Wasm) tutorials we used no input methods and only printing to the console as the output method.
 
-Now we will expore a more powerfull interface: accessing and modifying the DOM.
+Now we will expore a more powerful interface: accessing and modifying the DOM.
 
 # Accessing the DOM
 
@@ -101,13 +101,16 @@ cheerp::Callback([capturedVariable](client::Event*){ ... });
 
 For more in depth information you can take a loop at our [API documentation](http://leaningtech.com/API/namespacecheerp.html#a3dd35fdcd0dd20e953ca993dcbbd34af)
 
-The general patter follows:
-```element->addEventListener("event_kind", cheerp::Callback(callback));```
+The general usage is:
 
-cheerp::Callbacks are a very powerfull instrument:
-+they can be attached to any pair of DOM element + [`client::Event`](https://developer.mozilla.org/en-US/docs/Web/Events) to capture mouse movements, clicks, change of focus, button clicks, keyboard buttons pressed, etc.
-+Callbacks can be attached also to `requestAnimationFrame` or `setTimeout`, see expecially [Pong](Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
-+Callback could be attached to `DOMContentLoaded` or equivalent events to do initializations (for example, of other callbacks)
+```
+element->addEventListener("event_kind", cheerp::Callback(callback));
+```
+
+cheerp::Callbacks are a very powerful instrument:
+* they can be attached to any pair of DOM element + [`client::Event`](https://developer.mozilla.org/en-US/docs/Web/Events) to capture mouse movements, clicks, change of focus, button clicks, keyboard buttons pressed, etc.
+* Callbacks can be attached also to `requestAnimationFrame` or `setTimeout`, see expecially [Pong](Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
+* Callback could be attached to `DOMContentLoaded` or equivalent events to do initializations (for example, of other callbacks)
 
 ## Manipulating the DOM
 
@@ -157,13 +160,13 @@ void setupInputAndDisplay()
 
 Now placing a call to `setupInputAndDisplay()` from inside `loadCallback()` will add the two elements to the body.
 
-(feel free to modify the previous `dom.cpp` while the `dom.html` will remain the same, [link](tutorials/dom_manipulation/dom.cpp))
+(feel free to modify the previous `dom.cpp`. The `dom.html` file will remain the same, [link](tutorials/dom_manipulation/dom.cpp))
 
 ## Even more `cheerp::Callback`: buttons & mouse
 [buttons.cpp](tutorials/dom_buttons/buttons.cpp) is an example of various uses for the `cheerp::Callback` to generate buttons, text elements, check mouse position, etc. Compile it to JavaScript, keep using the same `dom.html` as before, click on a few buttons.
 
 # Recap
 
-We saw how to work with callbacks, a very general intrument that can be used to capture any kind of event we are intrested.
+We saw how to work with callbacks, a very general instrument that can be used to capture any kind of event.
 
-Feel free to experiment on your own or follow other tutorials.
+You can now start experimenting on your own or follow our other tutorials.
