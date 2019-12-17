@@ -23,5 +23,4 @@ wget https://d3415aa6bfa4.leaningtech.com/cheerp-libcxxabi-2.0_2019_12_17-1.el8.
 wget https://d3415aa6bfa4.leaningtech.com/cheerp-libs-2.0_2019_12_17-1.el8.x86_64.rpm
 
 dnf install -y *.rpm
-
 ```
