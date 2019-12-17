@@ -21,3 +21,5 @@ wget https://d3415aa6bfa4.leaningtech.com/cheerp-libs-2.0_2019_12_17-1.el8.x86_6
 
 dnf install -y *.rpm
 ```
+
+If you are new to Cheerp, go [here](./Getting-Started) for more information on how to use it
