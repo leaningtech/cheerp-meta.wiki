@@ -1,6 +1,6 @@
   * [Home](./Home)
   * [Getting started](./Getting-Started)
-  * Installation instructions: [Ubuntu/Debian](./Ubuntu-Debian-installation-using-PPA) | [RHEL8/CentOS8](./RHEL8-CentOS-8-Installation) | [Windows and macOS](./Windows-and-macOS-installation)
+  * Installation instructions: [Ubuntu/Debian](./Ubuntu-Debian-installation-using-PPA) | [RHEL8/CentOS8](.RHEL8-and-CentOS-8-installation) | [Windows and macOS](./Windows-and-macOS-installation)
   * Build instructions: [Linux](./Linux-build-instructions) | [Windows](./Windows-build-instructions)
   * [Tutorials](./Cheerp-Tutorial)
       * [Hello, World!](./Getting-Started#hello-world)
