@@ -1,4 +1,8 @@
-We provide pre-built RPMs for RHEL8 (andc CentOS 8):
+We provide pre-built RPM packages for RHEL8 (and CentOS 8).
+
+# Packages
+
+Up-to-date RPM packages for RHEL8 and CentOS 8 can be found and the following URLs. Please download all packages in one folder before proceeding with the installation.
 
 [https://d3415aa6bfa4.leaningtech.com/cheerp-llvm-clang-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-llvm-clang-2.0_2019_12_17-1.el8.x86_64.rpm)
 [https://d3415aa6bfa4.leaningtech.com/cheerp-utils-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-utils-2.0_2019_12_17-1.el8.x86_64.rpm)
@@ -7,7 +11,9 @@ We provide pre-built RPMs for RHEL8 (andc CentOS 8):
 [https://d3415aa6bfa4.leaningtech.com/cheerp-libcxxabi-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-libcxxabi-2.0_2019_12_17-1.el8.x86_64.rpm)
 [https://d3415aa6bfa4.leaningtech.com/cheerp-libs-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-libs-2.0_2019_12_17-1.el8.x86_64.rpm)
 
-In order to install Cheerp, just download all the RPMs and install them:
+# Installing Cheerp on RHEL8 and CentOS 8
+
+To install Cheerp on RHEL8 and CentOS 8, just download all the RPMs and install them:
 
 ```
 mkdir cheerp_tmp
@@ -22,4 +28,12 @@ wget https://d3415aa6bfa4.leaningtech.com/cheerp-libs-2.0_2019_12_17-1.el8.x86_6
 dnf install -y *.rpm
 ```
 
-If you are new to Cheerp, go [here](./Getting-Started) for more information on how to use it
+# Getting Started
+
+If you are new to Cheerp, go [here](./Getting-Started) for more information on how to use it.
+
+# Support
+
+For support on Cheerp RPM packages or Cheerp in general, please refer to our two main channels:
+1. [https://gitter.im/leaningtech/cheerp](Cheerp Gitter channel)
+2. [https://github.com/leaningtech/cheerp-meta/issues](Cheerp GitHub Issue Tracking)
