@@ -1,4 +1,20 @@
-Cheerp maps C++ objects to JavaScript objects. Understanding how this happens it's critical to understand the compilation process.
+Cheerp compiles at the same time to 2 diffent languages: either pure JavaScript or WebAssembly (or Wast or AsmJS). They come with 2 different memory models, JavaScript-like and WebAssembly-like. Understanding them is a key in understanding Cheerp approach, allowing to use Cheepr optimally.
+
+WebAssembly-like or Linear Memory is the simpler to understand coming from the world of C++: there is a array of bytes, and every object is stored somewhere in that array. That maps fairly easily to the standard memory model, and allows the same kind of operations:
+* accessing a random point of the array (both for writing and reading).
+* pointers(that becomes just index into the array).
+
+This model is relatively straightforward to transpile to, but has 2 main problems:
+* it do not allows to pass object to code that is not been compiled by us (think other JavaScript libraries, or the DOM, or browser resources)
+* it is very brittle when it requires significant amount of memory in a single chunck (since the browser are not optimized for this use-case)
+
+Cheerp then works also with a second memory model: native JavaScript objects.
+Cheerp maps each C++ object to JavaScript objects, allowing the created objects to be garbage collected AND to be used while interfacing with external code.
+
+Cheerp used with the standard command line options compiles whatever intefaces with the extern world (think console.log()) in JavaScript-like memory, while compiling all the rest in Linear Memory mode.
+But we allows a more optimized result: select which classes to compile in which memory model, while the others will be assigned automatically to the more reasonable choice.
+
+Here is a in-depth explanation of our unique JavaScript-like memory model.
 
 # JavaScript types used in Cheerp
 
