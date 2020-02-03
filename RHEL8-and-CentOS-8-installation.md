@@ -2,7 +2,9 @@ We provide pre-built RPM packages for RHEL8 (and CentOS 8).
 
 # Packages
 
-We provide an RPM repository for RHEL8 (and CentOS 8) with nightly builds at https://rpm.leaningtech.com/nightly. To install Cheerp just add the repo configuration file:
+We provide a repo with nightly builds at https://rpm.leaningtech.com/nightly.
+
+To install Cheerp just add the repo configuration file:
 
 ```
 cat << EOF > /etc/yum.repos.d/cheerp.repo
