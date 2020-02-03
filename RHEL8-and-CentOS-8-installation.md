@@ -2,31 +2,25 @@ We provide pre-built RPM packages for RHEL8 (and CentOS 8).
 
 # Packages
 
-Up-to-date RPM packages for RHEL8 and CentOS 8 can be found and the following URLs. Please download all packages in one folder before proceeding with the installation.
-
-[https://d3415aa6bfa4.leaningtech.com/cheerp-llvm-clang-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-llvm-clang-2.0_2019_12_17-1.el8.x86_64.rpm)
-[https://d3415aa6bfa4.leaningtech.com/cheerp-utils-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-utils-2.0_2019_12_17-1.el8.x86_64.rpm)
-[https://d3415aa6bfa4.leaningtech.com/cheerp-newlib-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-newlib-2.0_2019_12_17-1.el8.x86_64.rpm)
-[https://d3415aa6bfa4.leaningtech.com/cheerp-libcxx-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-libcxx-2.0_2019_12_17-1.el8.x86_64.rpm)
-[https://d3415aa6bfa4.leaningtech.com/cheerp-libcxxabi-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-libcxxabi-2.0_2019_12_17-1.el8.x86_64.rpm)
-[https://d3415aa6bfa4.leaningtech.com/cheerp-libs-2.0_2019_12_17-1.el8.x86_64.rpm](https://d3415aa6bfa4.leaningtech.com/cheerp-libs-2.0_2019_12_17-1.el8.x86_64.rpm)
-
-# Installing Cheerp on RHEL8 and CentOS 8
-
-To install Cheerp on RHEL8 and CentOS 8, just download all the RPMs and install them:
+We provide an RPM repository for RHEL8 (and CentOS 8) with nightly builds at https://rpm.leaningtech.com/nightly. To install Cheerp just add the repo configuration file:
 
 ```
-mkdir cheerp_tmp
-cd cheerp_tmp
-wget https://d3415aa6bfa4.leaningtech.com/cheerp-llvm-clang-2.0_2019_12_17-1.el8.x86_64.rpm
-wget https://d3415aa6bfa4.leaningtech.com/cheerp-utils-2.0_2019_12_17-1.el8.x86_64.rpm
-wget https://d3415aa6bfa4.leaningtech.com/cheerp-newlib-2.0_2019_12_17-1.el8.x86_64.rpm
-wget https://d3415aa6bfa4.leaningtech.com/cheerp-libcxx-2.0_2019_12_17-1.el8.x86_64.rpm
-wget https://d3415aa6bfa4.leaningtech.com/cheerp-libcxxabi-2.0_2019_12_17-1.el8.x86_64.rpm
-wget https://d3415aa6bfa4.leaningtech.com/cheerp-libs-2.0_2019_12_17-1.el8.x86_64.rpm
-
-dnf install -y *.rpm
+cat << EOF > /etc/yum.repos.d/cheerp.repo
+[Cheerp-Nightly]
+name=Cheerp Nightly
+gpgcheck=1
+gpgkey=https://rpm.leaningtech.com/RPM-GPG-KEY-leaningtech
+enabled=1
+baseurl=https://rpm.leaningtech.com/nightly
+EOF
 ```
+
+And install the `cheerp-core` package:
+
+```
+yum install cheerp-core
+```
+A stable release repo will be provided soon, starting with Cheerp 2.1
 
 # Getting Started
 
