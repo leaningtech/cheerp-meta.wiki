@@ -1,7 +1,7 @@
 This tutorial will guide you through the steps to create a simple game of pong in C++, and compile it to a combination of WebAssembly (game logic) and JavaScript (game graphics) with Cheerp 2.0.
 
 # Hello World
-Source code: [pong.cpp](tutorials/tutorial_1/pong1/pong.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong1/pong.html).
+Source code: [pong.cpp](tutorials/tutorial_1/pong1/pong.cpp). Link to the example: [link](https://oldsite.leaningtech.com/cheerp/examples/pong1/pong.html).
 
 We will start by building a simple console-based Hello World. To get started, you need to download Cheerp and [install](https://github.com/leaningtech/cheerp-meta/wiki#buildinstallation) it on your machine. In this tutorial, we will assume a Linux installation of Cheerp available on ``/opt/cheerp/bin/clang++``.
 
@@ -57,7 +57,7 @@ Visit your page, for example “http://127.0.0.1:8081” with any browser, and Y
 Great! We can now move on to build an Hello World that writes on the Canvas.
 
 # Hello World (Canvas)
-Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong2/pong.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong2/pong.html).
+Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong2/pong.cpp). Link to the example: [link](https://oldsite.leaningtech.com/cheerp/examples/pong2/pong.html).
 
 What we will do in this tutorial is keeping all the Canvas manipulation in the JavaScript output, and the rest of the game in WebAssembly. We will be doing our rendering using the Canvas 2D Web API, and we will also use ``requestAnimationFrame'' for best performance. The Canvas 2D API is not directly accessible from WebAssembly, so we will ask the compiler to generate JavaScript code on the relevant sections.
 
@@ -113,7 +113,7 @@ Compile this new code like we did before and refresh the browser tab, you should
 Great stuff.
 
 # Drawing on the Canvas
-Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong3/pong.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong3/pong.html).
+Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong3/pong.cpp). Link to the example: [link](https://oldsite.leaningtech.com/cheerp/examples/pong3/pong.html).
 
 Let's get started on our game. We will now focus on drawing the paddle.
 
@@ -177,7 +177,7 @@ Let's recompile, and the result should look like this:
 Looking good.
 
 # Animation and Keyboard events
-Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong4/pong.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong4/pong.html).
+Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong4/pong.cpp). Link to the example: [link](https://oldsite.leaningtech.com/cheerp/examples/pong4/pong.html).
 
 We now need to be able to move the platform around. We will add a ```keydown``` event handler for this purpose. Since it’s a DOM interaction, this code will be tagged as ````genericjs```, but it will update the values of the ```Platform``` object which is compiled to WebAssembly.
 
@@ -213,7 +213,7 @@ You should now be able to move the paddle around like this:
 Wow.
 
 # Final steps
-Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong5/pong.cpp). Link to the example: [link](https://leaningtech.com/cheerp/examples/pong5/pong.html).
+Source code: [pong.cpp](https://raw.githubusercontent.com/wiki/leaningtech/cheerp-meta/tutorials/tutorial_1/pong5/pong.cpp). Link to the example: [link](https://oldsite.leaningtech.com/cheerp/examples/pong5/pong.html).
 
 We'll now focus on the ball. We will create a ```Ball``` class, including a basic physical model of position and velocity. We will keep this class in WebAssembly, so no need for a ``[[cheerp::genericjs]]`` tag.
 
@@ -294,4 +294,4 @@ WebAssembly is an amazing opportunity to truly realize the promise of the Web as
 
 [Cheerp](https://github.com/leaningtech/cheerp-meta) contributes to the WebAssembly and 'Web as a platform' ecosystem by enabling C/C++ to be compiled to a combination of high-performance WebAssembly code, and high-flexilibity JavaScript code, with full transparent interaction with the DOM and external JavaScript libraries, and dynamic memory / garbage collection.  
 
-You can [download Cheerp](https://leaningtech.com/cheerp/) today and start using it in a few minutes. Give it a try!
+You can [download Cheerp](https://leaningtech.com/pages/cheerp.html#Install) today and start using it in a few minutes. Give it a try!
