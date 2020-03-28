@@ -115,7 +115,7 @@ Things of note:
 Is 8x good, bad, or what?
 Here is not very relevant, I would say, since the main point of this page is showing that it should be possible to compile (most) C++ code to be run sandboxed in the browser.
 
-Http-server for exectuting on the browser
+Http-server for executing on the browser
 ------
 
 Want to see it in your browser?
