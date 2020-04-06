@@ -1,69 +1,77 @@
+  `-cheerp-asmjs-mem-file=<file>`       Write asm.js initialized memory to `<file>`
 
+  `-cheerp-asmjs-symbolic-globals`      Compile global variable addresses as js variables in the asm.js module
 
+  `-cheerp-avoid-wasm-traps`            Avoid traps from WebAssembly by generating more verbose code
 
+  `-cheerp-bounds-check`                Generate debug code for bounds-checking array and object members accesses
 
-`-cheerp-asmjs-mem-file=<file>`        Write asm.js initialized memory to `<file>`
+  `-cheerp-cfg-legacy`                  Use the legacy relooper algorithm to render the cfg
 
-`-cheerp-asmjs-symbolic-globals`     Compile global variable addresses as js variables in the asm.js module
+  `-cheerp-dump-bc`                     Output the final BC file
 
-`-cheerp-avoid-wasm-traps`           Avoid traps from WebAssembly by generating more verbose code
+  `-cheerp-fix-wrong-func-casts`        Generate wrappers for functions casted to types with more arguments
 
-`-cheerp-bounds-check`               Generate debug code for bounds-checking array and object members accesses
+  `-cheerp-force-typed-arrays`          Use typed arrays instead of normal arrays for list of doubles
 
-`-cheerp-cfg-legacy`                 Use the legacy relooper algorithm to render the cfg
+  `-cheerp-global-prefix=<value>`       Prefix all global names with the given string
 
-`-cheerp-dump-bc`                    Output the final BC file
+  `-cheerp-linear-heap-size=<value>`    Set wasm/asm.js heap size (in MB, default is 8)
 
-`-cheerp-fix-wrong-func-casts`       Generate wrappers for functions casted to types with more arguments
+  `-cheerp-linear-output=<value>`       Output format for the linear memory part of the program [wasm/wast/asmjs]
 
-`-cheerp-force-typed-arrays`         Use typed arrays instead of normal arrays for list of doubles
+  `-cheerp-linear-stack-size=<value>`   Set wasm/asm.js stack size (in MB, default is 1)
 
-`-cheerp-global-prefix=<value>`      Prefix all global names with the given string
+  `-cheerp-make-module=<value>`         Expose the compiled code as a [closure/commonjs] module
 
-`-cheerp-linear-heap-size=<value>`   Set wasm/asm.js heap size (in MB, default is 8)
+  `-cheerp-make-module`                 Create a closure around JS to avoid global namespace pollution
 
-`-cheerp-linear-stack-size=<value>`  Set wasm/asm.js stack size (in MB, default is 1)
+  `-cheerp-mode=<value>`                Specify which mode to use by default [genericjs/asmjs]
 
-`-cheerp-make-module=<value>`        Expose the compiled code as a [closure/commonjs] module
+  `-cheerp-no-credits`                  Disable Cheerp credits in JS
 
-`-cheerp-make-module`                Create a closure around JS to avoid global namespace pollution
+  `-cheerp-no-icf`                      Disable identical code folding on wasm/asmjs
 
-`-cheerp-mode=<value>`               Specify which mode to use by default [genericjs/asmjs/wasm]
+  `-cheerp-no-lto`                      Disable final optimization step at link time
 
-`-cheerp-no-credits`                 Disable Cheerp credits in JS
+  `-cheerp-no-math-fround`              Disable JavaScript Math.fround
 
-`-cheerp-no-icf`                     Disable identical code folding on wasm/asmjs
+  `-cheerp-no-math-imul`                Disable JavaScript Math.imul
 
-`-cheerp-no-lto`                     Disable final optimization step at link time
+  `-cheerp-no-native-math`              Disable native JavaScript math functions
 
-`-cheerp-no-math-fround`             Disable JavaScript `Math.fround`
+  `-cheerp-no-pointer-scev`             Disable scalar evolution for pointers
 
-`-cheerp-no-math-imul`               Disable JavaScript `Math.imul`
+  `-cheerp-no-type-optimizer`           Disable optimization of data types at link time
 
-`-cheerp-no-native-math`             Disable native JavaScript math functions
+  `-cheerp-preexecute-main`             Run main/webMain in the PreExecuter step. Needs -cheerp-preexecute.
 
-`-cheerp-no-pointer-scev`            Disable scalar evolution for pointers
+  `-cheerp-preexecute`                  Enable execution of run-time init at compile time
 
-`-cheerp-no-type-optimizer`          Disable optimization of data types at link time
+  `-cheerp-pretty-code`                 Generate human-readable JS
 
-`-cheerp-preexecute-main`            Run main/webMain in the PreExecuter step. Needs `-cheerp-preexecute`.
+  `-cheerp-registerize-legacy`          Use the legacy algorithm for assigning registers
 
-`-cheerp-preexecute`                 Enable execution of run-time init at compile time
+  `-cheerp-reserved-names=<value>`      A list of JS identifiers that should not be used by Cheerp
 
-`-cheerp-pretty-code`                Generate human-readable JS
+  `-cheerp-secondary-output-file=<file>`Write the secondary output file (wasm module or asm.js memory file) to `<file>`
 
-`-cheerp-registerize-legacy`         Use the legacy algorithm for assigning registers
+  `-cheerp-secondary-output-path=<path>`Assume the secondary output file (wasm module or asm.js memory file) to be in path `<path>` at runtime
 
-`-cheerp-reserved-names=<value>`     A list of JS identifiers that should not be used by Cheerp
+  `-cheerp-sourcemap-prefix=<prefix>`   Remove `<prefix>` from sourcemap paths
 
-`-cheerp-sourcemap-prefix=<prefix>`  Remove `<prefix>` from sourcemap paths
+  `-cheerp-sourcemap-standalone`        Generate a standalone sourcemap by including _all_ sources in the map file
 
-`-cheerp-sourcemap-standalone`       Generate a standalone sourcemap by including _all_ sources in the map file
+  `-cheerp-sourcemap=<file>`            Write sourcemap to `<file>`
 
-`-cheerp-sourcemap=<file>`           Write sourcemap to `<file>`
+  `-cheerp-strict-linking=<value>`      Enable link time checks for undefined symbols [warning/error]
 
-`-cheerp-strict-linking=<value>`     Enable link time checks for undefined symbols [warning/error]
+  `-cheerp-wasm-anyref`                 Enable wasm anyref and relax some ffi checks
 
-`-cheerp-wasm-file=<file>`           Assume wasm file is `<file>`
+  `-cheerp-wasm-disable=<value>`        Comma separated list of WebAssembly features to disable [sharedmem/growmem/exportedtable/anyref/returncalls]
 
-`-cheerp-wasm-loader=<file>`         Write wasm loader to `<file>`
+  `-cheerp-wasm-enable=<value>`         Comma separated list of WebAssembly features to enable [sharedmem/growmem/exportedtable/anyref/returncalls]
+
+  `-cheerp-wasm-file=<file>`            Assume wasm file is `<file>`
+
+  `-cheerp-wasm-loader=<file>`          Write wasm loader to `<file>`
