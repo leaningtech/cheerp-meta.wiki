@@ -22,7 +22,7 @@ And install the `cheerp-core` package:
 ```
 yum install cheerp-core
 ```
-A stable release repo will be provided soon, starting with Cheerp 2.1
+A stable release repo will be provided soon, starting with Cheerp 2.5
 
 # Getting Started
 
