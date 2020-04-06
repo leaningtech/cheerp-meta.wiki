@@ -25,7 +25,7 @@ void webMain()
 ``webMain`` represents the main entry point of the compiled application. Since WebAssembly cannot manipulate the DOM directly, we are instructing Cheerp to compile ``domOutput`` in JavaScript with the ``[[cheerp::genericjs]]`` attribute tag. To compile this file to WebAssembly, this simple command will suffice:
 
 ```Shell
-/opt/cheerp/bin/clang++ -target cheerp -cheerp-mode=wasm -cheerp-wasm-loader=pong.js -O2 -o pong.wasm pong.cpp
+/opt/cheerp/bin/clang++ -target cheerp-wasm -O2 -o pong.js pong.cpp
 ```
 
 This command will generate two files: a JavaScript loader (``pong.js``) and a WebAssembly binary (``pong.wasm``). We will need both files to run the application on a browser. When using Cheerp in mixed-output mode, the JavaScript output will also include all the JavaScript output code, which will be normally used to interact with the DOM or any external JavaScript library.
