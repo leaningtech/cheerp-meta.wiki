@@ -1,24 +1,23 @@
 # Generate WebAssembly output
 
-Setting the command line flag `-cheerp-mode=wasm` lets Cheerp generate binary WebAssembly output. The produced binary `output.wasm` is a standalone WebAssembly module and requires a JavaScript loader to run in a browser. The corresponding loader can be generated using the flag `-cheerp-wasm-loader=loader.js`.
+Setting the command line flag `-target cheerp-wasm` lets Cheerp generate binary WebAssembly output:
 
 ```
 /opt/cheerp/bin/clang++ \
-  -target cheerp \
-  -cheerp-mode=wasm \
+  -target cheerp-wasm \
   -cheerp-linear-heap-size=128 \
-  -cheerp-wasm-loader=loader.js \
-  -o output.wasm \
+  -o output.js \
   input.cpp
 ```
 
-The command above will generate a binary WebAssembly module `output.wasm` and a corresponding JavaScript loader `loader.js` from the C++ source file `input.cpp`.
+The command above will generate a JavaScript file `output.js` and a corresponding binary WebAssembly module `output.wasm` from the C++ source file `input.cpp`.
 
-The loader JS file will by default load the WASM module using the same name specified in the ```-o``` option. You can also use the ```-cheerp-wasm-file``` option to manually specify an full path to where the WASM file is deployed.
+The JavaScript file includes all C++ code compiled to JavaScript (code with the `[[cheerp::genericjs]]` attribute), and the code necessary to load the WebAssembly module and run the program.
 
-**Note:** when `-cheerp-wasm-loader` is omitted and FFI calls (e.g. external or JavaScript functions) are used in the module, Cheerp will emit `unreachable` instructions at the position where the FFI function should have been called.
+You can specify a different name and runtime path for the wasm file with the `-cheerp-secondary-output-file=<file>` and `-cheerp-secondary-output-path=<path>` options respectively.
 
-For debugging purposes, human-readable WebAssembly output can be generated using `-cheerp-mode=wast`.
+For debugging purposes, human-readable WebAssembly output can be generated using `-cheerp-linear-output=wasm`.
+For older browsers or for easier inspection of the generated code, AsmJS output is also supported, with the `-cheerp-linear-output=asmjs` option.
 
 # Avoid Wasm traps
 The Wasm standard mandates that certain undefined operations should trap and stop the execution of the program (possibly notifying back what happened wrongly). This could serves as run-time checker (es out-of-bound memory accesses lead to a trap) but it's also could lead to some false positives being raised. An example: converting between int and double may lead to a trap being raised, while in C++ it has a well defined (at a cost of possible loss of precision) meaning.
