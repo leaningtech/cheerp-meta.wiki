@@ -82,17 +82,14 @@ Now we will get to the serious stuff, compiling to a mix of Javascript (that wil
 
 The command line is way more verbose, but it's trasparent what will happens:
 
-<code>/opt/cheerp/bin/clang++ -target cheerp segmented_sieve.cpp -o segmented_sieve<b>.wasm</b> -O3 \
-		<b>-cheerp-mode=wasm -cheerp-wasm-loader=segmented_sieve_loader.js</b></code>
+<code>/opt/cheerp/bin/clang++ -target cheerp**-wasm** segmented_sieve.cpp -o segmented_sieve.js -O3</code>
 
-Here you are introduced to the `-cheerp-mode` flag, that defaults to `genericjs` (or standard JavaScript), but it could also be set to `wasm` or `asmjs` (more on this later).
-
-Something else that have to be specified is what file will act as a loader through the `-cheerp-wasm-loader` paramether.
+Note that we are using the **cheerp-wasm** target, not the **cheerp** target. This marks all code to be compiled into wasm (or asmjs) by default, including the C and C++ standard libraries.
 
 Now we just have to run it:
 `nodejs segmented_sieve_loader.js`
 
-Why aren't we calling the wasm directly? The Wasm file is "hidden" by his loader, that will take care of loading, compiling and interfacing with the wasm compiled code.
+The main file is still a `.js` file, but a `.wasm` file is also produced, and it is loaded and run from the `.js` one.
 
 Now the result, on my machine is something like this:
 ```
