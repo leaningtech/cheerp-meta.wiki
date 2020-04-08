@@ -13,7 +13,7 @@ No. Similarly to what happens when compiling native code from C++, type informat
 cheerp currently supports most of C++ features. While we try very hard to have a full C++14 compatibility, some features are currently not supported:
 
 * Global ordering of pointers. This means that pointers have a definite ordering (as required by the standard) only if they are part of the same array. Unrelated pointers at the moment have undefined ordering, which means that constructs like ```std::map<void*>``` will not work in cheerp.
-* Exceptions. This limitation is caused by the fact that JavaScript engines handle JavaScript exceptions very poorly. There are ways to workaround this limitation and exceptions will be supported in the future.
+* Exceptions. This limitation is caused by the fact that JavaScript engines handle JavaScript exceptions very poorly. There are ways to workaround this limitation and exceptions will be supported in the future. To simplify the porting of existing codebases you can pass the ```-fexceptions``` command line to Cheerp, the compiler will correctly parse and ignore exception handlers. If an exception is actually thrown at runtime an abort will be triggered.
 
 ## Is cheerp free software? Or is it proprietary?
 
