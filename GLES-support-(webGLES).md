@@ -37,10 +37,3 @@ client::WebGLUniformLocation* webGLESLookupWebGLUniformLocation(int objId);
 ```
 
 Although webGLES implement the `glTexImage2D` API to load texture data, we only intend it to be used for data which is generated at run-time, like procedurally generated textures. We strongly advise using the WebGL provided `texImage2D` to load image data in JPEG or PNG format since the browser can decompress the images natively.
-
-# Limitations
-
-Currently there are a few limitations:
-
-* glShaderSource is not supported, the native webGLES->shaderSource needs to be used
-* Various glGet* functions are not supported
