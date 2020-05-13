@@ -1,4 +1,4 @@
-Cheerp 2.5-RC1 - Apr 8th, 2020
+Cheerp 2.5-RC1 - May 13th, 2020
 
         * Target WebAssembly by default
         * Full rework of CFGStackifier
@@ -17,6 +17,7 @@ Cheerp 2.5-RC1 - Apr 8th, 2020
         * Initial support for anyref
         * Various performance improvements
         * Various robustness improvements
+        * Experimental support for anyref
 
 Cheerp 2.0 - Feb 18th, 2019
 
