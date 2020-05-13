@@ -1,4 +1,4 @@
-Cheerp 2.5-RC1 - May 13th, 2020
+Cheerp 2.5 - May 13th, 2020
 
         * Target WebAssembly by default
         * Full rework of CFGStackifier
