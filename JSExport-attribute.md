@@ -71,8 +71,14 @@ Requiring that the class has a trivial destructor means that no custom operation
 Member fields (either static or not) are not JsExported (but you can and should define getter / setter methods).
 
 ## Promise
-All JSExported functions or classes have a member .promise, and no use of these classes or functions should be done before the promise has been resolved. Since the promise may generally include asynchronous fetching of files via HTTP (eg the wasm file), the recommended behavior is always check the promise has been resolved.
-Eg. ```yourFunctionName.promise.then(_ => { arbitraryCode(); yourFunctionName(4, 5.023); //etc });```
+All JSExported functions or classes have a member .promise, and no use of these classes or functions should be done before the promise has been resolved. Since the promise may generally include asynchronous fetching of files via HTTP (eg the wasm file), the recommended behavior is always check the promise has been resolved. Eg.:
+```js
+yourFunctionName.promise.then(function() {
+             arbitraryCode();
+             yourFunctionName(4, 5.023);
+             //etc
+       });
+```
 
 ## Advanced usage: selecting JSExported interface
 The default behaviour of the compiler is that if a class has a tag ```[[cheerp::jsexport]]```, all its public methods (static or not) will be JSExported. This can be relaxed by selecting a non-empty subset of the public interface, and tagging only the methods you are interested in exporting with the attribute ```[[cheerp::jsexport]]```.
