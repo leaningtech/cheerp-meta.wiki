@@ -55,7 +55,7 @@ console.log(factorial(23));                      // 862453760
 
 Both function tagged with ```[[cheerp::genericjs]]``` or ```[[cheerp::wasm]]``` (directly or via environment option) are compatible with the ```[[cheerp::jsexport]]``` attribute.
 
-## JSExported class/struct and limitations
+## JSExported class/struct limitations
  * no inheritance
  * the class/struct must have a trivial destructor, which means that all members must have a trivial destructor as well
  * the class/struct needs to have a public constructor
