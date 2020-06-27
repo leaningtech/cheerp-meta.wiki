@@ -9,8 +9,9 @@
       * [DOM manipulation](./Cheerp-Tutorial-DOM-Manipulation)
       * [Pong -> Js + Wasm](./Cheerp-Tutorial%3A-Mixed-mode-C++-to-WebAssembly-and-JavaScript)
       * [WebWorkers](./Using-WebWorkers-with-Cheerp)
+  * [JavaScript interoperability](./JavaScript-interoperability)
+      * [JSExport](./JSExport-attribute)
   * Interfacing with the browser
-      * [JavaScript interoperability](./JavaScript-interoperability)
       * [Interoperability with web frameworks (Vue, Reactor, Angular)](./Interoperability-with-web-frameworks-(Vue,-Reactor,-Angular))
       * [CommonJS Modules](./CommonJS-Modules)
       * [WebAssembly output (wasm or wast mode)](./WebAssembly-output-(wasm-or-wast-mode))
