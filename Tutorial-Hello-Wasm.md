@@ -82,7 +82,7 @@ Now we will get to the serious stuff, compiling to a mix of Javascript (that wil
 
 The command line is way more verbose, but it's trasparent what will happens:
 
-<code>/opt/cheerp/bin/clang++ -target cheerp**-wasm** segmented_sieve.cpp -o segmented_sieve.js -O3</code>
+<code>/opt/cheerp/bin/clang++ -target cheerp-wasm segmented_sieve.cpp -o segmented_sieve.js -O3</code>
 
 Note that we are using the **cheerp-wasm** target, not the **cheerp** target. This marks all code to be compiled into wasm (or asmjs) by default, including the C and C++ standard libraries.
 
