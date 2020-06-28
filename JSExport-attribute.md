@@ -1,8 +1,6 @@
-# JSExport attribute
-
 ## Introduction
 
-The ```[[cheerp::jsexport]]``` attribute can be applied in the C++ code either to free functions or to class and struct definitions.
+The ```[[cheerp::jsexport]]``` attribute can be applied in C++ code either to free functions or to ```class``` and ```struct``` definitions.
 Every definition tagged with this attribute will be directly exposed to JavaScript.
 
 That means that a function with the same name will be available.
@@ -37,7 +35,7 @@ public:
 ```
 
 This example exposes ```factorial``` free function to be called like a regular JavaScript function.
-The ```JsStruct``` class will also be exported, to be created via ```new```, allowing use of instance of the JsStruct class in JavaScript, for example:
+The ```JsStruct``` class will also be exported and instances can be created via ```new```  in JavaScript, for example:
 
 ```js
 var testExport = new JsStruct(3.0);              // Instance created
@@ -48,12 +46,12 @@ console.log(factorial(23));                      // 862453760
 ```
 
 ## JSExported free functions limitations
- * arguments/return types: no 64 bit integers (we may support in the future using BigInt to represent them), either int/floats/doubles as basic types
- * arguments/return types: only pointers to struct/classes either tagged as ```[[cheerp::jsexport]]``` (representing native-like objects) or pointers to "native" JavaScript objects (DOM elements, Strings, Arrays, Sets or more complex objects declared on the JavaScript code) or (with some restrictions) pointers to functions
+ * arguments/return types: no 64 bit integers (we may support this in the future using BigInt). The basic ```int```/```float```/```double``` types are supported.
+ * arguments/return types: only pointers (and references) to struct/classes tagged as ```[[cheerp::jsexport]]``` (representing native-like objects) or pointers (and references) to "native" JavaScript objects (DOM elements, Strings, Arrays, Sets or more complex objects declared on the JavaScript code). Pointers to functions (with some restrictions) are also supported.
  * naming: there can't be 2 jsexported function that share the same name (as in the literal name, since C++ overloading rules are based on parameter types and that does not naturally map to JavaScript we have to be more restrictive)
- * no templated functions (related to the previous + there is no compile time way of instantiate templates)
+ * no templated functions (there is no way of instantiating templates at runtime from JavaScript)
 
-Both function tagged with ```[[cheerp::genericjs]]``` or ```[[cheerp::wasm]]``` (directly or via environment option) are compatible with the ```[[cheerp::jsexport]]``` attribute.
+Free function tagged with ```[[cheerp::genericjs]]``` or ```[[cheerp::wasm]]``` (directly or via the ```-target``` option) are both compatible with the ```[[cheerp::jsexport]]``` attribute.
 
 ## JSExported class/struct limitations
  * no inheritance
@@ -61,17 +59,18 @@ Both function tagged with ```[[cheerp::genericjs]]``` or ```[[cheerp::wasm]]``` 
  * the class/struct needs to have a public constructor
  * the class/struct needs to have at least a non-static jsexported method
  * the class has to be tagged with the ```[[cheerp::genericjs]]``` attribute
- * "promise" and "valueOf" are currently reserved names
-Plus the same restrictions on free functions are also imposed on all JSExported methods.
+ * "promise" and "valueOf" are reserved names
 
-Some of these restrictions will be waived in future releases, but we strive to offer a forward compatible interface, so that a code compiled with the current restrictions will be also compiled by future releases of ours.
+The same restrictions on free functions are also imposed on all JSExported methods.
+
+Some of these restrictions will be relaxed in future releases, but we strive to offer a forward compatible interface, so that a code compiled with the current restrictions will be also valid in future releases.
 
 Requiring that the class has a trivial destructor means that no custom operation can happen within the destructor. This allows to fully rely on the JavaScript garbage collector to clean up the object.
 
-Member fields (either static or not) are not JsExported (but you can and should define getter / setter methods).
+Member fields (either static or not) are not JsExported (but you define getter / setter methods).
 
 ## Promise
-All JSExported functions or classes have a member .promise, and no use of these classes or functions should be done before the promise has been resolved. Since the promise may generally include asynchronous fetching of files via HTTP (eg the wasm file), the recommended behavior is always check the promise has been resolved. Eg.:
+All JSExported functions or classes have a member .promise, and no use of these classes or functions should be done before the promise has been resolved. Since the promise may generally include asynchronous fetching of files via HTTP (e.g. the wasm file), the recommended behaviour is to always check that the promise has been resolved. Eg.:
 ```js
 yourFunctionName.promise.then(function() {
              arbitraryCode();
@@ -83,11 +82,7 @@ yourFunctionName.promise.then(function() {
 ## Advanced usage: selecting JSExported interface
 The default behaviour of the compiler is that if a class has a tag ```[[cheerp::jsexport]]```, all its public methods (static or not) will be JSExported. This can be relaxed by selecting a non-empty subset of the public interface, and tagging only the methods you are interested in exporting with the attribute ```[[cheerp::jsexport]]```.
 
-
-As with all other Cheerp attribute, other compilers will still parse code, so it can be used to target different platforms (eg. native and Web).
-
-
-
+As with all other Cheerp-specific attributes, other compilers will still parse code, so it can be used to target different platforms (eg. native and Web).
 
 Special considerations apply when using the ```jsexport``` attribute and WebAssembly output, for more information [see here](https://github.com/leaningtech/cheerp-meta/wiki/WebAssembly-output-(wasm-or-wast-mode)#using-cheerpjsexport-in-combination-with-webassembly).
 
