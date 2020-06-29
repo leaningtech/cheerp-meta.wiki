@@ -6,15 +6,11 @@ Cheerp implements three advanced interoperability mechanisms to interface C++ co
 
 # The jsexport attribute
 
-The ```[[cheerp::jsexport]]``` attribute can be applied to C++ class and struct definitions, to expose them to JavaScript. The compiler currently imposes some limitations on the class:
+The ```[[cheerp::jsexport]]``` attribute can be applied to C++ class and struct definitions, to expose them to JavaScript.
 
-* The class must not use virtual methods or inherit from any class that do;
-* The class must have a trivial destructor, which means that all base classes and members must have a trivial destructor as well;
-* Member fields can't be accessed from JavaScript, only methods can.
+[See here for in-depth information about how to use it and its limitations](https://github.com/leaningtech/cheerp-meta/wiki/JSExport-attribute).
 
-We are planning to waive these limitations in future releases of cheerp. Requiring that the class has a trivial destructor means that no custom operation can happen within the destructor. This allows to fully rely on the JavaScript garbage collector to clean up the object. 
-
-See the example below:
+A basic example of it's usage would be:
 
 ```c++
 class [[cheerp::jsexport]] JsStruct
@@ -31,14 +27,23 @@ public:
                 client::console.log("Invoked test");
         }
 };
+
+[[cheerp::jsexport]] int factorial(int N) {
+        if (N < 2)
+                return 1;
+        return N * factorial(N-1);
+}
 ```
 
-This example exposes the JsStruct class, and allows to create and use the JsStruct instances from JavaScript, for example:
+This example exposes the a factorial free function and a JsStruct class, and allows to create and use the JsStruct instances from JavaScript, for example:
 
 ```js
 var testExport = new JsStruct(3.0, 42);
 testExport.test();
+
+console.log(factorial(5));
 ```
+
 
 Special considerations apply when using the ```jsexport``` attribute and WebAssembly output, for more information [see here](https://github.com/leaningtech/cheerp-meta/wiki/WebAssembly-output-(wasm-or-wast-mode)#using-cheerpjsexport-in-combination-with-webassembly).
 
