@@ -144,7 +144,3 @@ Properties of DOM objects are always accessed through setters/getters
 ```
 
 Small examples are included in `/opt/cheerp/share/cheerp/examples/`
-
-## Platform limitations
-
-64-bit integers are supported using two 32-bit integers and may cause performance issues if used in critical performance paths.

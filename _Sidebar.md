@@ -17,7 +17,6 @@
       * [WebAssembly output (wasm or wast mode)](./WebAssembly-output-(wasm-or-wast-mode))
   * Deep dives
       * [Cheerp memory model](./Cheerp-memory-model)
-      * [64 bit integer support](./64-bit-integer-support)
       * [Cheerp PreExecuter](./Cheerp-PreExecuter)
   * [Porting Guidelines](./Porting-Guidelines)
       * [Custom allocators support](./Custom-allocators-support)
