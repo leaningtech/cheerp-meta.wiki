@@ -44,16 +44,18 @@ and then we run it:
 
 the output to the console will be something like:
 ```
-0.004s	to sieve in the interval (1, 10)	4 primes found
-0.007s	to sieve in the interval (1, 100)	25 primes found
-0.014s	to sieve in the interval (1, 1000)	168 primes found
-0.013s	to sieve in the interval (1, 10000)	1229 primes found
-0.048s	to sieve in the interval (1, 100000)	9592 primes found
-0.126s	to sieve in the interval (1, 1e+06)	78498 primes found
-1.094s	to sieve in the interval (1, 1e+07)	664579 primes found
+0.005s	to sieve in the interval (1, 10)	4 primes found
+0.009s	to sieve in the interval (1, 100)	25 primes found
+0.007s	to sieve in the interval (1, 1000)	168 primes found
+0.01s	to sieve in the interval (1, 10000)	1229 primes found
+0.035s	to sieve in the interval (1, 100000)	9592 primes found
+0.025s	to sieve in the interval (1, 1e+06)	78498 primes found
+0.053s	to sieve in the interval (1, 1e+07)	664579 primes found
+0.516s	to sieve in the interval (1, 1e+08)	5761455 primes found
+6.606s	to sieve in the interval (1, 1e+09)	50847534 primes found
 ```
 
-It works, internally it does equivalents calculations. There is a significant performance slowdown (numbers up to 10^9 are not treatable), but actually the relevant and non obvious thing is that automatically, without having to touch/understand the code, a C++ program has been compiled to be executable inside a browser or a JavaScript engine.
+It works, internally it does equivalents calculations. There is a performance slowdown (circa 9x), but actually the relevant and non obvious thing is that automatically, without having to touch/understand the code, a C++ program has been compiled to be executable inside a browser or a JavaScript engine.
 
 Want to see it inside a browser?
 
@@ -80,7 +82,7 @@ Enter WebAssembly / Wasm
 
 Now we will get to the serious stuff, compiling to a mix of Javascript (that will take care of managing/allocating memory and forwarding input and output) and Wasm.
 
-The command line is way more verbose, but it's trasparent what will happens:
+The command line it's basically the same, just changing the target:
 
 <code>/opt/cheerp/bin/clang++ -target cheerp-wasm segmented_sieve.cpp -o segmented_sieve.js -O3</code>
 
@@ -93,23 +95,23 @@ The main file is still a `.js` file, but a `.wasm` file is also produced, and it
 
 Now the result, on my machine is something like this:
 ```
-0.001s	to sieve in the interval (1, 10)	4 primes found
-0s	to sieve in the interval (1, 100)	25 primes found
+0s	to sieve in the interval (1, 10)	4 primes found
+0.001s	to sieve in the interval (1, 100)	25 primes found
 0s	to sieve in the interval (1, 1000)	168 primes found
 0s	to sieve in the interval (1, 10000)	1229 primes found
-0.001s	to sieve in the interval (1, 100000)	9592 primes found
-0.005s	to sieve in the interval (1, 1e+06)	78498 primes found
-0.057s	to sieve in the interval (1, 1e+07)	664579 primes found
-0.571s	to sieve in the interval (1, 1e+08)	5761455 primes found
-6.248s	to sieve in the interval (1, 1e+09)	50847534 primes found
+0s	to sieve in the interval (1, 100000)	9592 primes found
+0.003s	to sieve in the interval (1, 1e+06)	78498 primes found
+0.031s	to sieve in the interval (1, 1e+07)	664579 primes found
+0.326s	to sieve in the interval (1, 1e+08)	5761455 primes found
+3.633s	to sieve in the interval (1, 1e+09)	50847534 primes found
 ```
 
 Things of note:
 + the nodejs clock lacks precision under the 1/1000th of a second
-+ there is a 20x speedup between the Javascript version and the Javascript + Wasm
-+ Javascript + Wasm trails natively compiled C++ by 8x here. What that means? Shouldn't be surprising that C++ compiled in his native environment can be fast
++ there is roughly a 2x speedup between the Javascript version and the Javascript + Wasm
++ Javascript + Wasm trails natively compiled C++ by 4.5x here. What that means? Shouldn't be surprising that C++ compiled in his native environment can be fast
 
-Is 8x good, bad, or what?
+Is 4.5x good, bad, or what?
 Here is not very relevant, I would say, since the main point of this page is showing that it should be possible to compile (most) C++ code to be run sandboxed in the browser.
 
 Http-server for executing on the browser
