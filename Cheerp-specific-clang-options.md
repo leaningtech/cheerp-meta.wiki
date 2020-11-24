@@ -42,8 +42,6 @@
 
   `-cheerp-no-pointer-scev`             Disable scalar evolution for pointers
 
-  `-cheerp-no-type-optimizer`           Disable optimization of data types at link time
-
   `-cheerp-preexecute-main`             Run main/webMain in the PreExecuter step. Needs -cheerp-preexecute.
 
   `-cheerp-preexecute`                  Enable execution of run-time init at compile time
@@ -65,6 +63,8 @@
   `-cheerp-sourcemap=<file>`            Write sourcemap to `<file>`
 
   `-cheerp-strict-linking=<value>`      Enable link time checks for undefined symbols [warning/error]
+
+  `-cheerp-use-bigints`                 Use the BigInt type in JS to represent i64 values
 
   `-cheerp-wasm-anyref`                 Enable wasm anyref and relax some ffi checks
 
