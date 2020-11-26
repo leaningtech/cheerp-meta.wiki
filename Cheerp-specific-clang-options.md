@@ -66,11 +66,11 @@
 
   `-cheerp-use-bigints`                 Use the BigInt type in JS to represent i64 values
 
-  `-cheerp-wasm-anyref`                 Enable wasm anyref and relax some ffi checks
-
   `-cheerp-wasm-disable=<value>`        Comma separated list of WebAssembly features to disable [sharedmem/growmem/exportedtable/anyref/returncalls]
 
   `-cheerp-wasm-enable=<value>`         Comma separated list of WebAssembly features to enable [sharedmem/growmem/exportedtable/anyref/returncalls]
+
+  `-cheerp-wasm-externref`              Enable wasm anyref and relax some ffi checks
 
   `-cheerp-wasm-file=<file>`            Assume wasm file is `<file>`
 
