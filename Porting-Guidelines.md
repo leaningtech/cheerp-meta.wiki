@@ -70,7 +70,7 @@ At Leaning Technologies we have built quite some experience in porting large-sca
 
 The top-down approach that we recommend is as follows:
 
-1. Configure the build system to use the Cheerp compiler. Cheerp is derived from clang and it is mostly command line compatible with gcc/clang. Make sure to enable the ```-target cheerp``` command line option.
+1. Configure the build system to use the Cheerp compiler. Cheerp is derived from clang and it is mostly command line compatible with gcc/clang.
 2. If your codebase is already multiplatform, use the Linux or Unix target as the starting point for the Cheerp version. Cheerp defines the ```__CHEERP__``` macro to make it possible to integrate Cheerp code in the platform specific sections of your codebases.
 3. Get most of your cosebase to compile, by fixing - if immediately obvious - or commenting out sections using the ```#ifndef __CHEERP__/#endif``` idiom. You will be able to work those sections back in the code base later in the process, allowing you to prioritize the different parts.
 4. This should get you quickly to a rough proof of concept, which you can integrate into a Web application and test.
