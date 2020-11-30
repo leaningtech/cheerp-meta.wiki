@@ -1,14 +1,14 @@
 Cheerp 2.6 RC1 - November 30th, 2020
 
-	* Improved handling of WebAssembly instantiation errors
-	* Rebase on top of LLVM/Clang 9.0
-	* Full rework of 64-bit integer support
-	* Full rework of [[cheerp::jsexport]] support
-	* Full rework of LLVM ConstantExpr support
-	* Improved codegen for memcpy/memset/memmove
-	* Support non-void block types in WebAssembly code
-	* Improvements to devirtualization support
-	* Improved lowering of SwitchInst
+        * Improved handling of WebAssembly instantiation errors
+        * Rebase on top of LLVM/Clang 9.0
+        * Full rework of 64-bit integer support
+        * Full rework of [[cheerp::jsexport]] support
+        * Full rework of LLVM ConstantExpr support
+        * Improved codegen for memcpy/memset/memmove
+        * Support non-void block types in WebAssembly code
+        * Improvements to devirtualization support
+        * Improved lowering of SwitchInst
 
 Cheerp 2.5 - May 13th, 2020
 
