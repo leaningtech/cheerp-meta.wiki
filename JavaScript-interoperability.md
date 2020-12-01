@@ -78,6 +78,9 @@ There are some Cheerp specific limitations at this time:
 * Only the ```"r"``` constraint is supported. It represents a local variable in the generated JS code (equivalent to a register on traditional architecture).
 * Only integral types, floating point types and pointers to object in the ```client``` namespace (i.e. DOM or native JavaScript objects) can be used.
 
+A working example/tutorial is here: https://gist.github.com/carlopi/c36e9b8f0eaf72c569491fadac331707
+[example of __asmjs__ and namespace client on Github](https://gist.github.com/carlopi/c36e9b8f0eaf72c569491fadac331707)
+
 ## Clobbering names
 
 Cheerp minifies the output by default (unless the ```-cheerp-pretty-code``` option is used). This happens by assigning the smallest possible symbols to the most used local or global variables. If you need to use temporary variables in inline asm code you need to declare those variables in the clobber list, for example
