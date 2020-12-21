@@ -1,4 +1,4 @@
-Cheerp 2.6 RC1 - November 30th, 2020
+Cheerp 2.6 - December 16th, 2020
 
         * Improved handling of WebAssembly instantiation errors
         * Rebase on top of LLVM/Clang 9.0
