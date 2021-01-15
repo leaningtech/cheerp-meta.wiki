@@ -8,10 +8,7 @@ You need to get all the sources first. Please define the `CHEERP_SRC` environmen
 mkdir cheerp
 cd cheerp
 export CHEERP_SRC=$PWD
-git clone https://github.com/leaningtech/cheerp-llvm
-cd  cheerp-llvm/tools/
-git clone https://github.com/leaningtech/cheerp-clang clang
-cd $CHEERP_SRC
+git clone https://github.com/leaningtech/cheerp-compiler
 git clone https://github.com/leaningtech/cheerp-utils
 git clone https://github.com/leaningtech/cheerp-newlib
 git clone https://github.com/leaningtech/cheerp-libcxx
@@ -21,12 +18,12 @@ git clone https://github.com/leaningtech/cheerp-libs
 # Build Cheerp LLVM/clang based compiler
 
 ```bash
-cd $CHEERP_SRC/cheerp-llvm
+cd $CHEERP_SRC/cheerp-compiler
 mkdir build
 cd build
-cmake -C ../CheerpCmakeConf.cmake -DCMAKE_BUILD_TYPE=Release ..
-make -j4
-make install
+cmake -C ../llvm/CheerpCmakeConf.cmake -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_PROJECTS=clang -G Ninja ../llvm/
+ninja -j4
+ninja install
 ```
 # Build Cheerp Utilities
 
