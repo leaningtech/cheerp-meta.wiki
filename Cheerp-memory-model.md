@@ -5,14 +5,14 @@ WebAssembly-like or Linear Memory is the simpler to understand coming from the w
 * pointers(that becomes just index into the array).
 
 This model is relatively straightforward to transpile to, but has 2 main problems:
-* it do not allows to pass object to code that is not been compiled by us (think other JavaScript libraries, or the DOM, or browser resources)
-* it is very brittle when it requires significant amount of memory in a single chunck (since the browser are not optimized for this use-case)
+* it does not allow to pass objects to code that is not been compiled by us (think other JavaScript libraries, or the DOM, or browser resources)
+* it is very brittle when it requires significant amount of memory in a single chunck (since the browsers are not optimized for this use-case)
 
 Cheerp then works also with a second memory model: native JavaScript objects.
-Cheerp maps each C++ object to JavaScript objects, allowing the created objects to be garbage collected AND to be used while interfacing with external code.
+Cheerp maps each C++ object to a JavaScript object, allowing the created objects to be garbage collected AND to be used while interfacing with external JavaScript code.
 
-Cheerp used with the standard command line options compiles whatever intefaces with the extern world (think console.log()) in JavaScript-like memory, while compiling all the rest in Linear Memory mode.
-But we allows a more optimized result: select which classes to compile in which memory model, while the others will be assigned automatically to the more reasonable choice.
+Cheerp used with the standard command line options compiles the browser APIs (think console.log()) in JavaScript-like memory, while compiling all the rest in Linear Memory mode.
+It is also possible to compile classes and functions with either memory model in a fine-grained way.
 
 Here is a in-depth explanation of our unique JavaScript-like memory model.
 
