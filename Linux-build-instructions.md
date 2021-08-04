@@ -11,8 +11,6 @@ export CHEERP_SRC=$PWD
 git clone https://github.com/leaningtech/cheerp-compiler
 git clone https://github.com/leaningtech/cheerp-utils
 git clone https://github.com/leaningtech/cheerp-newlib
-git clone https://github.com/leaningtech/cheerp-libcxx
-git clone https://github.com/leaningtech/cheerp-libcxxabi
 git clone https://github.com/leaningtech/cheerp-libs
 ```
 # Build Cheerp LLVM/clang based compiler
@@ -50,7 +48,7 @@ CHEERP_PREFIX=/opt/cheerp ../build-bc-libs.sh genericjs
 # Build Cheerp C++ library
 
 ```bash
-cd $CHEERP_SRC/cheerp-libcxx
+cd $CHEERP_SRC/cheerp-compiler/libcxx
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_PREFIX=/opt/cheerp -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=/opt/cheerp/share/cmake/Modules/CheerpToolchain.cmake -DLIBCXX_ENABLE_SHARED=OFF -DLIBCXX_ENABLE_ASSERTIONS=OFF -DLIBCXX_CXX_ABI_INCLUDE_PATHS=$CHEERP_SRC/cheerp-libcxxabi/include -DLIBCXX_CXX_ABI=libcxxabi -DCMAKE_CXX_FLAGS="-fexceptions" ..
@@ -60,7 +58,7 @@ make install
 # Build Cheerp C++ ABI library
 
 ```bash
-cd $CHEERP_SRC/cheerp-libcxxabi
+cd $CHEERP_SRC/cheerp-compiler/libcxxabi
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_PREFIX=/opt/cheerp -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=/opt/cheerp/share/cmake/Modules/CheerpToolchain.cmake -DLIBCXXABI_ENABLE_SHARED=OFF -DLIBCXXABI_ENABLE_ASSERTIONS=OFF -DLIBCXXABI_LIBCXX_PATH=$CHEERP_SRC/cheerp-libcxx/ -DLIBCXXABI_LIBCXX_INCLUDES=$CHEERP_SRC/cheerp-libcxx/include -DLIBCXXABI_ENABLE_THREADS=0 -DLLVM_CONFIG=/opt/cheerp/bin/llvm-config ..
