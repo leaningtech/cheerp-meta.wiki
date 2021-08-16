@@ -12,9 +12,7 @@ The following instructions will guide you in building the lastest version of che
 Open a ```cmd``` shell and execute the following commands to download the source code for the Cheerp enabled llvm and clang repositories.
 
 ```cmd
-git clone https://github.com/leaningtech/cheerp-llvm
-cd cheerp-llvm/tools/
-git clone https://github.com/leaningtech/cheerp-clang clang
+git clone https://github.com/leaningtech/cheerp-compiler
 ```
 
 # Generate Microsoft Visual Studio projects using CMake
