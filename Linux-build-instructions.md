@@ -1,13 +1,17 @@
 Cheerp is composed of multiple components, they are somewhat interdependent and should be built together.
 
+# Prerequisites
+
+We assume that you have git, cmake, python and a modern C++ compiler properly installed.
+Example, using apt-get:
+```bash
+apt-get install git cmake python gcc
+```
+
 # Get the sources
 
 You need to get all the sources first. Please define the `CHEERP_SRC` environment variable that will be used in various commands.
 
-Please install the following packages:
-```bash
-apt-get install git cmake
-```
 
 ```bash
 mkdir cheerp
@@ -24,7 +28,7 @@ git clone https://github.com/leaningtech/cheerp-libs
 cd $CHEERP_SRC/cheerp-compiler
 mkdir build
 cd build
-cmake -C ../llvm/CheerpCmakeConf.cmake -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_PROJECTS=clang -G Ninja ../llvm/
+cmake -C ../llvm/CheerpCmakeConf.cmake -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_PROJECTS=clang -G Ninja ../llvm/
 ninja -j4
 ninja install
 ```
