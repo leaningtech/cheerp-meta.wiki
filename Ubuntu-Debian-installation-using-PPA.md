@@ -1,36 +1,7 @@
-Pre-built packages for Debian/Ubuntu are provided in our PPA
+We've Moved!
+------------
 
-https://launchpad.net/~leaningtech-dev/+archive/ubuntu/cheerp-ppa
+The Cheerp Wiki has moved to [[https://leaningtech.github.io/cheerp-meta/]].
 
-For other Linux distributions, please build from source
+Please find this page in its new home:  [[https://leaningtech.github.io/cheerp-meta/pages/Ubuntu-Debian-installation-using-PPA]]
 
-https://github.com/leaningtech/cheerp-meta/wiki/Linux-build-instructions
-
-## Adding the repository
-To add it to your system you have two options:
-
-#### Manually edit sources.list (works on Debian testing / stretch)
-add the following line to /etc/apt/sources.list
-```
-deb http://ppa.launchpad.net/leaningtech-dev/cheerp-ppa/ubuntu xenial main 
-```
-and import the key for apt with the command
-```
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 84540D4B9BF457D5
-sudo apt-get update
-```
-or
-#### Use add-apt-repository (Ubuntu only)
-run the following command
-```
-sudo add-apt-repository ppa:leaningtech-dev/cheerp-ppa
-sudo apt-get update
-```
-
-## Install packages
-
-To install all cheerp components, run
-
-```
-apt-get install cheerp-core
-```
