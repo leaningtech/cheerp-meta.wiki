@@ -1,7 +1,7 @@
 We've Moved!
 ------------
 
-The Cheerp Wiki has moved to [[https://leaningtech.github.io/cheerp-meta/]].
+The Cheerp Wiki has moved to [[https://docs.leaningtech.com/cheerp/]].
 
-Please find this page in its new home:  [[https://leaningtech.github.io/cheerp-meta/pages/Cheerp-Tutorial:-Mixed-mode-C---to-WebAssembly-and-JavaScript]]
+Please view this page in its new location:  [[https://docs.leaningtech.com/cheerp/Cheerp-Tutorial-Mixed-mode-C++-to-WebAssembly-and-JavaScript]]
 

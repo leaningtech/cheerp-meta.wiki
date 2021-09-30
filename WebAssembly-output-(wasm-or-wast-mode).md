@@ -1,7 +1,7 @@
 We've Moved!
 ------------
 
-The Cheerp Wiki has moved to [[https://leaningtech.github.io/cheerp-meta/]].
+The Cheerp Wiki has moved to [[https://docs.leaningtech.com/cheerp/]].
 
-Please find this page in its new home:  [[https://leaningtech.github.io/cheerp-meta/pages/WebAssembly-output-(wasm-or-wast-mode)]]
+Please view this page in its new location:  [[https://docs.leaningtech.com/cheerp/WebAssembly-output-(wasm-or-wast-mode)]]
 
